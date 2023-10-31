@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://v5t66od6nd6d"
+path="res://.godot/imported/OVEN-DRA_7_GEN-HDF18121.wav-b8c6dd33f49c5a6009329b69b375e5c6.sample"
+
+[deps]
+
+source_file="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/9-AUDIO/OVEN-DRA_7_GEN-HDF18121.wav"
+dest_files=["res://.godot/imported/OVEN-DRA_7_GEN-HDF18121.wav-b8c6dd33f49c5a6009329b69b375e5c6.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

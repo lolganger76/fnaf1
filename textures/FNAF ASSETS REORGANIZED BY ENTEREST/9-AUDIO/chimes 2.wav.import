@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c40wyt26e4qjx"
+path="res://.godot/imported/chimes 2.wav-3c826e17a73325cfcb7bc5b8745a6e71.sample"
+
+[deps]
+
+source_file="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/9-AUDIO/chimes 2.wav"
+dest_files=["res://.godot/imported/chimes 2.wav-3c826e17a73325cfcb7bc5b8745a6e71.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

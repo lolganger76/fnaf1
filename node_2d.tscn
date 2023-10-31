@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://ubcnvmdfoesk"]
+
+[ext_resource type="Texture2D" uid="uid://bc1egdxcu8psc" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/2-MENU_TWITCHING/1.png" id="1_hs34o"]
+[ext_resource type="Script" path="res://1.gd" id="2_70el8"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="1" type="Sprite2D" parent="."]
+position = Vector2(576, 324)
+scale = Vector2(0.903125, 0.901389)
+texture = ExtResource("1_hs34o")
+script = ExtResource("2_70el8")

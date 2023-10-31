@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://vggvi14y5x00"
+path="res://.godot/imported/darkness music.wav-3417ca75c8cf01ec5565b1d9a42d2270.sample"
+
+[deps]
+
+source_file="res://sounds/FNaF 1 Audio/darkness music.wav"
+dest_files=["res://.godot/imported/darkness music.wav-3417ca75c8cf01ec5565b1d9a42d2270.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

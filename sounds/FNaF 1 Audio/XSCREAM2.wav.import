@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dtclk2ku4f0ek"
+path="res://.godot/imported/XSCREAM2.wav-fda2e9b8f5bc599d3590b141b2d15b38.sample"
+
+[deps]
+
+source_file="res://sounds/FNaF 1 Audio/XSCREAM2.wav"
+dest_files=["res://.godot/imported/XSCREAM2.wav-fda2e9b8f5bc599d3590b141b2d15b38.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

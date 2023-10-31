@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bqaij7ilbjffw"
+path="res://.godot/imported/DOOR_POUNDING_ME_D0291401.wav-cbf8b7fc87674bbd60fb69fdcf649224.sample"
+
+[deps]
+
+source_file="res://sounds/FNaF 1 Audio/DOOR_POUNDING_ME_D0291401.wav"
+dest_files=["res://.godot/imported/DOOR_POUNDING_ME_D0291401.wav-cbf8b7fc87674bbd60fb69fdcf649224.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dhdl83p17qspl"
+path="res://.godot/imported/voiceover1c.wav-50adbb83ad2bc2070717ab8b4c7a5218.sample"
+
+[deps]
+
+source_file="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/9-AUDIO/voiceover1c.wav"
+dest_files=["res://.godot/imported/voiceover1c.wav-50adbb83ad2bc2070717ab8b4c7a5218.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

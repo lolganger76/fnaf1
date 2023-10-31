@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cjhms3wxcre3y"
+path="res://.godot/imported/Laugh_Giggle_Girl_1d.wav-916ebe7bdc59f4594b8b6b06e630d22f.sample"
+
+[deps]
+
+source_file="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/9-AUDIO/Laugh_Giggle_Girl_1d.wav"
+dest_files=["res://.godot/imported/Laugh_Giggle_Girl_1d.wav-916ebe7bdc59f4594b8b6b06e630d22f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0
