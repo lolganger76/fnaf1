@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c1fwqss0y2asa"
+path="res://.godot/imported/COMPUTER_DIGITAL_L2076505.wav-15fa893579b96131954843f2f9129ace.sample"
+
+[deps]
+
+source_file="res://sounds/FNaF 1 Audio/COMPUTER_DIGITAL_L2076505.wav"
+dest_files=["res://.godot/imported/COMPUTER_DIGITAL_L2076505.wav-15fa893579b96131954843f2f9129ace.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

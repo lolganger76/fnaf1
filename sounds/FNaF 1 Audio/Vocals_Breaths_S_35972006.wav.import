@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://24s2lb7p3q7j"
+path="res://.godot/imported/Vocals_Breaths_S_35972006.wav-cd3614a0dbbc9908343fb22f20001a22.sample"
+
+[deps]
+
+source_file="res://sounds/FNaF 1 Audio/Vocals_Breaths_S_35972006.wav"
+dest_files=["res://.godot/imported/Vocals_Breaths_S_35972006.wav-cd3614a0dbbc9908343fb22f20001a22.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

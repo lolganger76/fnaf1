@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bhx1q1gssvbl6"
+path="res://.godot/imported/OVEN-DRA_2_GEN-HDF18120.wav-e1ba59ac1e5f451c33916e6b77c74134.sample"
+
+[deps]
+
+source_file="res://sounds/FNaF 1 Audio/OVEN-DRA_2_GEN-HDF18120.wav"
+dest_files=["res://.godot/imported/OVEN-DRA_2_GEN-HDF18120.wav-e1ba59ac1e5f451c33916e6b77c74134.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

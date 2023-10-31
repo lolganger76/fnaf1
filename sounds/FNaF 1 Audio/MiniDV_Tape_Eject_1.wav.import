@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bk4mwmm0o68dl"
+path="res://.godot/imported/MiniDV_Tape_Eject_1.wav-073e955a31d149d746b8604e669469ef.sample"
+
+[deps]
+
+source_file="res://sounds/FNaF 1 Audio/MiniDV_Tape_Eject_1.wav"
+dest_files=["res://.godot/imported/MiniDV_Tape_Eject_1.wav-073e955a31d149d746b8604e669469ef.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

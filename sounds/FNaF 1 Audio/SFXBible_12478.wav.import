@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bmo2elxokl4dh"
+path="res://.godot/imported/SFXBible_12478.wav-5af5b80541a3d4d08f8600a103df121a.sample"
+
+[deps]
+
+source_file="res://sounds/FNaF 1 Audio/SFXBible_12478.wav"
+dest_files=["res://.godot/imported/SFXBible_12478.wav-5af5b80541a3d4d08f8600a103df121a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

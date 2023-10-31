@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bnsp43n0x7aia"
+path="res://.godot/imported/EerieAmbienceLargeSca_MV005.wav-84aa99dfef333ecbcf24c54e6b94674c.sample"
+
+[deps]
+
+source_file="res://sounds/FNaF 1 Audio/EerieAmbienceLargeSca_MV005.wav"
+dest_files=["res://.godot/imported/EerieAmbienceLargeSca_MV005.wav-84aa99dfef333ecbcf24c54e6b94674c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0
