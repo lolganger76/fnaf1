@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3qfwats5ist3"
-path="res://.godot/imported/WARNING.png-28362cbae5fe1a4b23f9534f2cf85eea.ctex"
+uid="uid://dbsoc0wph7iyw"
+path="res://.godot/imported/Screenshot 2023-03-24 161018.png-d3d92ca2afa3e4ba916c8898094c4104.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/1-MAIN_TEXT/WARNING.png"
-dest_files=["res://.godot/imported/WARNING.png-28362cbae5fe1a4b23f9534f2cf85eea.ctex"]
+source_file="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/1-MAIN_TEXT/Screenshot 2023-03-24 161018.png"
+dest_files=["res://.godot/imported/Screenshot 2023-03-24 161018.png-d3d92ca2afa3e4ba916c8898094c4104.ctex"]
 
 [params]
 
