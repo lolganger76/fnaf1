@@ -1,6 +1,7 @@
 extends Sprite2D
 
 
+var timer_value = RandomNumberGenerator.new()
 var choose_wait_time = RandomNumberGenerator.new()
 var choose_bar = RandomNumberGenerator.new()
 var bar1 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/WHITE_BARS/1.png")
@@ -16,7 +17,8 @@ var bar8 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	pass # Replace with function body.
+	var timer_time = timer_value.randi_range(3, 5)
+	$third_timer.wait_time = timer_time
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
