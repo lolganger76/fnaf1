@@ -225,7 +225,7 @@ wait_time = 5.0
 autostart = true
 
 [node name="main_menu2" type="Sprite2D" parent="main_menu"]
-modulate = Color(1, 1, 1, 0.67451)
+modulate = Color(1, 1, 1, 0.407843)
 script = ExtResource("7_xm86a")
 
 [node name="third_timer" type="Timer" parent="main_menu/main_menu2"]

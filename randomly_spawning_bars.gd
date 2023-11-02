@@ -1,17 +1,16 @@
 extends Sprite2D
 
 
+var choose_wait_time = RandomNumberGenerator.new()
+var choose_bar = RandomNumberGenerator.new()
+var bar1 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/WHITE_BARS/1.png")
+var bar2 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/WHITE_BARS/2.png")
+var bar3 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/WHITE_BARS/3.png")
+var bar4 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/WHITE_BARS/4.png")
+var bar5 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/WHITE_BARS/5.png")
+var bar7 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/WHITE_BARS/6.png")
+var bar8 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/WHITE_BARS/7.png")
 
-
-var bar1 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/OTHER_THINGS/4.png")
-var bar2 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/OTHER_THINGS/6.png")
-var bar3 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/OTHER_THINGS/8.png")
-var bar4 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/OTHER_THINGS/9.png")
-var bar5 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/OTHER_THINGS/10.png")
-var bar6 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/OTHER_THINGS/11.png")
-var bar7 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/OTHER_THINGS/21.png")
-var bar8 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/OTHER_THINGS/22.png")
-var bar9 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/OTHER_THINGS/25.png")
 
 @onready var bar = get_node(".")
 
@@ -27,3 +26,33 @@ func _process(delta):
 
 func _on_timer_timeout():
 	$third_timer.wait_time = 0.7
+	var chosen_bar = choose_bar.randi_range(1, 7)
+	var wait_time = choose_wait_time.randf_range(0.15, 0.25)
+	if chosen_bar == 1:
+		bar.set_texture(bar1)
+		await get_tree().create_timer(wait_time).timeout
+		bar.set_texture(null)
+	elif chosen_bar == 2:
+		bar.set_texture(bar2)
+		await get_tree().create_timer(wait_time).timeout
+		bar.set_texture(null)
+	elif chosen_bar == 3:
+		bar.set_texture(bar3)
+		await get_tree().create_timer(wait_time).timeout
+		bar.set_texture(null)
+	elif chosen_bar == 4:
+		bar.set_texture(bar5)
+		await get_tree().create_timer(wait_time).timeout
+		bar.set_texture(null)
+	elif chosen_bar == 5:
+		bar.set_texture(bar5)
+		await get_tree().create_timer(wait_time).timeout
+		bar.set_texture(null)
+	elif chosen_bar == 6:
+		bar.set_texture(bar7)
+		await get_tree().create_timer(wait_time).timeout
+		bar.set_texture(null)
+	elif chosen_bar == 7:
+		bar.set_texture(bar8)
+		await get_tree().create_timer(wait_time).timeout
+		bar.set_texture(null)
