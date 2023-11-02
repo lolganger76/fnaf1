@@ -131,6 +131,17 @@ stream = ExtResource("3_1cn73")
 [node name="menu_music2" type="AudioStreamPlayer" parent="main_menu"]
 stream = ExtResource("4_qhpo7")
 
+[node name="teme" type="Timer" parent="main_menu"]
+autostart = true
+
+[node name="freddy_lil_dark" type="Sprite2D" parent="main_menu"]
+modulate = Color(0.490196, 0.490196, 0.490196, 1)
+texture = ExtResource("1_hs34o")
+
+[node name="freddy_very_dark" type="Sprite2D" parent="main_menu"]
+modulate = Color(0.25098, 0.25098, 0.25098, 1)
+texture = ExtResource("1_hs34o")
+
 [node name="Screenshot2023-03-24161018" type="Sprite2D" parent="."]
 position = Vector2(576.5, 324.5)
 scale = Vector2(2.8803, 2.80952)
@@ -140,3 +151,5 @@ texture = ExtResource("3_2yhue")
 position = Vector2(566, 342)
 scale = Vector2(1, 0.990365)
 texture = ExtResource("3_31t2f")
+
+[connection signal="timeout" from="main_menu/teme" to="main_menu" method="_on_timer_timeout"]

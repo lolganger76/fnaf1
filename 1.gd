@@ -1,6 +1,7 @@
 extends Sprite2D
 
-var is_choosing_over = false
+var length_of_pause2 = RandomNumberGenerator.new()
+var length_of_pause = RandomNumberGenerator.new()
 var time_before_change = RandomNumberGenerator.new()
 var time2 = 0
 var choose_texture_number = RandomNumberGenerator.new()
@@ -20,6 +21,8 @@ var is_escape_pressed = false
 func _ready():
 	$warning_animation.play("new_animation")
 	$AnimationPlayer.play("background for warning animation")
+	$freddy_lil_dark.visible = false
+	$freddy_very_dark.visible = false
 	
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -42,33 +45,36 @@ func _process(delta):
 		$menu_music2.play()
 		is_music_on = true
 	
-	var choose_texture = choose_texture_number.randi_range(2, 4)
-	if choose_texture < 2 && is_choosing_over == false:
+
+
+
+
+func _on_timer_timeout():
+	var choice_of_length2 = length_of_pause2.randf_range(0.22, 0.25)
+	var choice_of_length = length_of_pause.randf_range(0, 0.15)
+	var choose_texture = choose_texture_number.randi_range(2, 6)
+	if choose_texture < 2:
 		freddy.set_texture(freddy2)
-		time2 = 0
-		time2 += delta
-		var chosen_number = time_before_change.randf_range(0, 1)
-		if time2>chosen_number:
-			freddy.set_texture(freddy1)
-			print("worked")
-			is_choosing_over = true
-	elif choose_texture == 3 && is_choosing_over == false:
+		await get_tree().create_timer(choice_of_length).timeout
+		freddy.set_texture(freddy1)
+		print("1")
+	elif choose_texture == 3:
 		freddy.set_texture(freddy3)
-		time2 = 0
-		time2 += delta
-		var chosen_number = time_before_change.randf_range(0, 1)
-		if time2>chosen_number:
-			freddy.set_texture(freddy1)
-			print("worked")
-			is_choosing_over = true
-	elif choose_texture == 4 && is_choosing_over == false:
+		await get_tree().create_timer(choice_of_length).timeout
+		freddy.set_texture(freddy1)
+		print("2")
+	elif choose_texture == 4:
 		freddy.set_texture(freddy4)
-		time2 = 0
-		time2 += delta
-		var chosen_number = time_before_change.randf_range(0, 1)
-		if time2>chosen_number:
-			freddy.set_texture(freddy1)
-			print("chosen_number")
-			is_choosing_over = true
-
-
+		await get_tree().create_timer(choice_of_length).timeout
+		freddy.set_texture(freddy1)
+		print("3")
+	elif choose_texture == 5:
+		$freddy_lil_dark.visible = true
+		await get_tree().create_timer(choice_of_length2).timeout
+		$freddy_lil_dark.visible = false
+		print("4")
+	elif choose_texture == 6:
+		$freddy_very_dark.visible = true
+		await get_tree().create_timer(choice_of_length2).timeout
+		$freddy_very_dark.visible = false
+		print("5")
