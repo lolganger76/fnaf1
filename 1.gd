@@ -44,6 +44,7 @@ func _process(delta):
 		$menu_music1.play()
 		$menu_music2.play()
 		is_music_on = true
+		
 	
 
 
@@ -51,7 +52,7 @@ func _process(delta):
 
 func _on_timer_timeout():
 	var choice_of_length2 = length_of_pause2.randf_range(0.22, 0.25)
-	var choice_of_length = length_of_pause.randf_range(0, 0.15)
+	var choice_of_length = length_of_pause.randf_range(0.1, 0.15)
 	var choose_texture = choose_texture_number.randi_range(2, 6)
 	if choose_texture < 2:
 		freddy.set_texture(freddy2)
@@ -78,3 +79,7 @@ func _on_timer_timeout():
 		await get_tree().create_timer(choice_of_length2).timeout
 		$freddy_very_dark.visible = false
 		print("5")
+
+
+
+	
