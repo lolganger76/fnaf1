@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://ubcnvmdfoesk"]
+[gd_scene load_steps=19 format=3 uid="uid://ubcnvmdfoesk"]
 
 [ext_resource type="Texture2D" uid="uid://bc1egdxcu8psc" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/2-MENU_TWITCHING/1.png" id="1_hs34o"]
 [ext_resource type="Script" path="res://1.gd" id="2_70el8"]
@@ -6,6 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://dbsoc0wph7iyw" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/1-MAIN_TEXT/Screenshot 2023-03-24 161018.png" id="3_2yhue"]
 [ext_resource type="Texture2D" uid="uid://dmnjkyil3mywi" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/1-MAIN_TEXT/JTEJ5BakJW4EW2O0.jpg" id="3_31t2f"]
 [ext_resource type="AudioStream" uid="uid://cc5cmwonc20uh" path="res://sounds/FNaF 1 Audio/static2.wav" id="4_qhpo7"]
+[ext_resource type="Script" path="res://animated_bar.gd" id="6_socd0"]
+[ext_resource type="Texture2D" uid="uid://x5370h1s2cgn" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/OTHER_THINGS/21.png" id="7_jxjfo"]
+[ext_resource type="Script" path="res://randomly_spawning_bars.gd" id="7_xm86a"]
 
 [sub_resource type="Animation" id="Animation_s7fwb"]
 length = 0.001
@@ -105,6 +108,67 @@ _data = {
 "new_animation": SubResource("Animation_burxh")
 }
 
+[sub_resource type="Animation" id="Animation_5j2ke"]
+resource_name = "bar_move"
+length = 20.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 19.5, 19.6, 20),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(11.0727, -297.319), Vector2(-13.2872, 478.151), Vector2(-9.96539, 544.715), Vector2(-7.75085, -310.632)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 19.6, 20),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, false]
+}
+
+[sub_resource type="Animation" id="Animation_ofrtx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(7.75085, -300.647)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iew00"]
+_data = {
+"RESET": SubResource("Animation_ofrtx"),
+"bar_move": SubResource("Animation_5j2ke")
+}
+
 [node name="Node2D" type="Node2D"]
 
 [node name="main_menu" type="Sprite2D" parent="."]
@@ -131,12 +195,53 @@ stream = ExtResource("3_1cn73")
 [node name="menu_music2" type="AudioStreamPlayer" parent="main_menu"]
 stream = ExtResource("4_qhpo7")
 
+[node name="teme" type="Timer" parent="main_menu"]
+autostart = true
+
+[node name="freddy_lil_dark" type="Sprite2D" parent="main_menu"]
+visible = false
+modulate = Color(0.490196, 0.490196, 0.490196, 1)
+texture = ExtResource("1_hs34o")
+
+[node name="freddy_very_dark" type="Sprite2D" parent="main_menu"]
+visible = false
+modulate = Color(0.25098, 0.25098, 0.25098, 1)
+texture = ExtResource("1_hs34o")
+
+[node name="animated_bar" type="Sprite2D" parent="main_menu"]
+modulate = Color(1, 1, 1, 0.329412)
+position = Vector2(7.75085, -300.647)
+scale = Vector2(1.10727, 0.431048)
+texture = ExtResource("7_jxjfo")
+script = ExtResource("6_socd0")
+
+[node name="moving_bar" type="AnimationPlayer" parent="main_menu/animated_bar"]
+libraries = {
+"": SubResource("AnimationLibrary_iew00")
+}
+
+[node name="second_timer" type="Timer" parent="main_menu/animated_bar"]
+wait_time = 5.0
+autostart = true
+
+[node name="main_menu2" type="Sprite2D" parent="main_menu"]
+modulate = Color(1, 1, 1, 0.67451)
+script = ExtResource("7_xm86a")
+
+[node name="third_timer" type="Timer" parent="main_menu/main_menu2"]
+wait_time = 5.0
+autostart = true
+
 [node name="Screenshot2023-03-24161018" type="Sprite2D" parent="."]
 position = Vector2(576.5, 324.5)
 scale = Vector2(2.8803, 2.80952)
 texture = ExtResource("3_2yhue")
 
 [node name="warning_screen" type="Sprite2D" parent="."]
-position = Vector2(566, 342)
+position = Vector2(570, 354)
 scale = Vector2(1, 0.990365)
 texture = ExtResource("3_31t2f")
+
+[connection signal="timeout" from="main_menu/teme" to="main_menu" method="_on_timer_timeout"]
+[connection signal="timeout" from="main_menu/animated_bar/second_timer" to="main_menu/animated_bar" method="_on_second_timer_timeout"]
+[connection signal="timeout" from="main_menu/main_menu2/third_timer" to="main_menu/main_menu2" method="_on_timer_timeout"]
