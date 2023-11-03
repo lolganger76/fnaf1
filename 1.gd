@@ -23,7 +23,8 @@ func _ready():
 	$AnimationPlayer.play("background for warning animation")
 	$freddy_lil_dark.visible = false
 	$freddy_very_dark.visible = false
-	
+	var color = Color(1.5, 1.5, 1.5)
+	modulate = color
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
