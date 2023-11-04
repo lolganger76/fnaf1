@@ -1,4 +1,4 @@
-[gd_scene load_steps=59 format=3 uid="uid://ubcnvmdfoesk"]
+[gd_scene load_steps=58 format=3 uid="uid://ubcnvmdfoesk"]
 
 [ext_resource type="Texture2D" uid="uid://bjlv70iq3cfmm" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/2.5-START_TO_END/NEWSPAPER.png" id="1_a1jc3"]
 [ext_resource type="Texture2D" uid="uid://bc1egdxcu8psc" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/2-MENU_TWITCHING/1.png" id="1_hs34o"]
@@ -644,7 +644,6 @@ libraries = {
 script = ExtResource("20_b8rh2")
 
 [node name="Screenshot2023-03-24161018" type="Sprite2D" parent="."]
-visible = false
 position = Vector2(576.5, 324.5)
 scale = Vector2(2.8803, 2.80952)
 texture = ExtResource("3_2yhue")

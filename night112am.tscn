@@ -1,15 +1,15 @@
 [gd_scene load_steps=2 format=3 uid="uid://bfk0oa3wk3g8a"]
 
-[ext_resource type="FontFile" uid="uid://c8h3r6mow2wg2" path="res://Consolas-Font/CONSOLAB.TTF" id="1_1bmsc"]
+[ext_resource type="FontFile" uid="uid://evtrahsg0bbx" path="res://Fnaf font/five-nights-at-freddys.ttf" id="1_1bmsc"]
 
 [node name="Node2D" type="Node2D"]
 
 [node name="Label" type="Label" parent="."]
-offset_left = 464.0
+offset_left = 472.0
 offset_top = 272.0
-offset_right = 698.0
-offset_bottom = 374.0
+offset_right = 706.0
+offset_bottom = 388.0
 theme_override_fonts/font = ExtResource("1_1bmsc")
-theme_override_font_sizes/font_size = 47
+theme_override_font_sizes/font_size = 67
 text = "12:00 AM
 1st Night"
