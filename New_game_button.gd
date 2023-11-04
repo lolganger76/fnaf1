@@ -21,10 +21,10 @@ func _process(delta):
 		$lil_arrows.set_visible(true)
 		$blip_sound.play()
 		check = true
-	elif self.is_hovered() == false && game_on == false:
+	elif self.is_hovered() == false:
 		$lil_arrows.set_visible(false)
 		check = false
 	if self.button_pressed == true:
-		AllGlobalValues.is_game_started == true
+		AllGlobalValues.is_game_started = true	
 		
 

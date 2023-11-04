@@ -1,7 +1,7 @@
 extends Node
 
 
-var is_game_started = false
+var is_game_started = true
 var is_night_1_complete = false
 var is_night_2_complete = false
 var is_night_3_complete = false
