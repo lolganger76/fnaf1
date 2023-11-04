@@ -1,4 +1,4 @@
-[gd_scene load_steps=44 format=3 uid="uid://ubcnvmdfoesk"]
+[gd_scene load_steps=60 format=3 uid="uid://ubcnvmdfoesk"]
 
 [ext_resource type="Texture2D" uid="uid://bc1egdxcu8psc" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/2-MENU_TWITCHING/1.png" id="1_hs34o"]
 [ext_resource type="Script" path="res://1.gd" id="2_70el8"]
@@ -17,6 +17,8 @@
 [ext_resource type="Script" path="res://Continue_button.gd" id="13_hku4d"]
 [ext_resource type="Script" path="res://Button.gd" id="14_bpuwa"]
 [ext_resource type="AudioStream" uid="uid://dsdp6vf7bhuer" path="res://sounds/FNaF 1 Audio/blip3.wav" id="17_blxvh"]
+[ext_resource type="Script" path="res://TextEdit.gd" id="18_kgn75"]
+[ext_resource type="Script" path="res://TextEdit2.gd" id="19_17al8"]
 
 [sub_resource type="Animation" id="Animation_s7fwb"]
 length = 0.001
@@ -211,6 +213,34 @@ _data = {
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y64ni"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vpnkg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6eci1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m1hv2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hofmv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cwlbq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kmgm3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n3x8j"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_66rub"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u2jrm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kx2dt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nkx4v"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f7kl1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_twy2p"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2iywf"]
+
 [node name="Node2D" type="Node2D"]
 
 [node name="main_menu" type="Sprite2D" parent="."]
@@ -334,20 +364,36 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_8ytd1")
 theme_override_styles/read_only = SubResource("StyleBoxEmpty_kl2dc")
 text = "Continue"
 
-[node name="Continue_button" type="Button" parent="main_menu"]
-modulate = Color(1, 1, 1, 0)
-offset_left = -475.017
-offset_top = 45.4854
-offset_right = -203.017
-offset_bottom = 103.485
-script = ExtResource("13_hku4d")
-
 [node name="make_stuff_not_editable" type="Button" parent="main_menu"]
 modulate = Color(1, 1, 1, 0)
 offset_left = -491.626
 offset_top = -331.71
 offset_right = -173.626
 offset_bottom = -76.7103
+script = ExtResource("14_bpuwa")
+
+[node name="make_stuff_not_editable2" type="Button" parent="main_menu"]
+modulate = Color(1, 1, 1, 0)
+offset_left = -633.0
+offset_top = -98.0
+offset_right = -471.0
+offset_bottom = 354.0
+script = ExtResource("14_bpuwa")
+
+[node name="make_stuff_not_editable3" type="Button" parent="main_menu"]
+modulate = Color(1, 1, 1, 0)
+offset_left = 141.0
+offset_top = 270.0
+offset_right = 644.0
+offset_bottom = 364.0
+script = ExtResource("14_bpuwa")
+
+[node name="make_stuff_not_editable4" type="Button" parent="main_menu"]
+modulate = Color(1, 1, 1, 0)
+offset_left = -522.0
+offset_top = -29.0
+offset_right = -146.0
+offset_bottom = 178.0
 script = ExtResource("14_bpuwa")
 
 [node name="Screenshot2023-03-24161018" type="Sprite2D" parent="."]
@@ -361,7 +407,7 @@ scale = Vector2(1, 0.990365)
 texture = ExtResource("3_31t2f")
 
 [node name="New_game_button" type="Button" parent="."]
-offset_left = 137.0
+offset_left = 150.0
 offset_top = 302.0
 offset_right = 396.0
 offset_bottom = 366.0
@@ -373,10 +419,10 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_7el4i")
 script = ExtResource("12_41gd0")
 
 [node name="lil_arrows" type="TextEdit" parent="New_game_button"]
-offset_left = -51.4781
-offset_top = -1.8028
-offset_right = 18.5219
-offset_bottom = 74.1972
+offset_left = -76.0
+offset_top = -6.0
+offset_right = -6.0
+offset_bottom = 67.0
 theme_override_fonts/font = ExtResource("11_n1q3j")
 theme_override_font_sizes/font_size = 56
 theme_override_styles/normal = SubResource("StyleBoxEmpty_a07e0")
@@ -386,6 +432,120 @@ text = ">>"
 
 [node name="blip_sound" type="AudioStreamPlayer" parent="New_game_button"]
 stream = ExtResource("17_blxvh")
+
+[node name="Continue_button" type="Button" parent="."]
+offset_left = 147.0
+offset_top = 365.0
+offset_right = 419.0
+offset_bottom = 412.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_vpnkg")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_6eci1")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_m1hv2")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_hofmv")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_cwlbq")
+script = ExtResource("13_hku4d")
+
+[node name="lil_arrows2" type="TextEdit" parent="Continue_button"]
+offset_left = -75.0
+offset_top = -11.0
+offset_right = -3.00003
+offset_bottom = 58.0
+theme_override_fonts/font = ExtResource("11_n1q3j")
+theme_override_font_sizes/font_size = 56
+theme_override_styles/normal = SubResource("StyleBoxEmpty_a07e0")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_682lk")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_y64ni")
+text = ">>"
+
+[node name="blip_sound2" type="AudioStreamPlayer" parent="Continue_button"]
+stream = ExtResource("17_blxvh")
+
+[node name="Night1" type="TextEdit" parent="Continue_button"]
+offset_left = 9.0
+offset_top = 50.0
+offset_right = 140.0
+offset_bottom = 87.0
+theme_override_fonts/font = ExtResource("11_n1q3j")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxEmpty_kmgm3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_n3x8j")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_66rub")
+text = "Night 1"
+
+[node name="Night2" type="TextEdit" parent="Continue_button"]
+offset_left = 9.0
+offset_top = 50.0
+offset_right = 140.0
+offset_bottom = 87.0
+theme_override_fonts/font = ExtResource("11_n1q3j")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxEmpty_kmgm3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_n3x8j")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_66rub")
+text = "Night 2"
+
+[node name="Night3" type="TextEdit" parent="Continue_button"]
+offset_left = 9.0
+offset_top = 50.0
+offset_right = 140.0
+offset_bottom = 87.0
+theme_override_fonts/font = ExtResource("11_n1q3j")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxEmpty_kmgm3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_n3x8j")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_66rub")
+text = "Night 3"
+
+[node name="Night4" type="TextEdit" parent="Continue_button"]
+offset_left = 9.0
+offset_top = 50.0
+offset_right = 140.0
+offset_bottom = 87.0
+theme_override_fonts/font = ExtResource("11_n1q3j")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxEmpty_kmgm3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_n3x8j")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_66rub")
+text = "Night 4"
+
+[node name="Night5" type="TextEdit" parent="Continue_button"]
+offset_left = 9.0
+offset_top = 50.0
+offset_right = 140.0
+offset_bottom = 87.0
+theme_override_fonts/font = ExtResource("11_n1q3j")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxEmpty_kmgm3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_n3x8j")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_66rub")
+text = "Night 5"
+
+[node name="TextEdit" type="TextEdit" parent="."]
+offset_left = 22.0
+offset_top = 600.0
+offset_right = 138.0
+offset_bottom = 647.0
+theme_override_fonts/font = ExtResource("11_n1q3j")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxEmpty_u2jrm")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_kx2dt")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_nkx4v")
+text = "v 1.132"
+script = ExtResource("18_kgn75")
+
+[node name="TextEdit2" type="TextEdit" parent="."]
+offset_left = 768.0
+offset_top = 580.0
+offset_right = 1158.0
+offset_bottom = 677.0
+theme_override_fonts/font = ExtResource("11_n1q3j")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxEmpty_f7kl1")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_twy2p")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_2iywf")
+text = "Remake by cute-analyst-5809
+and a friend"
+script = ExtResource("19_17al8")
 
 [connection signal="timeout" from="main_menu/main_menu2/third_timer" to="main_menu/main_menu2" method="_on_timer_timeout"]
 [connection signal="timeout" from="main_menu/main_menu3/third_timer" to="main_menu/main_menu3" method="_on_timer_timeout"]
