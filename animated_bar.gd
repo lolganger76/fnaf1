@@ -1,6 +1,6 @@
 extends Sprite2D
 
-
+var game_on = AllGlobalValues.is_game_started
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass
@@ -11,6 +11,7 @@ func _process(delta):
 
 
 func _on_second_timer_timeout():
-	$moving_bar.play("bar_move")
-	$second_timer.wait_time = 0.7
-	await get_tree().create_timer(0.08).timeout
+	if game_on == false:	
+		$moving_bar.play("bar_move")
+		$second_timer.wait_time = 0.7
+		await get_tree().create_timer(0.08).timeout
