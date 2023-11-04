@@ -1,5 +1,7 @@
 extends Sprite2D
 
+
+var game_on = AllGlobalValues.is_game_started
 var length_of_pause2 = RandomNumberGenerator.new()
 var length_of_pause = RandomNumberGenerator.new()
 var time_before_change = RandomNumberGenerator.new()
@@ -19,6 +21,7 @@ var is_escape_pressed = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	self.set_visible(true)
 	$warning_animation.play("new_animation")
 	$AnimationPlayer.play("background for warning animation")
 	$freddy_lil_dark.visible = false
@@ -52,34 +55,35 @@ func _process(delta):
 
 
 func _on_timer_timeout():
-	var choice_of_length2 = length_of_pause2.randf_range(0.22, 0.25)
-	var choice_of_length = length_of_pause.randf_range(0.1, 0.15)
-	var choose_texture = choose_texture_number.randi_range(2, 6)
-	if choose_texture < 2:
-		freddy.set_texture(freddy2)
-		await get_tree().create_timer(choice_of_length).timeout
-		freddy.set_texture(freddy1)
-		print("1")
-	elif choose_texture == 3:
-		freddy.set_texture(freddy3)
-		await get_tree().create_timer(choice_of_length).timeout
-		freddy.set_texture(freddy1)
-		print("2")
-	elif choose_texture == 4:
-		freddy.set_texture(freddy4)
-		await get_tree().create_timer(choice_of_length).timeout
-		freddy.set_texture(freddy1)
-		print("3")
-	elif choose_texture == 5:
-		$freddy_lil_dark.visible = true
-		await get_tree().create_timer(choice_of_length2).timeout
-		$freddy_lil_dark.visible = false
-		print("4")
-	elif choose_texture == 6:
-		$freddy_very_dark.visible = true
-		await get_tree().create_timer(choice_of_length2).timeout
-		$freddy_very_dark.visible = false
-		print("5")
+	if game_on == false:	
+		var choice_of_length2 = length_of_pause2.randf_range(0.22, 0.25)
+		var choice_of_length = length_of_pause.randf_range(0.1, 0.15)
+		var choose_texture = choose_texture_number.randi_range(2, 6)
+		if choose_texture < 2:
+			freddy.set_texture(freddy2)
+			await get_tree().create_timer(choice_of_length).timeout
+			freddy.set_texture(freddy1)
+			print("1")
+		elif choose_texture == 3:
+			freddy.set_texture(freddy3)
+			await get_tree().create_timer(choice_of_length).timeout
+			freddy.set_texture(freddy1)
+			print("2")
+		elif choose_texture == 4:
+			freddy.set_texture(freddy4)
+			await get_tree().create_timer(choice_of_length).timeout
+			freddy.set_texture(freddy1)
+			print("3")
+		elif choose_texture == 5:
+			$freddy_lil_dark.visible = true
+			await get_tree().create_timer(choice_of_length2).timeout
+			$freddy_lil_dark.visible = false
+			print("4")
+		elif choose_texture == 6:
+			$freddy_very_dark.visible = true
+			await get_tree().create_timer(choice_of_length2).timeout
+			$freddy_very_dark.visible = false
+			print("5")
 
 
 
@@ -87,7 +91,7 @@ func _on_timer_timeout():
 
 
 func _on_new_game_button_pressed():
+	game_on = true
 	$freddy_lil_dark.set_visible(false)
 	$freddy_very_dark.set_visible(false)
 	$cutscene.play("Starting_cutscene")
-	

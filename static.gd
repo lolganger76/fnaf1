@@ -17,7 +17,7 @@ var static8 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/0-STAT
 
 
 
-
+var game_on = AllGlobalValues.is_game_started
 
 
 # Called when the node enters the scene tree for the first time.
@@ -31,7 +31,7 @@ func _process(delta):
 
 
 func _on_timer_timeout():
-	while hi == true:
+	while hi == true && game_on == false:
 		statics.set_texture(static1)
 		await get_tree().create_timer(wait_time).timeout
 		statics.set_texture(static2)
@@ -52,8 +52,9 @@ func _on_timer_timeout():
 
 
 func _on_second_last_timer_timeout():
-	var chosen_brightness = brightness_choose.randf_range(0.2, 0.4)
-	var color = Color(2, 2, 2)
-	color.a = chosen_brightness
-	print(chosen_brightness)
-	modulate = color
+	if game_on == false:
+		var chosen_brightness = brightness_choose.randf_range(0.2, 0.4)
+		var color = Color(2, 2, 2)
+		color.a = chosen_brightness
+		print(chosen_brightness)
+		modulate = color
