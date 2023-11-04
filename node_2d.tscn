@@ -1,4 +1,4 @@
-[gd_scene load_steps=60 format=3 uid="uid://ubcnvmdfoesk"]
+[gd_scene load_steps=61 format=3 uid="uid://ubcnvmdfoesk"]
 
 [ext_resource type="Texture2D" uid="uid://bjlv70iq3cfmm" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/2.5-START_TO_END/NEWSPAPER.png" id="1_a1jc3"]
 [ext_resource type="Texture2D" uid="uid://bc1egdxcu8psc" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/2-MENU_TWITCHING/1.png" id="1_hs34o"]
@@ -21,6 +21,7 @@
 [ext_resource type="AudioStream" uid="uid://dsdp6vf7bhuer" path="res://sounds/FNaF 1 Audio/blip3.wav" id="17_blxvh"]
 [ext_resource type="Script" path="res://TextEdit.gd" id="18_kgn75"]
 [ext_resource type="Script" path="res://TextEdit2.gd" id="19_17al8"]
+[ext_resource type="Script" path="res://cutscene.gd" id="20_b8rh2"]
 
 [sub_resource type="Animation" id="Animation_s7fwb"]
 length = 0.001
@@ -304,10 +305,10 @@ script = ExtResource("2_fi08h")
 
 [node name="block_input" type="Button" parent="Starting_animation"]
 modulate = Color(1, 1, 1, 0)
-offset_left = -662.0
-offset_top = -404.0
-offset_right = 683.0
-offset_bottom = 407.0
+offset_left = -680.969
+offset_top = -410.478
+offset_right = 664.031
+offset_bottom = 400.522
 script = ExtResource("14_bpuwa")
 
 [node name="main_menu" type="Sprite2D" parent="."]
@@ -659,6 +660,7 @@ text = "Night 5"
 libraries = {
 "": SubResource("AnimationLibrary_quqxj")
 }
+script = ExtResource("20_b8rh2")
 
 [node name="Screenshot2023-03-24161018" type="Sprite2D" parent="."]
 position = Vector2(576.5, 324.5)
@@ -676,6 +678,6 @@ texture = ExtResource("3_31t2f")
 [connection signal="timeout" from="main_menu/animated_bar/second_timer" to="main_menu/animated_bar" method="_on_second_timer_timeout"]
 [connection signal="timeout" from="main_menu/static/last_timer" to="main_menu/static" method="_on_timer_timeout"]
 [connection signal="timeout" from="main_menu/static/second_last_timer" to="main_menu/static" method="_on_second_last_timer_timeout"]
-[connection signal="pressed" from="main_menu/New_game_button" to="Starting_animation" method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="main_menu/New_game_button" to="main_menu" method="_on_new_game_button_pressed"]
+[connection signal="pressed" from="main_menu/New_game_button" to="main_menu/cutscene" method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="main_menu/New_game_button/Continue_button" to="Starting_animation" method="_on_continue_button_pressed"]

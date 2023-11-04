@@ -24,7 +24,7 @@ func _process(delta):
 	elif self.is_hovered() == false && game_on == false:
 		$lil_arrows.set_visible(false)
 		check = false
-	if self.button_down:
+	if self.button_pressed == true:
 		AllGlobalValues.is_game_started == true
 		
 
