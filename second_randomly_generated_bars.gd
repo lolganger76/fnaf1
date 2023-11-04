@@ -29,7 +29,7 @@ func _process(delta):
 
 
 func _on_timer_timeout():
-	if game_on == false:
+	if AllGlobalValues.is_game_started == false:
 		$third_timer.wait_time = 0.7
 		var chosen_bar = choose_bar.randi_range(1, 7)
 		var wait_time = choose_wait_time.randf_range(0.15, 0.25)

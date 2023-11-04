@@ -7,12 +7,15 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	pass
+	if game_on == true:
+		print("hi there")
 
 
 func _on_second_timer_timeout():
-	if game_on == false:	
+	if AllGlobalValues.is_game_started == false:	
 		$moving_bar.play("bar_move")
 		$second_timer.wait_time = 0.7
 		await get_tree().create_timer(0.08).timeout
+	elif AllGlobalValues.is_game_started == true:
+		$moving_bar.pause()
 	

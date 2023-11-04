@@ -32,7 +32,7 @@ func _process(delta):
 
 
 func _on_timer_timeout():
-	while hi == true && game_on == false:
+	while hi == true && AllGlobalValues.is_game_started == false:
 		statics.set_texture(static1)
 		await get_tree().create_timer(wait_time).timeout
 		statics.set_texture(static2)
@@ -54,7 +54,7 @@ func _on_timer_timeout():
 
 
 func _on_second_last_timer_timeout():
-	if game_on == false:
+	if AllGlobalValues.is_game_started == false:
 		var chosen_brightness = brightness_choose.randf_range(0.2, 0.4)
 		var color = Color(2, 2, 2)
 		color.a = chosen_brightness
