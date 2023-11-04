@@ -1,4 +1,4 @@
-[gd_scene load_steps=60 format=3 uid="uid://ubcnvmdfoesk"]
+[gd_scene load_steps=59 format=3 uid="uid://ubcnvmdfoesk"]
 
 [ext_resource type="Texture2D" uid="uid://bjlv70iq3cfmm" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/2.5-START_TO_END/NEWSPAPER.png" id="1_a1jc3"]
 [ext_resource type="Texture2D" uid="uid://bc1egdxcu8psc" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/2-MENU_TWITCHING/1.png" id="1_hs34o"]
@@ -14,13 +14,14 @@
 [ext_resource type="Script" path="res://randomly_spawning_bars.gd" id="7_xm86a"]
 [ext_resource type="Texture2D" uid="uid://colx36db67v4g" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/0-STATIC/1.png" id="8_5h14n"]
 [ext_resource type="Script" path="res://static.gd" id="9_thcwd"]
-[ext_resource type="FontFile" uid="uid://c8h3r6mow2wg2" path="res://Consolas-Font/CONSOLAB.TTF" id="11_n1q3j"]
 [ext_resource type="Script" path="res://New_game_button.gd" id="12_41gd0"]
 [ext_resource type="Script" path="res://Continue_button.gd" id="13_hku4d"]
+[ext_resource type="FontFile" uid="uid://evtrahsg0bbx" path="res://Fnaf font/five-nights-at-freddys.ttf" id="14_2rhw0"]
 [ext_resource type="Script" path="res://Button.gd" id="14_bpuwa"]
 [ext_resource type="AudioStream" uid="uid://dsdp6vf7bhuer" path="res://sounds/FNaF 1 Audio/blip3.wav" id="17_blxvh"]
 [ext_resource type="Script" path="res://TextEdit.gd" id="18_kgn75"]
 [ext_resource type="Script" path="res://TextEdit2.gd" id="19_17al8"]
+[ext_resource type="Script" path="res://cutscene.gd" id="20_b8rh2"]
 
 [sub_resource type="Animation" id="Animation_s7fwb"]
 length = 0.001
@@ -217,10 +218,6 @@ _data = {
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a07e0"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_682lk"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y64ni"]
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vpnkg"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6eci1"]
@@ -303,11 +300,12 @@ texture = ExtResource("1_a1jc3")
 script = ExtResource("2_fi08h")
 
 [node name="block_input" type="Button" parent="Starting_animation"]
+visible = false
 modulate = Color(1, 1, 1, 0)
-offset_left = -662.0
-offset_top = -404.0
-offset_right = 683.0
-offset_bottom = 407.0
+offset_left = -680.969
+offset_top = -410.478
+offset_right = 664.031
+offset_bottom = 400.522
 script = ExtResource("14_bpuwa")
 
 [node name="main_menu" type="Sprite2D" parent="."]
@@ -393,13 +391,13 @@ autostart = true
 autostart = true
 
 [node name="Fnaf" type="TextEdit" parent="main_menu"]
-offset_left = -467.0
-offset_top = -290.0
-offset_right = -171.0
-offset_bottom = -43.0
+offset_left = -476.125
+offset_top = -330.601
+offset_right = -180.125
+offset_bottom = -34.6009
 theme_override_colors/background_color = Color(1, 1, 1, 0)
-theme_override_fonts/font = ExtResource("11_n1q3j")
-theme_override_font_sizes/font_size = 56
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 81
 theme_override_styles/normal = SubResource("StyleBoxEmpty_oaehv")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_8m6ny")
 theme_override_styles/read_only = SubResource("StyleBoxEmpty_38lqm")
@@ -415,12 +413,12 @@ drag_and_drop_selection_enabled = false
 middle_mouse_paste_enabled = false
 
 [node name="New_Game" type="TextEdit" parent="main_menu"]
-offset_left = -475.017
-offset_top = 24.4068
-offset_right = -216.017
-offset_bottom = 85.4068
-theme_override_fonts/font = ExtResource("11_n1q3j")
-theme_override_font_sizes/font_size = 56
+offset_left = -475.0
+offset_top = 12.0
+offset_right = -216.0
+offset_bottom = 82.0
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 81
 theme_override_styles/normal = SubResource("StyleBoxEmpty_f2yjj")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_j055n")
 theme_override_styles/read_only = SubResource("StyleBoxEmpty_ldcbh")
@@ -433,12 +431,12 @@ drag_and_drop_selection_enabled = false
 middle_mouse_paste_enabled = false
 
 [node name="TextEdit2" type="TextEdit" parent="main_menu"]
-offset_left = 212.595
-offset_top = 284.006
-offset_right = 602.595
-offset_bottom = 381.006
-theme_override_fonts/font = ExtResource("11_n1q3j")
-theme_override_font_sizes/font_size = 26
+offset_left = 117.37
+offset_top = 258.49
+offset_right = 642.37
+offset_bottom = 363.49
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 56
 theme_override_styles/normal = SubResource("StyleBoxEmpty_f7kl1")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_twy2p")
 theme_override_styles/read_only = SubResource("StyleBoxEmpty_2iywf")
@@ -453,12 +451,12 @@ middle_mouse_paste_enabled = false
 script = ExtResource("19_17al8")
 
 [node name="TextEdit" type="TextEdit" parent="main_menu"]
-offset_left = -613.426
-offset_top = 306.194
-offset_right = -497.426
-offset_bottom = 353.194
-theme_override_fonts/font = ExtResource("11_n1q3j")
-theme_override_font_sizes/font_size = 26
+offset_left = -605.675
+offset_top = 296.21
+offset_right = -489.675
+offset_bottom = 347.21
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 41
 theme_override_styles/normal = SubResource("StyleBoxEmpty_u2jrm")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_kx2dt")
 theme_override_styles/read_only = SubResource("StyleBoxEmpty_nkx4v")
@@ -473,41 +471,43 @@ script = ExtResource("18_kgn75")
 
 [node name="make_stuff_not_editable" type="Button" parent="main_menu"]
 modulate = Color(1, 1, 1, 0)
-offset_left = -605.0
-offset_top = -359.0
-offset_right = 725.0
-offset_bottom = -17.0
+offset_left = -616.747
+offset_top = -366.102
+offset_right = 713.253
+offset_bottom = -24.1017
 script = ExtResource("14_bpuwa")
 
 [node name="make_stuff_not_editable2" type="Button" parent="main_menu"]
 modulate = Color(1, 1, 1, 0)
-offset_left = -633.0
-offset_top = -98.0
-offset_right = -471.0
-offset_bottom = 354.0
+offset_left = -645.536
+offset_top = -109.831
+offset_right = -483.536
+offset_bottom = 342.169
 script = ExtResource("14_bpuwa")
 
 [node name="make_stuff_not_editable3" type="Button" parent="main_menu"]
 modulate = Color(1, 1, 1, 0)
-offset_left = 52.0
-offset_top = 206.0
-offset_right = 771.0
-offset_bottom = 523.0
+offset_left = 22.1453
+offset_top = 138.675
+offset_right = 741.145
+offset_bottom = 455.675
 script = ExtResource("14_bpuwa")
 
 [node name="make_stuff_not_editable4" type="Button" parent="main_menu"]
 modulate = Color(1, 1, 1, 0)
-offset_left = -718.616
-offset_top = 250.724
-offset_right = -342.616
-offset_bottom = 457.724
+offset_left = -736.332
+offset_top = 238.521
+offset_right = -360.332
+offset_bottom = 445.521
 script = ExtResource("14_bpuwa")
 
 [node name="New_game_button" type="Button" parent="main_menu"]
-offset_left = -486.0
-offset_top = 24.0
-offset_right = -210.0
-offset_bottom = 91.0
+offset_left = -490.519
+offset_top = 15.5316
+offset_right = -214.519
+offset_bottom = 82.5316
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 81
 theme_override_styles/normal = SubResource("StyleBoxEmpty_ko5ap")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_bbu4j")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_0octw")
@@ -515,36 +515,28 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_us36v")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_7el4i")
 script = ExtResource("12_41gd0")
 
-[node name="lil_arrows" type="TextEdit" parent="main_menu/New_game_button"]
+[node name="lil_arrows" type="Label" parent="main_menu/New_game_button"]
 layout_mode = 0
-offset_left = -75.0
-offset_top = -3.0
-offset_right = -5.0
-offset_bottom = 70.0
-theme_override_fonts/font = ExtResource("11_n1q3j")
-theme_override_font_sizes/font_size = 56
+offset_left = -42.0
+offset_top = -1.0
+offset_right = 5.0
+offset_bottom = 72.0
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 81
 theme_override_styles/normal = SubResource("StyleBoxEmpty_a07e0")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_682lk")
-theme_override_styles/read_only = SubResource("StyleBoxEmpty_y64ni")
 text = ">>"
-context_menu_enabled = false
-shortcut_keys_enabled = false
-selecting_enabled = false
-deselect_on_focus_loss_enabled = false
-drag_and_drop_selection_enabled = false
-middle_mouse_paste_enabled = false
 
 [node name="blip_sound" type="AudioStreamPlayer" parent="main_menu/New_game_button"]
 stream = ExtResource("17_blxvh")
 
 [node name="Continue_button" type="Button" parent="main_menu/New_game_button"]
 layout_mode = 0
-offset_left = -3.41177
-offset_top = 68.0801
-offset_right = 268.588
-offset_bottom = 125.08
-theme_override_fonts/font = ExtResource("11_n1q3j")
-theme_override_font_sizes/font_size = 56
+offset_left = -8.85806
+offset_top = 66.5639
+offset_right = 263.142
+offset_bottom = 132.564
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 81
 theme_override_styles/normal = SubResource("StyleBoxEmpty_vpnkg")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_6eci1")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_m1hv2")
@@ -553,24 +545,16 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_cwlbq")
 text = "Continue"
 script = ExtResource("13_hku4d")
 
-[node name="lil_arrows2" type="TextEdit" parent="main_menu/New_game_button/Continue_button"]
+[node name="lil_arrows2" type="Label" parent="main_menu/New_game_button/Continue_button"]
 layout_mode = 0
-offset_left = -74.1869
-offset_top = -4.43759
-offset_right = -2.18689
-offset_bottom = 64.5624
-theme_override_fonts/font = ExtResource("11_n1q3j")
-theme_override_font_sizes/font_size = 56
+offset_left = -33.2179
+offset_top = -2.21878
+offset_right = 15.7821
+offset_bottom = 74.7812
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 81
 theme_override_styles/normal = SubResource("StyleBoxEmpty_a07e0")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_682lk")
-theme_override_styles/read_only = SubResource("StyleBoxEmpty_y64ni")
 text = ">>"
-context_menu_enabled = false
-shortcut_keys_enabled = false
-selecting_enabled = false
-deselect_on_focus_loss_enabled = false
-drag_and_drop_selection_enabled = false
-middle_mouse_paste_enabled = false
 
 [node name="blip_sound2" type="AudioStreamPlayer" parent="main_menu/New_game_button/Continue_button"]
 stream = ExtResource("17_blxvh")
@@ -582,76 +566,76 @@ anchor_left = -1.237
 anchor_top = 3.63
 anchor_right = -1.237
 anchor_bottom = 3.63
-offset_left = 352.464
-offset_top = -155.91
-offset_right = 483.464
-offset_bottom = -118.91
-theme_override_fonts/font = ExtResource("11_n1q3j")
-theme_override_font_sizes/font_size = 26
+offset_left = 364.146
+offset_top = -186.329
+offset_right = 495.146
+offset_bottom = -149.329
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 41
 theme_override_styles/normal = SubResource("StyleBoxEmpty_kmgm3")
 text = "Night 1"
 
 [node name="Night2" type="Label" parent="main_menu/New_game_button/Continue_button"]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = -1.256
-anchor_top = 3.794
-anchor_right = -1.256
-anchor_bottom = 3.794
-offset_left = 357.632
-offset_top = -165.258
-offset_right = 488.632
-offset_bottom = -128.258
-theme_override_fonts/font = ExtResource("11_n1q3j")
-theme_override_font_sizes/font_size = 26
+anchor_left = -1.237
+anchor_top = 3.63
+anchor_right = -1.237
+anchor_bottom = 3.63
+offset_left = 364.146
+offset_top = -186.329
+offset_right = 495.146
+offset_bottom = -149.329
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 41
 theme_override_styles/normal = SubResource("StyleBoxEmpty_kmgm3")
 text = "Night 2"
 
 [node name="Night3" type="Label" parent="main_menu/New_game_button/Continue_button"]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = -1.423
-anchor_top = 3.77
-anchor_right = -1.423
-anchor_bottom = 3.77
-offset_left = 403.056
-offset_top = -163.89
-offset_right = 534.056
-offset_bottom = -126.89
-theme_override_fonts/font = ExtResource("11_n1q3j")
-theme_override_font_sizes/font_size = 26
+anchor_left = -1.237
+anchor_top = 3.63
+anchor_right = -1.237
+anchor_bottom = 3.63
+offset_left = 364.146
+offset_top = -186.329
+offset_right = 495.146
+offset_bottom = -149.329
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 41
 theme_override_styles/normal = SubResource("StyleBoxEmpty_kmgm3")
 text = "Night 3"
 
 [node name="Night4" type="Label" parent="main_menu/New_game_button/Continue_button"]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = -1.202
-anchor_top = 2.763
-anchor_right = -1.202
-anchor_bottom = 2.763
-offset_left = 342.944
-offset_top = -106.491
-offset_right = 473.944
-offset_bottom = -69.491
-theme_override_fonts/font = ExtResource("11_n1q3j")
-theme_override_font_sizes/font_size = 26
+anchor_left = -1.237
+anchor_top = 3.63
+anchor_right = -1.237
+anchor_bottom = 3.63
+offset_left = 364.146
+offset_top = -186.329
+offset_right = 495.146
+offset_bottom = -149.329
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 41
 theme_override_styles/normal = SubResource("StyleBoxEmpty_kmgm3")
 text = "Night 4"
 
 [node name="Night5" type="Label" parent="main_menu/New_game_button/Continue_button"]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = -1.664
-anchor_top = 3.536
-anchor_right = -1.664
-anchor_bottom = 3.536
-offset_left = 468.608
-offset_top = -150.552
-offset_right = 599.608
-offset_bottom = -113.552
-theme_override_fonts/font = ExtResource("11_n1q3j")
-theme_override_font_sizes/font_size = 26
+anchor_left = -1.237
+anchor_top = 3.63
+anchor_right = -1.237
+anchor_bottom = 3.63
+offset_left = 364.146
+offset_top = -186.329
+offset_right = 495.146
+offset_bottom = -149.329
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 41
 theme_override_styles/normal = SubResource("StyleBoxEmpty_kmgm3")
 text = "Night 5"
 
@@ -659,8 +643,10 @@ text = "Night 5"
 libraries = {
 "": SubResource("AnimationLibrary_quqxj")
 }
+script = ExtResource("20_b8rh2")
 
 [node name="Screenshot2023-03-24161018" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(576.5, 324.5)
 scale = Vector2(2.8803, 2.80952)
 texture = ExtResource("3_2yhue")
@@ -676,6 +662,6 @@ texture = ExtResource("3_31t2f")
 [connection signal="timeout" from="main_menu/animated_bar/second_timer" to="main_menu/animated_bar" method="_on_second_timer_timeout"]
 [connection signal="timeout" from="main_menu/static/last_timer" to="main_menu/static" method="_on_timer_timeout"]
 [connection signal="timeout" from="main_menu/static/second_last_timer" to="main_menu/static" method="_on_second_last_timer_timeout"]
-[connection signal="pressed" from="main_menu/New_game_button" to="Starting_animation" method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="main_menu/New_game_button" to="main_menu" method="_on_new_game_button_pressed"]
+[connection signal="pressed" from="main_menu/New_game_button" to="main_menu/cutscene" method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="main_menu/New_game_button/Continue_button" to="Starting_animation" method="_on_continue_button_pressed"]

@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://cr3cgwauo8vgw"
-path="res://.godot/imported/Consolas.ttf-32c49d935dab7e2d11ef0cf22870f936.fontdata"
+uid="uid://evtrahsg0bbx"
+path="res://.godot/imported/five-nights-at-freddys.ttf-85b470eedda014d360652daa725ee23e.fontdata"
 
 [deps]
 
-source_file="res://Consolas-Font/Consolas.ttf"
-dest_files=["res://.godot/imported/Consolas.ttf-32c49d935dab7e2d11ef0cf22870f936.fontdata"]
+source_file="res://Fnaf font/five-nights-at-freddys.ttf"
+dest_files=["res://.godot/imported/five-nights-at-freddys.ttf-85b470eedda014d360652daa725ee23e.fontdata"]
 
 [params]
 

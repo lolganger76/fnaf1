@@ -27,7 +27,8 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	pass
+	if game_on == true:
+			get_tree().paused = true
 
 
 func _on_timer_timeout():
@@ -48,6 +49,7 @@ func _on_timer_timeout():
 		await get_tree().create_timer(wait_time).timeout
 		statics.set_texture(static8)
 		await get_tree().create_timer(wait_time).timeout
+
 	
 
 
@@ -58,3 +60,4 @@ func _on_second_last_timer_timeout():
 		color.a = chosen_brightness
 		print(chosen_brightness)
 		modulate = color
+		
