@@ -1,13 +1,17 @@
 extends Button
 
 
+var grab_values = AllGlobalValues.is_night_1_complete
+var grab_values2 = AllGlobalValues.is_night_2_complete
+var grab_values3 = AllGlobalValues.is_night_3_complete
+var grab_values4 = AllGlobalValues.is_night_4_complete
+
 var check = false
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	$lil_arrows.set_visible(false)
-
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):

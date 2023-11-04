@@ -1,0 +1,16 @@
+extends Node
+
+var is_night_1_complete = true
+var is_night_2_complete = true
+var is_night_3_complete = true
+var is_night_4_complete = true
+var is_game_complete = false
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta):
+	pass
