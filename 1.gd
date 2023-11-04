@@ -91,7 +91,7 @@ func _on_timer_timeout():
 
 
 func _on_new_game_button_pressed():
-	game_on = true
+	AllGlobalValues.is_game_started = true
 	$freddy_lil_dark.set_visible(false)
 	$freddy_very_dark.set_visible(false)
 	$cutscene.play("Starting_cutscene")
