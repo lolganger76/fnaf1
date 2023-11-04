@@ -15,12 +15,12 @@
 [ext_resource type="Script" path="res://static.gd" id="9_thcwd"]
 [ext_resource type="Script" path="res://New_game_button.gd" id="12_41gd0"]
 [ext_resource type="Script" path="res://Continue_button.gd" id="13_hku4d"]
+[ext_resource type="Script" path="res://second_last_timer.gd" id="13_uyxpa"]
 [ext_resource type="FontFile" uid="uid://evtrahsg0bbx" path="res://Fnaf font/five-nights-at-freddys.ttf" id="14_2rhw0"]
 [ext_resource type="Script" path="res://Button.gd" id="14_bpuwa"]
 [ext_resource type="AudioStream" uid="uid://dsdp6vf7bhuer" path="res://sounds/FNaF 1 Audio/blip3.wav" id="17_blxvh"]
 [ext_resource type="Script" path="res://TextEdit.gd" id="18_kgn75"]
 [ext_resource type="Script" path="res://TextEdit2.gd" id="19_17al8"]
-[ext_resource type="Script" path="res://cutscene.gd" id="20_b8rh2"]
 
 [sub_resource type="Animation" id="Animation_s7fwb"]
 length = 0.001
@@ -308,7 +308,6 @@ offset_bottom = 400.522
 script = ExtResource("14_bpuwa")
 
 [node name="main_menu" type="Sprite2D" parent="."]
-visible = false
 position = Vector2(576, 324)
 scale = Vector2(0.903125, 0.901389)
 texture = ExtResource("1_hs34o")
@@ -387,6 +386,7 @@ autostart = true
 
 [node name="second_last_timer" type="Timer" parent="main_menu/static"]
 autostart = true
+script = ExtResource("13_uyxpa")
 
 [node name="Fnaf" type="TextEdit" parent="main_menu"]
 offset_left = -476.125
@@ -637,11 +637,18 @@ theme_override_font_sizes/font_size = 41
 theme_override_styles/normal = SubResource("StyleBoxEmpty_kmgm3")
 text = "Night 5"
 
+[node name="disable button" type="Button" parent="main_menu"]
+modulate = Color(1, 1, 1, 0)
+offset_left = -570.242
+offset_top = -48.8135
+offset_right = 637.758
+offset_bottom = 234.186
+script = ExtResource("14_bpuwa")
+
 [node name="cutscene" type="AnimationPlayer" parent="main_menu"]
 libraries = {
 "": SubResource("AnimationLibrary_quqxj")
 }
-script = ExtResource("20_b8rh2")
 
 [node name="Screenshot2023-03-24161018" type="Sprite2D" parent="."]
 position = Vector2(576.5, 324.5)
@@ -649,6 +656,7 @@ scale = Vector2(2.8803, 2.80952)
 texture = ExtResource("3_2yhue")
 
 [node name="warning_screen" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(570, 354)
 scale = Vector2(1, 0.990365)
 texture = ExtResource("3_31t2f")

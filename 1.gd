@@ -31,7 +31,7 @@ func _ready():
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-
+	
 	block_input += delta
 	
 	if block_input>=5:
@@ -47,6 +47,7 @@ func _process(delta):
 	if block_input>=5 && is_music_on == false:
 		$menu_music1.play()
 		$menu_music2.play()
+		$"disable button".set_visible(false)
 		is_music_on = true
 		
 	
@@ -55,7 +56,7 @@ func _process(delta):
 
 
 func _on_timer_timeout():
-	if game_on == false:	
+	if AllGlobalValues.is_game_started == false:	
 		var choice_of_length2 = length_of_pause2.randf_range(0.22, 0.25)
 		var choice_of_length = length_of_pause.randf_range(0.1, 0.15)
 		var choose_texture = choose_texture_number.randi_range(2, 6)
@@ -92,6 +93,10 @@ func _on_timer_timeout():
 
 func _on_new_game_button_pressed():
 	AllGlobalValues.is_game_started = true
+	$New_game_button/lil_arrows.set_visible(true)
 	$freddy_lil_dark.set_visible(false)
 	$freddy_very_dark.set_visible(false)
+	$"disable button".set_visible(true)
 	$cutscene.play("Starting_cutscene")
+	
+

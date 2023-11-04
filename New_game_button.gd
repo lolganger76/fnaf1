@@ -16,15 +16,16 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	await get_tree().create_timer(5).timeout
-	if self.is_hovered() == true && check == false && game_on == false:
-		$lil_arrows.set_visible(true)
-		$blip_sound.play()
-		check = true
-	elif self.is_hovered() == false:
-		$lil_arrows.set_visible(false)
-		check = false
-	if self.button_pressed == true:
-		AllGlobalValues.is_game_started = true	
+	if game_on == false:
+		await get_tree().create_timer(5).timeout
+		if self.is_hovered() == true && check == false && AllGlobalValues.is_game_started == false:
+			$lil_arrows.set_visible(true)
+			$blip_sound.play()
+			check = true
+		elif self.is_hovered() == false:
+			$lil_arrows.set_visible(false)
+			check = false	
+		if AllGlobalValues.is_game_started == true:
+			$lil_arrows.set_visible(true)
 		
 
