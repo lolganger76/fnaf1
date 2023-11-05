@@ -25,10 +25,13 @@ func _ready():
 	pass
 
 
+	
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	if game_on == true:
-			get_tree().paused = true
+	if AllGlobalValues.is_game_started == true:
+		return
+	
 
 
 func _on_timer_timeout():

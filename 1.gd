@@ -1,6 +1,7 @@
 extends Sprite2D
 
 
+var load_office = load("res://night112am.tscn")
 var game_on = AllGlobalValues.is_game_started
 var length_of_pause2 = RandomNumberGenerator.new()
 var length_of_pause = RandomNumberGenerator.new()
@@ -98,5 +99,12 @@ func _on_new_game_button_pressed():
 	$freddy_very_dark.set_visible(false)
 	$"disable button".set_visible(true)
 	$cutscene.play("Starting_cutscene")
+	await get_tree().create_timer(10).timeout
+	$menu_music1.stop()
+	$menu_music2.stop()
 	
 
+
+
+func _on_continue_button_pressed():
+	get_tree().change_scene_to_file("res://night112am.tscn")

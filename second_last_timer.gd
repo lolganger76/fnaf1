@@ -10,4 +10,4 @@ func _ready():
 func _process(delta):
 	if AllGlobalValues.is_game_started == true:
 		self.wait_time = 0.1
-		print(self.wait_time)
+		
