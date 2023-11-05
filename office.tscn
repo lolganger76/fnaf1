@@ -1,3 +1,10 @@
-[gd_scene format=3 uid="uid://u4es3pf1m2e7"]
+[gd_scene load_steps=3 format=3 uid="uid://u4es3pf1m2e7"]
 
-[node name="office" type="Node2D"]
+[ext_resource type="Texture2D" uid="uid://rg333qy20vgw" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/1-OFFICE.png" id="1_vn400"]
+[ext_resource type="Script" path="res://main_office.gd" id="2_ille1"]
+
+[node name="office" type="Sprite2D"]
+position = Vector2(602.12, 325)
+scale = Vector2(1, 0.905556)
+texture = ExtResource("1_vn400")
+script = ExtResource("2_ille1")
