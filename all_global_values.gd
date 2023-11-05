@@ -2,7 +2,7 @@ extends Node
 
 
 var is_game_started = false
-var is_night_1_complete = true
+var is_night_1_complete = false
 var is_night_2_complete = false
 var is_night_3_complete = false
 var is_night_4_complete = false
@@ -15,5 +15,5 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	print(is_game_started)
+	pass
 

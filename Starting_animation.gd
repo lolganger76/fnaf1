@@ -1,6 +1,7 @@
 extends Sprite2D
 
 
+var load_office = load("res://night112am.tscn")
 var game_on = AllGlobalValues.is_game_started
 
 
@@ -15,8 +16,11 @@ func _process(delta):
 
 
 func _on_new_game_button_pressed():
-	$block_input.set_visible(true)
-	game_on = true
+	await get_tree().create_timer(2).timeout
+	$starting_cutscene_pt2.play("cutscene_fade")
+	await get_tree().create_timer(8).timeout
+	get_tree().change_scene_to_file("res://night112am.tscn")
+	
 
 
 func _on_continue_button_pressed():
