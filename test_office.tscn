@@ -1,0 +1,37 @@
+[gd_scene load_steps=3 format=3 uid="uid://bntdkrdy8x0wc"]
+
+[ext_resource type="Texture2D" uid="uid://rg333qy20vgw" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/1-OFFICE.png" id="1_pthyh"]
+[ext_resource type="Script" path="res://test_office.gd" id="2_iac7r"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1159.0
+offset_bottom = 658.0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Control"]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -1.0
+offset_right = 1152.0
+offset_bottom = 657.0
+
+[node name="SubViewport" type="SubViewport" parent="Control/SubViewportContainer"]
+
+[node name="Control" type="Control" parent="Control/SubViewportContainer/SubViewport"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_iac7r")
+
+[node name="Sprite2D" type="TextureRect" parent="Control/SubViewportContainer/SubViewport/Control"]
+layout_mode = 0
+offset_left = 0.00012207
+offset_top = -4.99997
+offset_right = 1600.0
+offset_bottom = 715.0
+scale = Vector2(0.72125, 0.905556)
+texture = ExtResource("1_pthyh")
