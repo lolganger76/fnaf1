@@ -10,7 +10,7 @@ var is_it_over = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	pass # Replace with function body.
+	$fan_buzzing.play()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -23,7 +23,9 @@ func _process(delta):
 	block_input += delta
 	self.position.x = int(round(self.position.x))
 	var speed = Input.get_last_mouse_velocity()
-	print(speed.x)
+	
+
+	
 	
 	
 	if block_input>=5:
@@ -35,15 +37,29 @@ func _process(delta):
 		else:
 			is_escape_pressed = false
 			time = 0	
-	if mouse_location.x > 570 && position.x != 352 && is_mouse_paused == false:
+	if mouse_location.x > 570 && position.x > -186 && is_mouse_paused == false:
 		position.x -= 1
-	elif mouse_location.x < 570 && position.x != 798 && is_mouse_paused == false:
+	if mouse_location.x > 784 && position.x > -186 && is_mouse_paused == false:
+		position.x -= 2
+	if mouse_location.x > 1020 && position.x > -186 && is_mouse_paused == false:
+		position.x -= 3
+	if mouse_location.x < 570 && position.x < 172 && is_mouse_paused == false:
 		position.x += 1
-	elif position.x == 798 && is_mouse_paused == false:
-		position.x += 0
-	if mouse_location.x >= 531 && mouse_location.x <= 616:
+	if mouse_location.x < 344 && position.x < 172 && is_mouse_paused == false:
+		position.x += 2	
+	if mouse_location.x < 150 && position.x < 172 && is_mouse_paused == false:
+		position.x += 3
+	if mouse_location.x >= 500 && mouse_location.x <= 670:
 		is_mouse_paused = true
 	else:
 		is_mouse_paused = false
 
 
+
+
+func _on_timer_timeout():
+	$fan_buzzing.play()
+
+
+func _on_fan_timer_timeout():
+	$AnimationPlayer.play("fan_animation")
