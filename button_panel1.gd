@@ -29,6 +29,5 @@ func _process(delta):
 func _on_close_left_door_toggled(button_pressed):
 	panel_color.set_texture(door_on)
 	emit_signal("is_door_closed")
-	await get_tree().create_timer(0.1).timeout
 	if $close_left_door.button_pressed == false:
 		panel_color.set_texture(door_off)

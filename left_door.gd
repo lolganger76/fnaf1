@@ -1,6 +1,8 @@
 extends Sprite2D
 
 
+var is_anim_done = true
+var wait_time = 0.06
 var door1 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/LEFT/1.png")
 var door2 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/LEFT/2.png")
 var door3 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/LEFT/3.png")
@@ -23,70 +25,85 @@ var door14 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_O
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	pass # Replace with function body.
+	pass
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	pass
 
+func door_close():
+	await get_tree().create_timer(wait_time).timeout
+	door_animation.set_texture(door1)
+	await get_tree().create_timer(wait_time).timeout
+	door_animation.set_texture(door2)
+	await get_tree().create_timer(wait_time).timeout
+	door_animation.set_texture(door3)
+	await get_tree().create_timer(wait_time).timeout
+	door_animation.set_texture(door4)
+	await get_tree().create_timer(wait_time).timeout
+	door_animation.set_texture(door5)
+	await get_tree().create_timer(wait_time).timeout
+	door_animation.set_texture(door6)
+	await get_tree().create_timer(wait_time).timeout
+	door_animation.set_texture(door7)
+	await get_tree().create_timer(wait_time).timeout
+	door_animation.set_texture(door8)
+	await get_tree().create_timer(wait_time).timeout
+	door_animation.set_texture(door9)
+	await get_tree().create_timer(wait_time).timeout
+	door_animation.set_texture(door10)
+	await get_tree().create_timer(wait_time).timeout
+	door_animation.set_texture(door11)
+	await get_tree().create_timer(wait_time).timeout
+	door_animation.set_texture(door12)
+	await get_tree().create_timer(wait_time).timeout
+	door_animation.set_texture(door13)
+	await get_tree().create_timer(wait_time).timeout
+	door_animation.set_texture(door14)
+	is_anim_done = false
+
+func door_open():
+		door_animation.set_texture(door13)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door12)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door11)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door10)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door9)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door8)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door7)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door6)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door5)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door4)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door3)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door2)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door1)
+		is_anim_done = true
+
+
+
+
 
 func _on_close_left_door_toggled(button_pressed):
-	await get_tree().create_timer(0.1).timeout
-	door_animation.set_texture(door1)
-	await get_tree().create_timer(0.1).timeout
-	door_animation.set_texture(door2)
-	await get_tree().create_timer(0.1).timeout
-	door_animation.set_texture(door3)
-	await get_tree().create_timer(0.1).timeout
-	door_animation.set_texture(door4)
-	await get_tree().create_timer(0.1).timeout
-	door_animation.set_texture(door5)
-	await get_tree().create_timer(0.1).timeout
-	door_animation.set_texture(door6)
-	await get_tree().create_timer(0.1).timeout
-	door_animation.set_texture(door7)
-	await get_tree().create_timer(0.1).timeout
-	door_animation.set_texture(door8)
-	await get_tree().create_timer(0.1).timeout
-	door_animation.set_texture(door9)
-	await get_tree().create_timer(0.1).timeout
-	door_animation.set_texture(door10)
-	await get_tree().create_timer(0.1).timeout
-	door_animation.set_texture(door11)
-	await get_tree().create_timer(0.1).timeout
-	door_animation.set_texture(door12)
-	await get_tree().create_timer(0.1).timeout
-	door_animation.set_texture(door13)
-	await get_tree().create_timer(0.1).timeout
-	door_animation.set_texture(door14)
-	await get_tree().create_timer(0.1).timeout
-	if button_pressed == false:
-		door_animation.set_texture(door14)
-		await get_tree().create_timer(0.1).timeout
-		door_animation.set_texture(door13)
-		await get_tree().create_timer(0.1).timeout
-		door_animation.set_texture(door12)
-		await get_tree().create_timer(0.1).timeout
-		door_animation.set_texture(door11)
-		await get_tree().create_timer(0.1).timeout
-		door_animation.set_texture(door10)
-		await get_tree().create_timer(0.1).timeout
-		door_animation.set_texture(door9)
-		await get_tree().create_timer(0.1).timeout
-		door_animation.set_texture(door8)
-		await get_tree().create_timer(0.1).timeout
-		door_animation.set_texture(door7)
-		await get_tree().create_timer(0.1).timeout
-		door_animation.set_texture(door6)
-		await get_tree().create_timer(0.1).timeout
-		door_animation.set_texture(door5)
-		await get_tree().create_timer(0.1).timeout
-		door_animation.set_texture(door4)
-		await get_tree().create_timer(0.1).timeout
-		door_animation.set_texture(door3)
-		await get_tree().create_timer(0.1).timeout
-		door_animation.set_texture(door2)
-		await get_tree().create_timer(0.1).timeout
-		door_animation.set_texture(door1)
-		await get_tree().create_timer(0.1).timeout
+	if button_pressed == true && is_anim_done == true:	
+		$button_panel_left/close_left_door.disabled = true
+		door_close()
+		await door_close()
+		$button_panel_left/close_left_door.disabled = false
+	if button_pressed == false && is_anim_done == false:
+		$button_panel_left/close_left_door.disabled = true
+		door_open()
+		await door_open()
+		$button_panel_left/close_left_door.disabled = false
+

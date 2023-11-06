@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bdfdml23f254i" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/RIGHT/1-STOPPED.png" id="3_tbqkw"]
 [ext_resource type="Texture2D" uid="uid://bpxfp68qkpkkd" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/LEFT/1-STOPPED.png" id="4_qr4xr"]
 [ext_resource type="Texture2D" uid="uid://dxbd1twgbktkr" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FAN/1.png" id="5_4i0vr"]
-[ext_resource type="Texture2D" uid="uid://dcagqfxtwdvh2" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/LEFT/14.png" id="5_xdi27"]
+[ext_resource type="Texture2D" uid="uid://bu4jfe45d8qxi" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/LEFT/1.png" id="5_wd8ws"]
 [ext_resource type="Script" path="res://button_panel1.gd" id="6_kglsb"]
 [ext_resource type="Script" path="res://fan.gd" id="6_p5t54"]
 [ext_resource type="Script" path="res://left_door.gd" id="6_wwtqk"]
@@ -49,15 +49,16 @@ script = ExtResource("6_p5t54")
 [node name="left_door" type="Sprite2D" parent="main_office"]
 position = Vector2(-627.955, -1.38101)
 scale = Vector2(0.886413, 1)
-texture = ExtResource("5_xdi27")
+texture = ExtResource("5_wd8ws")
 script = ExtResource("6_wwtqk")
 
-[node name="button_panel_left" type="Sprite2D" parent="main_office"]
-position = Vector2(-728.12, 15.4601)
+[node name="button_panel_left" type="Sprite2D" parent="main_office/left_door"]
+position = Vector2(-113, 16.8411)
+scale = Vector2(1.12814, 1)
 texture = ExtResource("4_qr4xr")
 script = ExtResource("6_kglsb")
 
-[node name="close_left_door" type="Button" parent="main_office/button_panel_left"]
+[node name="close_left_door" type="Button" parent="main_office/left_door/button_panel_left"]
 modulate = Color(1, 1, 1, 0)
 offset_left = -30.0
 offset_top = -81.0
@@ -65,7 +66,7 @@ offset_right = 31.0
 offset_bottom = 3.0
 toggle_mode = true
 
-[node name="open_left_lights" type="Button" parent="main_office/button_panel_left"]
+[node name="open_left_lights" type="Button" parent="main_office/left_door/button_panel_left"]
 offset_left = -30.0
 offset_top = 3.0
 offset_right = 32.0
@@ -107,8 +108,8 @@ autostart = true
 wait_time = 0.3
 autostart = true
 
-[connection signal="is_door_closed" from="main_office/button_panel_left" to="main_office" method="_on_button_panel_left_is_door_closed"]
-[connection signal="toggled" from="main_office/button_panel_left/close_left_door" to="main_office/button_panel_left" method="_on_close_left_door_toggled"]
-[connection signal="toggled" from="main_office/button_panel_left/close_left_door" to="main_office/left_door" method="_on_close_left_door_toggled"]
+[connection signal="is_door_closed" from="main_office/left_door/button_panel_left" to="main_office" method="_on_button_panel_left_is_door_closed"]
+[connection signal="toggled" from="main_office/left_door/button_panel_left/close_left_door" to="main_office/left_door" method="_on_close_left_door_toggled"]
+[connection signal="toggled" from="main_office/left_door/button_panel_left/close_left_door" to="main_office/left_door/button_panel_left" method="_on_close_left_door_toggled"]
 [connection signal="timeout" from="main_office/music_replay" to="main_office" method="_on_timer_timeout"]
 [connection signal="timeout" from="main_office/fan_timer" to="main_office" method="_on_fan_timer_timeout"]
