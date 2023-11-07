@@ -1,16 +1,17 @@
 extends Sprite2D
 signal is_door_closed()
 signal is_light_closed()
-var right_door_opened = false
-var right_light_opened = false
+var right_door_opened = true
+var right_light_opened = true
+var both = false
 
-var door_off2 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/RIGHT/1-STOPPED.png")
-var door_on2 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/RIGHT/2-DOOR.png")
-var lights_on2 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/RIGHT/3.png")
-var lights_off2 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/RIGHT/1-STOPPED.png")
-var both_on2 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/RIGHT/4-BOTH.png")
+var door_off = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/RIGHT/1-STOPPED.png")
+var door_on = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/RIGHT/2-DOOR.png")
+var lights_on = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/RIGHT/3.png")
+var lights_off = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/RIGHT/1-STOPPED.png")
+var both_on = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/RIGHT/4-BOTH.png")
 
-@onready var panel_color2 = get_node(".")
+@onready var panel_color = get_node(".")
 
 
 
@@ -21,18 +22,34 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	pass
+	if right_door_opened == false && right_light_opened == false:
+		panel_color.set_texture(both_on)
+	elif $close_right_door.button_pressed == true:
+		panel_color.set_texture(door_on)
+	elif $open_right_lights.button_pressed == true:
+		panel_color.set_texture(lights_on)
+
+
+
+func _on_close_right_door_toggled(button_pressed):
+	panel_color.set_texture(door_on)
+	right_door_opened = false
+	emit_signal("is_door_closed")
+	if $close_right_door.button_pressed == false:
+		right_door_opened = true
+		panel_color.set_texture(door_off)
+		print("work")
 
 
 
 
 func _on_open_right_lights_toggled(button_pressed):
-	pass
+	panel_color.set_texture(lights_on)
+	right_light_opened = false
+	emit_signal("is_light_closed")
+	if $open_right_lights.button_pressed == false:
+		right_light_opened = true
+		panel_color.set_texture(lights_off)
 
 
-func _on_close_right_door_toggled(button_pressed):
-	panel_color2.set_texture(door_on2)
-	emit_signal("is_door_closed")
-	if $close_right_door.button_pressed == false:
-		panel_color2.set_texture(door_off2)
-		print("work")
+
