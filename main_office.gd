@@ -40,17 +40,17 @@ func _process(delta):
 			is_escape_pressed = false
 			time = 0	
 	if mouse_location.x > 570 && position.x > -186 && is_mouse_paused == false:
-		position.x -= 1
-	if mouse_location.x > 784 && position.x > -186 && is_mouse_paused == false:
 		position.x -= 2
-	if mouse_location.x > 1020 && position.x > -186 && is_mouse_paused == false:
+	if mouse_location.x > 784 && position.x > -186 && is_mouse_paused == false:
 		position.x -= 3
+	if mouse_location.x > 1020 && position.x > -186 && is_mouse_paused == false:
+		position.x -= 4
 	if mouse_location.x < 570 && position.x < 172 && is_mouse_paused == false:
-		position.x += 1
+		position.x += 2
 	if mouse_location.x < 344 && position.x < 172 && is_mouse_paused == false:
-		position.x += 2	
+		position.x += 3	
 	if mouse_location.x < 150 && position.x < 172 && is_mouse_paused == false:
-		position.x += 3
+		position.x += 4
 	if mouse_location.x >= 500 && mouse_location.x <= 670:
 		is_mouse_paused = true
 	else:

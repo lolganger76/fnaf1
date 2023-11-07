@@ -2,7 +2,7 @@ extends Sprite2D
 
 
 var is_anim_done = true
-var wait_time = 0.06
+var wait_time = 0.03
 var door1 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/LEFT/1.png")
 var door2 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/LEFT/2.png")
 var door3 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/LEFT/3.png")
@@ -97,11 +97,13 @@ func door_open():
 
 func _on_close_left_door_toggled(button_pressed):
 	if button_pressed == true && is_anim_done == true:	
+		$door_sound.play()
 		$button_panel_left/close_left_door.disabled = true
 		door_close()
 		await door_close()
 		$button_panel_left/close_left_door.disabled = false
 	if button_pressed == false && is_anim_done == false:
+		$door_sound.play()
 		$button_panel_left/close_left_door.disabled = true
 		door_open()
 		await door_open()
