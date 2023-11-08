@@ -79,7 +79,7 @@ modulate = Color(1, 1, 1, 0)
 offset_left = -30.0
 offset_top = -7.0
 offset_right = 32.0
-offset_bottom = 89.0
+offset_bottom = 139.0
 toggle_mode = true
 
 [node name="door_sound" type="AudioStreamPlayer" parent="main_office/left_door"]
@@ -151,11 +151,13 @@ autostart = true
 
 [connection signal="timeout" from="main_office/left_light_on/light_timer" to="main_office/left_light_on" method="_on_light_timer_timeout"]
 [connection signal="is_door_closed" from="main_office/left_door/button_panel_left" to="main_office" method="_on_button_panel_left_is_door_closed"]
+[connection signal="is_light_closed" from="main_office/left_door/button_panel_left" to="main_office/right_door/button_panel_right" method="_on_button_panel_left_is_light_closed"]
 [connection signal="toggled" from="main_office/left_door/button_panel_left/close_left_door" to="main_office/left_door" method="_on_close_left_door_toggled"]
 [connection signal="toggled" from="main_office/left_door/button_panel_left/close_left_door" to="main_office/left_door/button_panel_left" method="_on_close_left_door_toggled"]
 [connection signal="toggled" from="main_office/left_door/button_panel_left/open_left_lights" to="main_office/left_light_on" method="_on_open_left_lights_toggled"]
 [connection signal="toggled" from="main_office/left_door/button_panel_left/open_left_lights" to="main_office/left_door/button_panel_left" method="_on_open_left_lights_toggled"]
 [connection signal="timeout" from="main_office/right_light_on/right_light_timer" to="main_office/right_light_on" method="_on_right_light_timer_timeout"]
+[connection signal="is_light_closed" from="main_office/right_door/button_panel_right" to="main_office/left_door/button_panel_left" method="_on_button_panel_right_is_light_closed"]
 [connection signal="toggled" from="main_office/right_door/button_panel_right/open_right_lights" to="main_office/right_light_on" method="_on_open_right_lights_toggled"]
 [connection signal="toggled" from="main_office/right_door/button_panel_right/open_right_lights" to="main_office/right_door" method="_on_open_right_lights_toggled"]
 [connection signal="toggled" from="main_office/right_door/button_panel_right/open_right_lights" to="main_office/right_door/button_panel_right" method="_on_open_right_lights_toggled"]

@@ -5,6 +5,8 @@ var left_door_opened = true
 var left_light_opened = true
 
 
+var lights = true
+
 
 var door_off = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/LEFT/1-STOPPED.png") #these just preloads textures for later use
 var door_on = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/LEFT/2-DOOR.png")
@@ -42,19 +44,24 @@ func _on_close_left_door_toggled(button_pressed): #makes the button turn green t
 			panel_color.set_texture(door_off)
 
 
-func _on_open_left_lights_toggled(button_pressed): ##makes the button white to show lights being on, it also checks if the other light is on as both lights cant be on at the same time
-	if AllGlobalValues.is_left_light_on == false:
-			AllGlobalValues.is_left_light_on = true
+func _on_open_left_lights_toggled(button_pressed): #makes the button white to show lights being on, it also checks if the other light is on as both lights cant be on at the same time
 			panel_color.set_texture(lights_on)
 			left_light_opened = false
+			lights = false
 			emit_signal("is_light_closed")
 			if $open_left_lights.button_pressed == false:
-				AllGlobalValues.is_left_light_on = false
+				lights = true
 				left_light_opened = true
 				panel_color.set_texture(lights_off)
-			elif $open_left_lights.button_pressed == true and AllGlobalValues.is_right_light_on == true:
-				AllGlobalValues.is_left_light_on = false
-				left_light_opened = true
-				panel_color.set_texture(lights_off)
+			
 				
 
+
+
+func _on_button_panel_right_is_light_closed():
+	while lights == false:
+		$open_left_lights.button_pressed = false
+		await get_tree().create_timer(0.06).timeout
+		print("worked")
+		left_light_opened = true
+		panel_color.set_texture(lights_off)
