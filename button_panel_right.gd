@@ -7,7 +7,7 @@ var both = false
 
 var door_off = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/RIGHT/1-STOPPED.png")
 var door_on = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/RIGHT/2-DOOR.png")
-var lights_on = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/RIGHT/3.png")
+var lights_on = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/RIGHT/3-LIGHT.png")
 var lights_off = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/RIGHT/1-STOPPED.png")
 var both_on = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/RIGHT/4-BOTH.png")
 
@@ -38,18 +38,22 @@ func _on_close_right_door_toggled(button_pressed):
 	if $close_right_door.button_pressed == false:
 		right_door_opened = true
 		panel_color.set_texture(door_off)
-		print("work")
 
 
 
 
 func _on_open_right_lights_toggled(button_pressed):
-	panel_color.set_texture(lights_on)
-	right_light_opened = false
-	emit_signal("is_light_closed")
-	if $open_right_lights.button_pressed == false:
-		right_light_opened = true
-		panel_color.set_texture(lights_off)
-
-
+	if AllGlobalValues.is_right_light_on == false:
+		AllGlobalValues.is_right_light_on = true
+		panel_color.set_texture(lights_on)
+		right_light_opened = false
+		emit_signal("is_light_closed")
+		if $open_right_lights.button_pressed == false:
+			AllGlobalValues.is_right_light_on = false
+			right_light_opened = true
+			panel_color.set_texture(lights_off)
+		elif $open_right_lights.button_pressed == true and AllGlobalValues.is_left_light_on == true:
+				AllGlobalValues.is_right_light_on = false
+				right_light_opened = true
+				panel_color.set_texture(lights_off)
 

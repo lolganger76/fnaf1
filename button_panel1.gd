@@ -1,18 +1,18 @@
 extends Sprite2D
-signal is_door_closed()
-signal is_light_closed()
+signal is_door_closed() #signal emitted for later use to detect if door is closed
+signal is_light_closed() #signal emitted for later use to detect if lights are closed
 var left_door_opened = true
 var left_light_opened = true
-var both = false
 
 
-var door_off = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/LEFT/1-STOPPED.png")
+
+var door_off = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/LEFT/1-STOPPED.png") #these just preloads textures for later use
 var door_on = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/LEFT/2-DOOR.png")
 var lights_on = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/LEFT/3-LIGHT.png")
 var lights_off = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/LEFT/1-STOPPED.png")
 var both_on = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/LEFT/4-BOTH.png")
 
-@onready var panel_color = get_node(".")
+@onready var panel_color = get_node(".") #this is basically the same concept like how in github you do "git add .", the "." means all
 
 
 
@@ -21,8 +21,8 @@ func _ready():
 	pass # Replace with function body.
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
+
+func _process(delta): #code for making the panel show "on" for both door and lights
 	if left_door_opened == false && left_light_opened == false:
 		panel_color.set_texture(both_on)
 	elif $close_left_door.button_pressed == true:
@@ -33,7 +33,7 @@ func _process(delta):
 
 
 
-func _on_close_left_door_toggled(button_pressed):
+func _on_close_left_door_toggled(button_pressed): #makes the button turn green to show door being on 
 		panel_color.set_texture(door_on)
 		left_door_opened = false
 		emit_signal("is_door_closed")
@@ -42,10 +42,19 @@ func _on_close_left_door_toggled(button_pressed):
 			panel_color.set_texture(door_off)
 
 
-func _on_open_left_lights_toggled(button_pressed):
-		panel_color.set_texture(lights_on)
-		left_light_opened = false
-		emit_signal("is_light_closed")
-		if $open_left_lights.button_pressed == false:
-			left_light_opened = true
-			panel_color.set_texture(lights_off)
+func _on_open_left_lights_toggled(button_pressed): ##makes the button white to show lights being on, it also checks if the other light is on as both lights cant be on at the same time
+	if AllGlobalValues.is_left_light_on == false:
+			AllGlobalValues.is_left_light_on = true
+			panel_color.set_texture(lights_on)
+			left_light_opened = false
+			emit_signal("is_light_closed")
+			if $open_left_lights.button_pressed == false:
+				AllGlobalValues.is_left_light_on = false
+				left_light_opened = true
+				panel_color.set_texture(lights_off)
+			elif $open_left_lights.button_pressed == true and AllGlobalValues.is_right_light_on == true:
+				AllGlobalValues.is_left_light_on = false
+				left_light_opened = true
+				panel_color.set_texture(lights_off)
+				
+

@@ -1,8 +1,8 @@
 extends Sprite2D
 
 var is_anim_done = true
-var wait_time = 0.03
-var door = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/STOPPED/104.png")
+var wait_time = 0.03 #this is just to prevent having to edit every single thing if the time was too low or too high
+var door = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/STOPPED/104.png") #preloads textures
 var door1 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/LEFT/1.png")
 var door2 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/LEFT/2.png")
 var door3 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/LEFT/3.png")
@@ -19,20 +19,20 @@ var door13 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_O
 var door14 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/LEFT/14.png")
 
 
-@onready var door_animation = get_node(".")
+@onready var door_animation = get_node(".") #gets all textures preloaded
 
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	self.flip_h = true
+	pass
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	pass
 
-func door_close():
+func door_close(): #this is the door closing animation
 	await get_tree().create_timer(wait_time).timeout
 	door_animation.set_texture(door1)
 	await get_tree().create_timer(wait_time).timeout
@@ -63,7 +63,7 @@ func door_close():
 	door_animation.set_texture(door14)
 	is_anim_done = false
 
-func door_open():
+func door_open(): #this is the door opening animation
 		door_animation.set_texture(door13)
 		await get_tree().create_timer(wait_time).timeout
 		door_animation.set_texture(door12)
@@ -91,7 +91,7 @@ func door_open():
 		door_animation.set_texture(door1)
 		is_anim_done = true
 
-func _on_close_right_door_toggled(button_pressed):
+func _on_close_right_door_toggled(button_pressed): #activates the animation when door button is pressed and forces you to wait until the animations are done before being able to click the door button again
 	if button_pressed == true && is_anim_done == true:	
 		$door_sound2.play()
 		$button_panel_right/close_right_door.disabled = true
@@ -109,5 +109,5 @@ func _on_close_right_door_toggled(button_pressed):
 
 
 
-func _on_open_right_lights_toggled(button_pressed):
-	door_animation.set_texture(door)
+
+

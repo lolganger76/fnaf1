@@ -1,7 +1,8 @@
 extends Node
 
 
-
+var is_left_light_on = false
+var is_right_light_on = false
 var is_game_started = false
 var is_night_1_complete = false
 var is_night_2_complete = false
