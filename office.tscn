@@ -18,7 +18,7 @@
 [ext_resource type="AudioStream" uid="uid://co6djtx8judxd" path="res://sounds/FNaF 1 Audio/BallastHumMedium2.wav" id="12_4stu0"]
 [ext_resource type="Texture2D" uid="uid://b6o4y6c7m6nox" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/RIGHT_LIGHT.png" id="13_llpx1"]
 [ext_resource type="Script" path="res://right_light_on.gd" id="14_uanan"]
-[ext_resource type="Texture2D" uid="uid://bwvs1sr3xg4oe" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/STOPPED/104.png" id="15_0k6x2"]
+[ext_resource type="Texture2D" uid="uid://db3dql18pxjp" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/STOPPED/103.png" id="15_xxkgr"]
 [ext_resource type="Script" path="res://right_door.gd" id="16_8l20b"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_upls2"]
@@ -42,11 +42,13 @@ texture = ExtResource("5_4i0vr")
 script = ExtResource("6_p5t54")
 
 [node name="left_light_on" type="Sprite2D" parent="main_office"]
-position = Vector2(-535.39, 0)
+position = Vector2(-535.49, 0)
 texture = ExtResource("5_mh8ys")
 script = ExtResource("6_gnpmb")
 
 [node name="light_timer" type="Timer" parent="main_office/left_light_on"]
+wait_time = 0.1
+autostart = true
 
 [node name="light_sound" type="AudioStreamPlayer" parent="main_office/left_light_on"]
 stream = ExtResource("12_4stu0")
@@ -84,19 +86,22 @@ toggle_mode = true
 stream = ExtResource("9_ib4l4")
 
 [node name="right_light_on" type="Sprite2D" parent="main_office"]
-position = Vector2(533.93, 0)
+position = Vector2(534.515, 0)
 texture = ExtResource("13_llpx1")
 script = ExtResource("14_uanan")
 
 [node name="right_light_timer" type="Timer" parent="main_office/right_light_on"]
+wait_time = 0.1
+autostart = true
 
 [node name="light_sound2" type="AudioStreamPlayer" parent="main_office/right_light_on"]
 stream = ExtResource("12_4stu0")
 
 [node name="right_door" type="Sprite2D" parent="main_office"]
-position = Vector2(585.16, -1.38101)
+position = Vector2(592.78, -1.381)
 scale = Vector2(0.886413, 1)
-texture = ExtResource("15_0k6x2")
+texture = ExtResource("15_xxkgr")
+flip_h = true
 script = ExtResource("16_8l20b")
 
 [node name="button_panel_right" type="Sprite2D" parent="main_office/right_door"]
@@ -152,9 +157,9 @@ autostart = true
 [connection signal="toggled" from="main_office/left_door/button_panel_left/open_left_lights" to="main_office/left_door/button_panel_left" method="_on_open_left_lights_toggled"]
 [connection signal="timeout" from="main_office/right_light_on/right_light_timer" to="main_office/right_light_on" method="_on_right_light_timer_timeout"]
 [connection signal="toggled" from="main_office/right_door/button_panel_right/open_right_lights" to="main_office/right_light_on" method="_on_open_right_lights_toggled"]
-[connection signal="toggled" from="main_office/right_door/button_panel_right/open_right_lights" to="main_office/right_door/button_panel_right" method="_on_open_right_lights_toggled"]
 [connection signal="toggled" from="main_office/right_door/button_panel_right/open_right_lights" to="main_office/right_door" method="_on_open_right_lights_toggled"]
-[connection signal="toggled" from="main_office/right_door/button_panel_right/close_right_door" to="main_office/right_door/button_panel_right" method="_on_close_right_door_toggled"]
+[connection signal="toggled" from="main_office/right_door/button_panel_right/open_right_lights" to="main_office/right_door/button_panel_right" method="_on_open_right_lights_toggled"]
 [connection signal="toggled" from="main_office/right_door/button_panel_right/close_right_door" to="main_office/right_door" method="_on_close_right_door_toggled"]
+[connection signal="toggled" from="main_office/right_door/button_panel_right/close_right_door" to="main_office/right_door/button_panel_right" method="_on_close_right_door_toggled"]
 [connection signal="timeout" from="main_office/music_replay" to="main_office" method="_on_timer_timeout"]
 [connection signal="timeout" from="main_office/fan_timer" to="main_office" method="_on_fan_timer_timeout"]
