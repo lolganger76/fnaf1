@@ -25,32 +25,31 @@ func _ready():
 
 
 func _process(delta): #code for making the panel show "on" for both door and lights
+	print(lights)
 	if left_door_opened == false && left_light_opened == false:
 		panel_color.set_texture(both_on)
 	elif $close_left_door.button_pressed == true:
 		panel_color.set_texture(door_on)
 	elif $open_left_lights.button_pressed == true:
 		panel_color.set_texture(lights_on)
-
-
+	if lights == false:
+		panel_color.set_texture(lights_off)
 
 
 func _on_close_left_door_toggled(button_pressed): #makes the button turn green to show door being on 
-		panel_color.set_texture(door_on)
-		left_door_opened = false
-		emit_signal("is_door_closed")
-		if $close_left_door.button_pressed == false:
-			left_door_opened = true
-			panel_color.set_texture(door_off)
+	panel_color.set_texture(door_on)
+	left_door_opened = false
+	emit_signal("is_door_closed")
+	if $close_left_door.button_pressed == false:
+		left_door_opened = true
+		panel_color.set_texture(door_off)
 
 
 func _on_open_left_lights_toggled(button_pressed): #makes the button white to show lights being on, it also checks if the other light is on as both lights cant be on at the same time
 			panel_color.set_texture(lights_on)
 			left_light_opened = false
-			lights = false
 			emit_signal("is_light_closed")
-			if $open_left_lights.button_pressed == false:
-				lights = true
+			if $open_left_lights.button_pressed == false && left_light_opened == false:
 				left_light_opened = true
 				panel_color.set_texture(lights_off)
 			
@@ -59,9 +58,7 @@ func _on_open_left_lights_toggled(button_pressed): #makes the button white to sh
 
 
 func _on_button_panel_right_is_light_closed():
-	while lights == false:
-		$open_left_lights.button_pressed = false
-		await get_tree().create_timer(0.06).timeout
-		print("worked")
-		left_light_opened = true
-		panel_color.set_texture(lights_off)
+		lights = false
+		if left_light_opened == true:
+			lights = true
+		

@@ -30,6 +30,8 @@ func _process(delta):
 		panel_color.set_texture(door_on)
 	elif $open_right_lights.button_pressed == true:
 		panel_color.set_texture(lights_on)
+	if lights == false:
+		panel_color.set_texture(lights_off)
 
 
 
@@ -48,21 +50,17 @@ func _on_close_right_door_toggled(button_pressed):
 func _on_open_right_lights_toggled(button_pressed):
 		panel_color.set_texture(lights_on)
 		right_light_opened = false
-		lights = false
 		emit_signal("is_light_closed")
-		if $open_right_lights.button_pressed == false:
-			lights = true
+		if $open_right_lights.button_pressed == false && right_light_opened == false:
 			right_light_opened = true
 			panel_color.set_texture(lights_off)
+		
 
 
 
 
 
 func _on_button_panel_left_is_light_closed():
-	while lights == false:
-		$open_right_lights.button_pressed = false
-		await get_tree().create_timer(0.06).timeout
-		print("worked")
-		right_light_opened = true
-		panel_color.set_texture(lights_off)
+		lights = false
+		if right_light_opened == true:
+			lights = true
