@@ -4,6 +4,7 @@ signal is_light_closed() #signal emitted for later use to detect if lights are c
 var left_door_opened = true
 var left_light_opened = true
 
+var first_press = false
 
 var lights = true
 
@@ -20,23 +21,25 @@ var both_on = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	pass # Replace with function body.
+	pass
 
 
 
 func _process(delta): #code for making the panel show "on" for both door and lights
-	print(lights)
+	if panel_color.texture == lights_off:
+		AllGlobalValues.is_left_light_on2 = false
 	if left_door_opened == false && left_light_opened == false:
 		panel_color.set_texture(both_on)
 	elif $close_left_door.button_pressed == true:
 		panel_color.set_texture(door_on)
 	elif $open_left_lights.button_pressed == true:
 		panel_color.set_texture(lights_on)
-	if lights == false:
+	if AllGlobalValues.is_right_light_on2 == true:
 		panel_color.set_texture(lights_off)
 
 
 func _on_close_left_door_toggled(button_pressed): #makes the button turn green to show door being on 
+	first_press = true
 	panel_color.set_texture(door_on)
 	left_door_opened = false
 	emit_signal("is_door_closed")
@@ -49,7 +52,8 @@ func _on_open_left_lights_toggled(button_pressed): #makes the button white to sh
 			panel_color.set_texture(lights_on)
 			left_light_opened = false
 			emit_signal("is_light_closed")
-			if $open_left_lights.button_pressed == false && left_light_opened == false:
+			AllGlobalValues.is_left_light_on2 = true
+			if $open_left_lights.button_pressed == false:
 				left_light_opened = true
 				panel_color.set_texture(lights_off)
 			
@@ -57,8 +61,5 @@ func _on_open_left_lights_toggled(button_pressed): #makes the button white to sh
 
 
 
-func _on_button_panel_right_is_light_closed():
-		lights = false
-		if left_light_opened == true:
-			lights = true
+
 		

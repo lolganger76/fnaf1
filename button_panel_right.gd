@@ -4,6 +4,7 @@ signal is_light_closed()
 var right_door_opened = true
 var right_light_opened = true
 
+var first_press = false
 
 var lights = true
 
@@ -19,24 +20,28 @@ var both_on = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	pass # Replace with function body.
+	pass
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	print(AllGlobalValues.is_right_light_on2)
+	if panel_color.texture == lights_off:
+		AllGlobalValues.is_right_light_on2 = false
 	if right_door_opened == false && right_light_opened == false:
 		panel_color.set_texture(both_on)
 	elif $close_right_door.button_pressed == true:
 		panel_color.set_texture(door_on)
 	elif $open_right_lights.button_pressed == true:
 		panel_color.set_texture(lights_on)
-	if lights == false:
+	if AllGlobalValues.is_left_light_on2 == true:
 		panel_color.set_texture(lights_off)
 
 
 
 
 func _on_close_right_door_toggled(button_pressed):
+	first_press = true
 	panel_color.set_texture(door_on)
 	right_door_opened = false
 	emit_signal("is_door_closed")
@@ -50,8 +55,9 @@ func _on_close_right_door_toggled(button_pressed):
 func _on_open_right_lights_toggled(button_pressed):
 		panel_color.set_texture(lights_on)
 		right_light_opened = false
+		AllGlobalValues.is_right_light_on2 = true
 		emit_signal("is_light_closed")
-		if $open_right_lights.button_pressed == false && right_light_opened == false:
+		if $open_right_lights.button_pressed == false:
 			right_light_opened = true
 			panel_color.set_texture(lights_off)
 		
@@ -60,7 +66,3 @@ func _on_open_right_lights_toggled(button_pressed):
 
 
 
-func _on_button_panel_left_is_light_closed():
-		lights = false
-		if right_light_opened == true:
-			lights = true
