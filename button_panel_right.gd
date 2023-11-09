@@ -36,7 +36,11 @@ func _process(delta):
 		panel_color.set_texture(lights_on)
 	if AllGlobalValues.is_left_light_on2 == true:
 		panel_color.set_texture(lights_off)
-
+	if $open_right_lights.button_pressed == true && AllGlobalValues.is_left_light_on2 == true:
+		AllGlobalValues.is_left_light_on2 = true
+	elif $open_right_lights.button_pressed == false && AllGlobalValues.is_left_light_on2 == true:
+		AllGlobalValues.is_left_light_on2 = true
+	
 
 
 
@@ -60,7 +64,6 @@ func _on_open_right_lights_toggled(button_pressed):
 		if $open_right_lights.button_pressed == false:
 			right_light_opened = true
 			panel_color.set_texture(lights_off)
-		
 
 
 
