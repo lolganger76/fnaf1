@@ -36,7 +36,10 @@ func _process(delta): #code for making the panel show "on" for both door and lig
 		panel_color.set_texture(lights_on)
 	if AllGlobalValues.is_right_light_on2 == true:
 		panel_color.set_texture(lights_off)
-
+	if $open_left_lights.button_pressed == true && AllGlobalValues.is_right_light_on2 == true:
+		AllGlobalValues.is_right_light_on2 = true
+	elif $open_left_lights.button_pressed == false && AllGlobalValues.is_right_light_on2 == true:
+		AllGlobalValues.is_right_light_on2 = true
 
 func _on_close_left_door_toggled(button_pressed): #makes the button turn green to show door being on 
 	first_press = true
@@ -56,7 +59,6 @@ func _on_open_left_lights_toggled(button_pressed): #makes the button white to sh
 			if $open_left_lights.button_pressed == false:
 				left_light_opened = true
 				panel_color.set_texture(lights_off)
-			
 				
 
 
