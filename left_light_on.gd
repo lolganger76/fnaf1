@@ -14,7 +14,7 @@ func _process(delta):
 
 
 func _on_light_timer_timeout():
-	if pressed == true:
+	if AllGlobalValues.is_left_light_on2 == true:
 		var chosen_number = randomnumber.randf_range(0.03, 0.1)
 		self.set_visible(false)
 		$light_sound.play()
@@ -22,13 +22,10 @@ func _on_light_timer_timeout():
 		self.set_visible(true)
 		$light_sound.stop()
 		$light_timer.wait_time = chosen_number
-	if pressed == false:
+	if AllGlobalValues.is_left_light_on2 == false:
 		self.set_visible(false)
 		$light_sound.stop()
 
 
 func _on_open_left_lights_toggled(button_pressed):
-		if AllGlobalValues.is_right_light_on == false:
-			pressed = true
-			if button_pressed == false || AllGlobalValues.is_right_light_on == true:
-				pressed = false
+		pass
