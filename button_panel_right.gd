@@ -25,21 +25,20 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	print(AllGlobalValues.is_right_light_on2)
-	if panel_color.texture == lights_off:
-		AllGlobalValues.is_right_light_on2 = false
 	if right_door_opened == false && right_light_opened == false:
 		panel_color.set_texture(both_on)
-	elif $close_right_door.button_pressed == true:
+	if $close_right_door.button_pressed == true:
 		panel_color.set_texture(door_on)
-	elif $open_right_lights.button_pressed == true:
+	if $open_right_lights.button_pressed == true && AllGlobalValues.is_right_light_on2 == true && AllGlobalValues.is_left_light_on2 == false:
 		panel_color.set_texture(lights_on)
-	if AllGlobalValues.is_left_light_on2 == true:
+	elif $open_right_lights.button_pressed == false && AllGlobalValues.is_right_light_on2 == true && AllGlobalValues.is_left_light_on2 == false:
+		panel_color.set_texture(lights_on)
+	if AllGlobalValues.is_left_light_on2 == true && AllGlobalValues.is_right_light_on2 == false:
 		panel_color.set_texture(lights_off)
-	if $open_right_lights.button_pressed == true && AllGlobalValues.is_left_light_on2 == true:
-		AllGlobalValues.is_left_light_on2 = true
-	elif $open_right_lights.button_pressed == false && AllGlobalValues.is_left_light_on2 == true:
-		AllGlobalValues.is_left_light_on2 = true
+	if panel_color.texture == lights_on && $open_right_lights.button_pressed == false && first_press == true:
+		panel_color.set_texture(lights_off)
+	if panel_color.texture == lights_on && $open_right_lights.button_pressed == true && first_press == true:
+		panel_color.set_texture(lights_off)
 	
 
 
@@ -57,13 +56,16 @@ func _on_close_right_door_toggled(button_pressed):
 
 
 func _on_open_right_lights_toggled(button_pressed):
-		panel_color.set_texture(lights_on)
+		first_press = true
 		right_light_opened = false
-		AllGlobalValues.is_right_light_on2 = true
 		emit_signal("is_light_closed")
+		AllGlobalValues.is_left_light_on2 = false
+		AllGlobalValues.is_right_light_on2 = true
 		if $open_right_lights.button_pressed == false:
+			AllGlobalValues.is_left_light_on2 = false
+			AllGlobalValues.is_right_light_on2 = true
 			right_light_opened = true
-			panel_color.set_texture(lights_off)
+		
 
 
 
