@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://u4es3pf1m2e7"]
+[gd_scene load_steps=30 format=3 uid="uid://u4es3pf1m2e7"]
 
 [ext_resource type="Shader" path="res://office.gdshader" id="1_0cjqu"]
 [ext_resource type="Texture2D" uid="uid://rg333qy20vgw" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/1-OFFICE.png" id="1_vn400"]
@@ -20,12 +20,25 @@
 [ext_resource type="Script" path="res://right_light_on.gd" id="14_uanan"]
 [ext_resource type="Texture2D" uid="uid://db3dql18pxjp" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/STOPPED/103.png" id="15_xxkgr"]
 [ext_resource type="Script" path="res://right_door.gd" id="16_8l20b"]
+[ext_resource type="FontFile" uid="uid://evtrahsg0bbx" path="res://Fnaf font/five-nights-at-freddys.ttf" id="21_kqcuo"]
+[ext_resource type="Texture2D" uid="uid://bs3wgyfb2na2q" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/0-FLIP.png" id="22_3q5ae"]
+[ext_resource type="Script" path="res://camera_flip_prompt.gd" id="23_16f3x"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_upls2"]
 shader = ExtResource("1_0cjqu")
 shader_parameter/zoom = 300.0
 shader_parameter/pDir = false
 shader_parameter/noWrap = true
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hopt0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f4q5d"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lnet2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_285iv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vuqy3"]
 
 [node name="office" type="Node2D"]
 position = Vector2(602.12, 325)
@@ -148,6 +161,56 @@ autostart = true
 [node name="fan_timer" type="Timer" parent="main_office"]
 wait_time = 0.06
 autostart = true
+
+[node name="amount_of_power_remaining" type="Label" parent="."]
+offset_left = -439.12
+offset_top = 273.865
+offset_right = -398.12
+offset_bottom = 314.865
+theme_override_fonts/font = ExtResource("21_kqcuo")
+theme_override_font_sizes/font_size = 46
+text = "99"
+
+[node name="percent_sign" type="Label" parent="amount_of_power_remaining"]
+offset_left = 37.88
+offset_top = -7.76093
+offset_right = 77.88
+offset_bottom = 44.2391
+theme_override_fonts/font = ExtResource("21_kqcuo")
+theme_override_font_sizes/font_size = 60
+text = "%"
+
+[node name="usage" type="Label" parent="amount_of_power_remaining"]
+offset_left = -163.0
+offset_top = 36.4417
+offset_right = -68.0
+offset_bottom = 83.4417
+theme_override_fonts/font = ExtResource("21_kqcuo")
+theme_override_font_sizes/font_size = 46
+text = "usage:"
+
+[node name="power_left" type="Label" parent="amount_of_power_remaining"]
+offset_left = -160.88
+offset_top = 1.13507
+offset_right = -6.88
+offset_bottom = 42.1351
+theme_override_fonts/font = ExtResource("21_kqcuo")
+theme_override_font_sizes/font_size = 46
+text = "power left:"
+
+[node name="camera_flip_prompt" type="Button" parent="amount_of_power_remaining"]
+layout_mode = 0
+offset_left = 63.0
+offset_top = -9.93866
+offset_right = 671.0
+offset_bottom = 58.0613
+theme_override_styles/normal = SubResource("StyleBoxEmpty_hopt0")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_f4q5d")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_lnet2")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_285iv")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_vuqy3")
+icon = ExtResource("22_3q5ae")
+script = ExtResource("23_16f3x")
 
 [connection signal="timeout" from="main_office/left_light_on/light_timer" to="main_office/left_light_on" method="_on_light_timer_timeout"]
 [connection signal="is_door_closed" from="main_office/left_door/button_panel_left" to="main_office" method="_on_button_panel_left_is_door_closed"]

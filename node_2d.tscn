@@ -1,4 +1,4 @@
-[gd_scene load_steps=63 format=3 uid="uid://ubcnvmdfoesk"]
+[gd_scene load_steps=61 format=3 uid="uid://ubcnvmdfoesk"]
 
 [ext_resource type="Texture2D" uid="uid://bjlv70iq3cfmm" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/2.5-START_TO_END/NEWSPAPER.png" id="1_a1jc3"]
 [ext_resource type="Texture2D" uid="uid://bc1egdxcu8psc" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/2-MENU_TWITCHING/1.png" id="1_hs34o"]
@@ -227,10 +227,6 @@ _data = {
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_38lqm"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f2yjj"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j055n"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ldcbh"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f7kl1"]
 
@@ -462,23 +458,15 @@ deselect_on_focus_loss_enabled = false
 drag_and_drop_selection_enabled = false
 middle_mouse_paste_enabled = false
 
-[node name="New_Game" type="TextEdit" parent="main_menu"]
+[node name="New_Game" type="Label" parent="main_menu"]
 offset_left = -475.0
-offset_top = 12.0
+offset_top = 13.0
 offset_right = -216.0
 offset_bottom = 82.0
 theme_override_fonts/font = ExtResource("14_2rhw0")
 theme_override_font_sizes/font_size = 81
 theme_override_styles/normal = SubResource("StyleBoxEmpty_f2yjj")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_j055n")
-theme_override_styles/read_only = SubResource("StyleBoxEmpty_ldcbh")
 text = "New Game"
-context_menu_enabled = false
-shortcut_keys_enabled = false
-selecting_enabled = false
-deselect_on_focus_loss_enabled = false
-drag_and_drop_selection_enabled = false
-middle_mouse_paste_enabled = false
 
 [node name="TextEdit2" type="TextEdit" parent="main_menu"]
 offset_left = 117.37

@@ -22,7 +22,7 @@ func _on_light_timer_timeout():
 		self.set_visible(true)
 		$light_sound.stop()
 		$light_timer.wait_time = chosen_number
-	if AllGlobalValues.is_left_light_on2 == false:
+	if AllGlobalValues.is_left_light_on2 == false || AllGlobalValues.is_left_light_on == false:
 		self.set_visible(false)
 		$light_sound.stop()
 
