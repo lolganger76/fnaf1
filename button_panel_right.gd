@@ -6,6 +6,8 @@ var right_light_opened = true
 
 var first_press = false
 
+var light = false
+
 var lights = true
 
 var door_off = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/RIGHT/1-STOPPED.png")
@@ -31,12 +33,19 @@ func _process(delta):
 		panel_color.set_texture(both_on)
 	if $open_right_lights.button_pressed == true && AllGlobalValues.is_right_light_on2 == true && AllGlobalValues.is_left_light_on2 == false && panel_color.texture == lights_off && first_press == true:
 		panel_color.set_texture(lights_on)
-		if $open_right_lights.button_pressed == true && AllGlobalValues.is_right_light_on2 == true && AllGlobalValues.is_left_light_on2 == false && panel_color.texture == door_on && first_press == true:
-			panel_color.set_texture(both_on)
+	if $open_right_lights.button_pressed == true && AllGlobalValues.is_right_light_on2 == true && AllGlobalValues.is_left_light_on2 == false && panel_color.texture == door_on && first_press == true:
+		panel_color.set_texture(both_on)
 	if AllGlobalValues.is_right_light_on2 == true && AllGlobalValues.is_left_light_on2 == false && panel_color.texture == lights_off && first_press == true:
 		$open_right_lights.button_pressed = true
 	if AllGlobalValues.is_right_light_on == true && AllGlobalValues.is_right_light_on2 == true && AllGlobalValues.is_left_light_on2 == false && panel_color.texture == lights_off && first_press == true:
 		$open_right_lights.button_pressed = true
+	if $open_right_lights.button_pressed == true && AllGlobalValues.is_left_light_on2 == true:
+		$open_right_lights.button_pressed = false
+		AllGlobalValues.is_left_light_on2 = true
+	if AllGlobalValues.is_left_light_on2 == true && panel_color.texture == lights_on:
+		panel_color.set_texture(lights_off)
+	if panel_color.texture == lights_off || panel_color.texture == door_on:
+		AllGlobalValues.is_right_light_on2 = false
 	if AllGlobalValues.is_left_light_on2 == true && AllGlobalValues.is_right_light_on2 == false:
 		panel_color.set_texture(lights_off)
 		if AllGlobalValues.is_left_light_on2 == true && AllGlobalValues.is_right_light_on2 == false && $close_right_door.button_pressed == true:
@@ -45,7 +54,12 @@ func _process(delta):
 		panel_color.set_texture(lights_off)
 		first_press = false
 		AllGlobalValues.is_right_light_on2 = false
-	if panel_color.texture == door_on:
+	if $open_right_lights.button_pressed == false && AllGlobalValues.is_right_light_on2 == true && AllGlobalValues.is_left_light_on2 == false && panel_color.texture == door_on:
+		panel_color.set_texture(both_on)
+		first_press = false
+		AllGlobalValues.is_right_light_on2 = false
+	if $open_right_lights.button_pressed == false && AllGlobalValues.is_right_light_on2 == true && AllGlobalValues.is_left_light_on2 == false && panel_color.texture == both_on && first_press == true:
+		panel_color.set_texture(door_on)
 		first_press = false
 		AllGlobalValues.is_right_light_on2 = false
 
