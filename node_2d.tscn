@@ -1,7 +1,8 @@
-[gd_scene load_steps=61 format=3 uid="uid://ubcnvmdfoesk"]
+[gd_scene load_steps=62 format=3 uid="uid://ubcnvmdfoesk"]
 
 [ext_resource type="Texture2D" uid="uid://bjlv70iq3cfmm" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/2.5-START_TO_END/NEWSPAPER.png" id="1_a1jc3"]
 [ext_resource type="Texture2D" uid="uid://bc1egdxcu8psc" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/2-MENU_TWITCHING/1.png" id="1_hs34o"]
+[ext_resource type="Script" path="res://nodd.gd" id="1_rb0o5"]
 [ext_resource type="Script" path="res://1.gd" id="2_70el8"]
 [ext_resource type="Script" path="res://Starting_animation.gd" id="2_fi08h"]
 [ext_resource type="Texture2D" uid="uid://dbsoc0wph7iyw" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/1-MAIN_TEXT/Screenshot 2023-03-24 161018.png" id="3_2yhue"]
@@ -326,6 +327,7 @@ _data = {
 }
 
 [node name="Node2D" type="Node2D"]
+script = ExtResource("1_rb0o5")
 
 [node name="Screenshot2023-03-24161019" type="Sprite2D" parent="."]
 position = Vector2(576.5, 324.5)

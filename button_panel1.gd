@@ -26,7 +26,6 @@ func _ready():
 
 
 func _process(delta): #code for making the panel show "on" for both door and lights
-	print($open_left_lights.button_pressed)
 	if $close_left_door.button_pressed == true:
 		panel_color.set_texture(door_on)
 	if $close_left_door.button_pressed == false && panel_color.texture == door_on:

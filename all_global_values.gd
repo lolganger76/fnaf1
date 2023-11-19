@@ -11,6 +11,8 @@ var is_night_2_complete = false
 var is_night_3_complete = false
 var is_night_4_complete = false
 var is_game_complete = false
+var camera_off = false
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready():

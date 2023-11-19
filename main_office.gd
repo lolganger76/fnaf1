@@ -3,6 +3,8 @@ extends Sprite2D
 
 
 
+
+
 var is_mouse_paused = false
 var block_input = 0
 var is_escape_pressed = false
@@ -69,3 +71,6 @@ func _on_fan_timer_timeout():
 
 func _on_button_panel_left_is_door_closed(left_door_opened):
 	pass
+
+
+
