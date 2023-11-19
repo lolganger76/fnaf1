@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://1n572ffj8qsr"]
+
+[ext_resource type="Texture2D" uid="uid://cabe3ece78n2h" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-STAGE.png" id="1_xmn43"]
+[ext_resource type="Script" path="res://1-stage.gd" id="2_70uwk"]
+
+[node name="camera_view" type="Node2D"]
+position = Vector2(-725, -382)
+scale = Vector2(1.275, 1.185)
+
+[node name="1-stage" type="Sprite2D" parent="."]
+position = Vector2(579.895, 322.95)
+scale = Vector2(0.835, 0.9)
+texture = ExtResource("1_xmn43")
+script = ExtResource("2_70uwk")

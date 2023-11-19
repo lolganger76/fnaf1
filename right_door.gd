@@ -1,4 +1,8 @@
 extends Sprite2D
+signal right_door_on()
+signal right_door_off()
+
+
 
 var is_anim_done = true
 var wait_time = 0.03 #this is just to prevent having to edit every single thing if the time was too low or too high
@@ -33,6 +37,7 @@ func _process(delta):
 	pass
 
 func door_close(): #this is the door closing animation
+	emit_signal("right_door_on")
 	await get_tree().create_timer(wait_time).timeout
 	door_animation.set_texture(door1)
 	await get_tree().create_timer(wait_time).timeout
@@ -64,6 +69,7 @@ func door_close(): #this is the door closing animation
 	is_anim_done = false
 
 func door_open(): #this is the door opening animation
+		emit_signal("right_door_off")
 		door_animation.set_texture(door13)
 		await get_tree().create_timer(wait_time).timeout
 		door_animation.set_texture(door12)
