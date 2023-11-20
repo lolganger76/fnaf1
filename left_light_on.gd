@@ -1,4 +1,6 @@
 extends Sprite2D
+signal left_light_on()
+signal left_light_off()
 
 var pressed = false
 var randomnumber = RandomNumberGenerator.new()
@@ -15,6 +17,7 @@ func _process(delta):
 
 func _on_light_timer_timeout():
 	if AllGlobalValues.is_left_light_on2 == true:
+		emit_signal("left_light_on")
 		var chosen_number = randomnumber.randf_range(0.03, 0.1)
 		self.set_visible(false)
 		$light_sound.play()
@@ -23,9 +26,13 @@ func _on_light_timer_timeout():
 		$light_sound.stop()
 		$light_timer.wait_time = chosen_number
 	if AllGlobalValues.is_left_light_on2 == false || AllGlobalValues.is_left_light_on == false:
+		emit_signal("left_light_off")
 		self.set_visible(false)
 		$light_sound.stop()
 
 
 func _on_open_left_lights_toggled(button_pressed):
 		pass
+
+
+

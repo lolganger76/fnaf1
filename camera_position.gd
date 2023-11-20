@@ -1,11 +1,10 @@
 extends Control
 signal cam_on()
 
-
+var lights_out = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/LIGHTS_OUT/304.png")
 @onready var scene2 = preload("res://camera_view.tscn")
 
 	# Instance and add scenes to the main scene
-
 @onready var camera = scene2.instantiate()
 
 
@@ -17,8 +16,18 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	pass
-
+	if AllGlobalValues.full == 0:
+		AllGlobalValues.camera_off = false
+		remove_child(camera)
+		$main_office.set_texture(lights_out)
+		$main_office/fan.set_visible(false)
+		$main_office/left_light_on.set_visible(false)
+		$main_office/right_light_on.set_visible(false)
+		$main_office/left_door/button_panel_left.set_visible(false)
+		$main_office/right_door/button_panel_right.set_visible(false)
+		$main_office/fan_buzzing.stop()
+		$main_office/left_light_on/light_sound.stop()
+		$main_office/right_light_on/light_sound2.stop()
 
 
 

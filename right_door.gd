@@ -2,7 +2,7 @@ extends Sprite2D
 signal right_door_on()
 signal right_door_off()
 
-
+var check = false
 
 var is_anim_done = true
 var wait_time = 0.03 #this is just to prevent having to edit every single thing if the time was too low or too high
@@ -34,7 +34,35 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	pass
+	if check == false && is_anim_done == true && AllGlobalValues.full == 0:
+			$door_sound2.play()
+			door_animation.set_texture(door13)
+			await get_tree().create_timer(wait_time).timeout
+			door_animation.set_texture(door12)
+			await get_tree().create_timer(wait_time).timeout
+			door_animation.set_texture(door11)
+			await get_tree().create_timer(wait_time).timeout
+			door_animation.set_texture(door10)
+			await get_tree().create_timer(wait_time).timeout
+			door_animation.set_texture(door9)
+			await get_tree().create_timer(wait_time).timeout
+			door_animation.set_texture(door8)
+			await get_tree().create_timer(wait_time).timeout
+			door_animation.set_texture(door7)
+			await get_tree().create_timer(wait_time).timeout
+			door_animation.set_texture(door6)
+			await get_tree().create_timer(wait_time).timeout
+			door_animation.set_texture(door5)
+			await get_tree().create_timer(wait_time).timeout
+			door_animation.set_texture(door4)
+			await get_tree().create_timer(wait_time).timeout
+			door_animation.set_texture(door3)
+			await get_tree().create_timer(wait_time).timeout
+			door_animation.set_texture(door2)
+			await get_tree().create_timer(wait_time).timeout
+			door_animation.set_texture(door1)
+			await get_tree().create_timer(0.1).timeout
+			check = true
 
 func door_close(): #this is the door closing animation
 	emit_signal("right_door_on")
@@ -98,20 +126,20 @@ func door_open(): #this is the door opening animation
 		is_anim_done = true
 
 func _on_close_right_door_toggled(button_pressed): #activates the animation when door button is pressed and forces you to wait until the animations are done before being able to click the door button again
-	if button_pressed == true && is_anim_done == true:	
+	if button_pressed == true && is_anim_done == true:
+		check = false	
 		$door_sound2.play()
 		$button_panel_right/close_right_door.disabled = true
 		door_close()
 		await door_close()
 		$button_panel_right/close_right_door.disabled = false
 	if button_pressed == false && is_anim_done == false:
+		check = true
 		$door_sound2.play()
 		$button_panel_right/close_right_door.disabled = true
 		door_open()
 		await door_open()
 		$button_panel_right/close_right_door.disabled = false
-
-
 
 
 
