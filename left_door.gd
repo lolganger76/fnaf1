@@ -1,5 +1,6 @@
 extends Sprite2D
-
+signal left_door_on()
+signal left_door_off()
 
 var is_anim_done = true
 var wait_time = 0.03
@@ -33,6 +34,7 @@ func _process(delta):
 	pass
 
 func door_close():
+	emit_signal("left_door_on")
 	await get_tree().create_timer(wait_time).timeout
 	door_animation.set_texture(door1)
 	await get_tree().create_timer(wait_time).timeout
@@ -64,6 +66,7 @@ func door_close():
 	is_anim_done = false
 
 func door_open():
+		emit_signal("left_door_off")
 		door_animation.set_texture(door13)
 		await get_tree().create_timer(wait_time).timeout
 		door_animation.set_texture(door12)
@@ -103,6 +106,12 @@ func _on_close_left_door_toggled(button_pressed):
 		await door_close()
 		$button_panel_left/close_left_door.disabled = false
 	if button_pressed == false && is_anim_done == false:
+		$door_sound.play()
+		$button_panel_left/close_left_door.disabled = true
+		door_open()
+		await door_open()
+		$button_panel_left/close_left_door.disabled = false
+	if button_pressed == true && is_anim_done == true && AllGlobalValues.full == 0:
 		$door_sound.play()
 		$button_panel_left/close_left_door.disabled = true
 		door_open()

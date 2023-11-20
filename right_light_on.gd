@@ -1,5 +1,6 @@
 extends Sprite2D
-
+signal right_light_on()
+signal right_light_off()
 
 var pressed = false
 
@@ -18,6 +19,7 @@ func _process(delta):
 
 func _on_right_light_timer_timeout(): #the logic behind the lights is that there is an image of the lights being on that it on top of the office sprite and all it does is just make visible when lights are on and invisible when lights are off and thats basically what this code does
 	if AllGlobalValues.is_right_light_on2 == true:
+		emit_signal("right_light_on")
 		var chosen_number = randomnumber.randf_range(0.03, 0.1)
 		self.set_visible(false)
 		$light_sound2.play()
@@ -26,6 +28,7 @@ func _on_right_light_timer_timeout(): #the logic behind the lights is that there
 		$light_sound2.stop()
 		$right_light_timer.wait_time = chosen_number
 	if AllGlobalValues.is_right_light_on2 == false:
+		emit_signal("right_light_off")
 		self.set_visible(false)
 		$light_sound2.stop()
 
@@ -35,3 +38,7 @@ func _on_open_right_lights_toggled(button_pressed): #checks if other light is on
 	pass
 
 
+
+
+
+		

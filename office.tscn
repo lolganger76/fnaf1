@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://u4es3pf1m2e7"]
+[gd_scene load_steps=36 format=3 uid="uid://u4es3pf1m2e7"]
 
 [ext_resource type="Shader" path="res://office.gdshader" id="1_0cjqu"]
 [ext_resource type="Texture2D" uid="uid://rg333qy20vgw" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/1-OFFICE.png" id="1_vn400"]
@@ -26,6 +26,7 @@
 [ext_resource type="Script" path="res://camera_position.gd" id="23_hm1xs"]
 [ext_resource type="Texture2D" uid="uid://cql2iq8six2dk" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/OTHER/USAGE_BAR/1.png" id="25_40psf"]
 [ext_resource type="Script" path="res://camera_animation.gd" id="25_gmtwq"]
+[ext_resource type="Script" path="res://amount_of_power_remaining.gd" id="25_q3k7r"]
 [ext_resource type="AudioStream" uid="uid://ca0wtusse4lh4" path="res://sounds/FNaF 1 Audio/put down.wav" id="26_rfs8u"]
 [ext_resource type="Script" path="res://usage_bar.gd" id="28_bli1w"]
 
@@ -189,7 +190,7 @@ offset_right = -383.12
 offset_bottom = 314.865
 theme_override_fonts/font = ExtResource("21_kqcuo")
 theme_override_font_sizes/font_size = 46
-text = "100%"
+script = ExtResource("25_q3k7r")
 
 [node name="usage" type="Label" parent="amount_of_power_remaining"]
 layout_mode = 0
@@ -232,12 +233,22 @@ scale = Vector2(0.326071, 0.317316)
 texture = ExtResource("25_40psf")
 script = ExtResource("28_bli1w")
 
+[node name="power_timer" type="Timer" parent="amount_of_power_remaining"]
+wait_time = 9.6
+autostart = true
+
+[connection signal="left_light_off" from="Control/main_office/left_light_on" to="amount_of_power_remaining/usage_bar" method="_on_left_light_on_left_light_off"]
+[connection signal="left_light_on" from="Control/main_office/left_light_on" to="amount_of_power_remaining/usage_bar" method="_on_left_light_on_left_light_on"]
 [connection signal="timeout" from="Control/main_office/left_light_on/light_timer" to="Control/main_office/left_light_on" method="_on_light_timer_timeout"]
+[connection signal="left_door_off" from="Control/main_office/left_door" to="amount_of_power_remaining/usage_bar" method="_on_left_door_left_door_off"]
+[connection signal="left_door_on" from="Control/main_office/left_door" to="amount_of_power_remaining/usage_bar" method="_on_left_door_left_door_on"]
 [connection signal="is_door_closed" from="Control/main_office/left_door/button_panel_left" to="Control/main_office" method="_on_button_panel_left_is_door_closed"]
 [connection signal="toggled" from="Control/main_office/left_door/button_panel_left/close_left_door" to="Control/main_office/left_door" method="_on_close_left_door_toggled"]
 [connection signal="toggled" from="Control/main_office/left_door/button_panel_left/close_left_door" to="Control/main_office/left_door/button_panel_left" method="_on_close_left_door_toggled"]
 [connection signal="toggled" from="Control/main_office/left_door/button_panel_left/open_left_lights" to="Control/main_office/left_light_on" method="_on_open_left_lights_toggled"]
 [connection signal="toggled" from="Control/main_office/left_door/button_panel_left/open_left_lights" to="Control/main_office/left_door/button_panel_left" method="_on_open_left_lights_toggled"]
+[connection signal="right_light_off" from="Control/main_office/right_light_on" to="amount_of_power_remaining/usage_bar" method="_on_right_light_on_right_light_off"]
+[connection signal="right_light_on" from="Control/main_office/right_light_on" to="amount_of_power_remaining/usage_bar" method="_on_right_light_on_right_light_on"]
 [connection signal="timeout" from="Control/main_office/right_light_on/right_light_timer" to="Control/main_office/right_light_on" method="_on_right_light_timer_timeout"]
 [connection signal="right_door_off" from="Control/main_office/right_door" to="amount_of_power_remaining/usage_bar" method="_on_right_door_right_door_off"]
 [connection signal="right_door_on" from="Control/main_office/right_door" to="amount_of_power_remaining/usage_bar" method="_on_right_door_right_door_on"]
@@ -253,4 +264,7 @@ script = ExtResource("28_bli1w")
 [connection signal="check" from="Control/camera_animation" to="Control" method="_on_camera_animation_check"]
 [connection signal="check2" from="Control/camera_animation" to="Control" method="_on_camera_animation_check_2"]
 [connection signal="triggered" from="amount_of_power_remaining/camera_flip_prompt" to="Control/camera_animation" method="_on_camera_flip_prompt_triggered"]
+[connection signal="triggered" from="amount_of_power_remaining/camera_flip_prompt" to="amount_of_power_remaining/usage_bar" method="_on_camera_flip_prompt_triggered"]
 [connection signal="triggered2" from="amount_of_power_remaining/camera_flip_prompt" to="Control/camera_animation" method="_on_camera_flip_prompt_triggered_2"]
+[connection signal="triggered2" from="amount_of_power_remaining/camera_flip_prompt" to="amount_of_power_remaining/usage_bar" method="_on_camera_flip_prompt_triggered_2"]
+[connection signal="timeout" from="amount_of_power_remaining/power_timer" to="amount_of_power_remaining" method="_on_power_timer_timeout"]

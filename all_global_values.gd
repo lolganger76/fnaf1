@@ -1,6 +1,7 @@
 extends Node
 
-
+var full = 100
+var usage_amount = 1
 var is_left_light_on2 = false
 var is_right_light_on2 = false
 var is_left_light_on = false
