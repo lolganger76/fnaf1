@@ -1,6 +1,7 @@
 extends Node
 
 
+var static_part = false
 var music_box_complete = false
 var almost_complete = false
 var lights_out
