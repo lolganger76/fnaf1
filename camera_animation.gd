@@ -30,7 +30,31 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	pass
+	if AllGlobalValues.full == 0 && frames.texture == frame11:
+		$noise.play()
+		frames.set_texture(frame11)
+		await get_tree().create_timer(wait_time).timeout
+		frames.set_texture(frame10)
+		await get_tree().create_timer(wait_time).timeout
+		frames.set_texture(frame9)
+		await get_tree().create_timer(wait_time).timeout
+		frames.set_texture(frame8)
+		await get_tree().create_timer(wait_time).timeout
+		frames.set_texture(frame7)
+		await get_tree().create_timer(wait_time).timeout
+		frames.set_texture(frame6)
+		await get_tree().create_timer(wait_time).timeout
+		frames.set_texture(frame5)
+		await get_tree().create_timer(wait_time).timeout
+		frames.set_texture(frame4)
+		await get_tree().create_timer(wait_time).timeout
+		frames.set_texture(frame3)
+		await get_tree().create_timer(wait_time).timeout
+		frames.set_texture(frame2)
+		await get_tree().create_timer(wait_time).timeout
+		frames.set_texture(frame1)
+		await get_tree().create_timer(wait_time).timeout
+		self.set_visible(false)
 
 
 func _on_camera_flip_prompt_triggered():

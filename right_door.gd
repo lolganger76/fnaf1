@@ -34,35 +34,33 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	if check == false && is_anim_done == true && AllGlobalValues.full == 0:
-			$door_sound2.play()
-			door_animation.set_texture(door13)
-			await get_tree().create_timer(wait_time).timeout
-			door_animation.set_texture(door12)
-			await get_tree().create_timer(wait_time).timeout
-			door_animation.set_texture(door11)
-			await get_tree().create_timer(wait_time).timeout
-			door_animation.set_texture(door10)
-			await get_tree().create_timer(wait_time).timeout
-			door_animation.set_texture(door9)
-			await get_tree().create_timer(wait_time).timeout
-			door_animation.set_texture(door8)
-			await get_tree().create_timer(wait_time).timeout
-			door_animation.set_texture(door7)
-			await get_tree().create_timer(wait_time).timeout
-			door_animation.set_texture(door6)
-			await get_tree().create_timer(wait_time).timeout
-			door_animation.set_texture(door5)
-			await get_tree().create_timer(wait_time).timeout
-			door_animation.set_texture(door4)
-			await get_tree().create_timer(wait_time).timeout
-			door_animation.set_texture(door3)
-			await get_tree().create_timer(wait_time).timeout
-			door_animation.set_texture(door2)
-			await get_tree().create_timer(wait_time).timeout
-			door_animation.set_texture(door1)
-			await get_tree().create_timer(0.1).timeout
-			check = true
+	if AllGlobalValues.full == 0 && door_animation.texture == door14:
+		$door_sound2.play()
+		door_animation.set_texture(door13)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door12)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door11)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door10)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door9)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door8)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door7)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door6)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door5)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door4)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door3)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door2)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door1)
 
 func door_close(): #this is the door closing animation
 	emit_signal("right_door_on")

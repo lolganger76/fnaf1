@@ -21,3 +21,5 @@ func _process(delta):
 	await get_tree().create_timer(0.1).timeout
 	fan_animation.set_texture(frame3)
 	await get_tree().create_timer(0.1).timeout
+	if AllGlobalValues.full == 0:
+		self.set_visible(false)

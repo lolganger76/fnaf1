@@ -1,6 +1,10 @@
 extends Node
 
-var full = 100
+
+var music_box_complete = false
+var almost_complete = false
+var lights_out
+var full = 1
 var usage_amount = 1
 var is_left_light_on2 = false
 var is_right_light_on2 = false

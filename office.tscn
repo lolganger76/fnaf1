@@ -1,7 +1,8 @@
-[gd_scene load_steps=36 format=3 uid="uid://u4es3pf1m2e7"]
+[gd_scene load_steps=43 format=3 uid="uid://u4es3pf1m2e7"]
 
 [ext_resource type="Shader" path="res://office.gdshader" id="1_0cjqu"]
 [ext_resource type="Texture2D" uid="uid://rg333qy20vgw" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/1-OFFICE.png" id="1_vn400"]
+[ext_resource type="Texture2D" uid="uid://dbsoc0wph7iyw" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/1-MAIN_TEXT/Screenshot 2023-03-24 161018.png" id="2_1xn0k"]
 [ext_resource type="Script" path="res://main_office.gd" id="2_ille1"]
 [ext_resource type="Texture2D" uid="uid://bdfdml23f254i" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/RIGHT/1-STOPPED.png" id="3_tbqkw"]
 [ext_resource type="Texture2D" uid="uid://bpxfp68qkpkkd" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/LEFT/1-STOPPED.png" id="4_qr4xr"]
@@ -14,21 +15,27 @@
 [ext_resource type="Script" path="res://left_door.gd" id="6_wwtqk"]
 [ext_resource type="AudioStream" uid="uid://d2rrduu81inle" path="res://sounds/FNaF 1 Audio/Buzz_Fan_Florescent2.wav" id="8_5ga5l"]
 [ext_resource type="AudioStream" uid="uid://bmo2elxokl4dh" path="res://sounds/FNaF 1 Audio/SFXBible_12478.wav" id="9_ib4l4"]
+[ext_resource type="Script" path="res://light_sound.gd" id="9_orr2f"]
 [ext_resource type="Script" path="res://button_panel_right.gd" id="10_outvx"]
 [ext_resource type="AudioStream" uid="uid://co6djtx8judxd" path="res://sounds/FNaF 1 Audio/BallastHumMedium2.wav" id="12_4stu0"]
 [ext_resource type="Texture2D" uid="uid://b6o4y6c7m6nox" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/RIGHT_LIGHT.png" id="13_llpx1"]
 [ext_resource type="Script" path="res://right_light_on.gd" id="14_uanan"]
 [ext_resource type="Texture2D" uid="uid://db3dql18pxjp" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/STOPPED/103.png" id="15_xxkgr"]
 [ext_resource type="Script" path="res://right_door.gd" id="16_8l20b"]
+[ext_resource type="Script" path="res://light_sound2.gd" id="17_d7f8f"]
 [ext_resource type="FontFile" uid="uid://evtrahsg0bbx" path="res://Fnaf font/five-nights-at-freddys.ttf" id="21_kqcuo"]
 [ext_resource type="Texture2D" uid="uid://bs3wgyfb2na2q" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/0-FLIP.png" id="22_3q5ae"]
+[ext_resource type="Script" path="res://fan_buzzing.gd" id="22_oxqt8"]
 [ext_resource type="Script" path="res://camera_flip_prompt.gd" id="23_16f3x"]
 [ext_resource type="Script" path="res://camera_position.gd" id="23_hm1xs"]
+[ext_resource type="AudioStream" uid="uid://gxev240bopks" path="res://sounds/FNaF 1 Audio/powerdown.wav" id="24_2qup3"]
 [ext_resource type="Texture2D" uid="uid://cql2iq8six2dk" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/OTHER/USAGE_BAR/1.png" id="25_40psf"]
 [ext_resource type="Script" path="res://camera_animation.gd" id="25_gmtwq"]
 [ext_resource type="Script" path="res://amount_of_power_remaining.gd" id="25_q3k7r"]
 [ext_resource type="AudioStream" uid="uid://ca0wtusse4lh4" path="res://sounds/FNaF 1 Audio/put down.wav" id="26_rfs8u"]
+[ext_resource type="Script" path="res://light_out.gd" id="28_8khib"]
 [ext_resource type="Script" path="res://usage_bar.gd" id="28_bli1w"]
+[ext_resource type="AudioStream" uid="uid://djy3ghsjhgu78" path="res://sounds/FNaF 1 Audio/music box.wav" id="28_fwf2m"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_upls2"]
 shader = ExtResource("1_0cjqu")
@@ -57,6 +64,11 @@ offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("23_hm1xs")
 
+[node name="Screenshot2023-03-24161018" type="Sprite2D" parent="Control"]
+position = Vector2(-11.6201, 8.83432)
+scale = Vector2(4.11222, 3.31766)
+texture = ExtResource("2_1xn0k")
+
 [node name="main_office" type="Sprite2D" parent="Control"]
 texture = ExtResource("1_vn400")
 script = ExtResource("2_ille1")
@@ -78,6 +90,7 @@ autostart = true
 
 [node name="light_sound" type="AudioStreamPlayer" parent="Control/main_office/left_light_on"]
 stream = ExtResource("12_4stu0")
+script = ExtResource("9_orr2f")
 
 [node name="left_door" type="Sprite2D" parent="Control/main_office"]
 position = Vector2(-627.955, -1.38101)
@@ -122,6 +135,7 @@ autostart = true
 
 [node name="light_sound2" type="AudioStreamPlayer" parent="Control/main_office/right_light_on"]
 stream = ExtResource("12_4stu0")
+script = ExtResource("17_d7f8f")
 
 [node name="right_door" type="Sprite2D" parent="Control/main_office"]
 position = Vector2(592.78, -1.381)
@@ -166,6 +180,7 @@ texture = ExtResource("1_vn400")
 [node name="fan_buzzing" type="AudioStreamPlayer" parent="Control/main_office"]
 stream = ExtResource("8_5ga5l")
 volume_db = -13.63
+script = ExtResource("22_oxqt8")
 
 [node name="music_replay" type="Timer" parent="Control/main_office"]
 wait_time = 9.59
@@ -182,6 +197,48 @@ script = ExtResource("25_gmtwq")
 
 [node name="noise" type="AudioStreamPlayer" parent="Control/camera_animation"]
 stream = ExtResource("26_rfs8u")
+
+[node name="lights_out" type="AudioStreamPlayer" parent="Control"]
+stream = ExtResource("24_2qup3")
+
+[node name="light_out" type="Timer" parent="Control"]
+wait_time = 5.0
+autostart = true
+script = ExtResource("28_8khib")
+
+[node name="final_song" type="AudioStreamPlayer" parent="Control"]
+stream = ExtResource("28_fwf2m")
+
+[node name="light_out1" type="Timer" parent="Control"]
+wait_time = 5.0
+autostart = true
+
+[node name="light_out2" type="Timer" parent="Control"]
+wait_time = 5.0
+autostart = true
+
+[node name="light_out3" type="Timer" parent="Control"]
+wait_time = 5.0
+autostart = true
+
+[node name="music_box1" type="Timer" parent="Control"]
+wait_time = 5.0
+autostart = true
+
+[node name="music_box2" type="Timer" parent="Control"]
+wait_time = 5.0
+autostart = true
+
+[node name="music_box3" type="Timer" parent="Control"]
+wait_time = 5.0
+autostart = true
+
+[node name="music_box4" type="Timer" parent="Control"]
+wait_time = 5.0
+autostart = true
+
+[node name="light_flickering" type="AudioStreamPlayer" parent="Control"]
+stream = ExtResource("12_4stu0")
 
 [node name="amount_of_power_remaining" type="Label" parent="."]
 offset_left = -439.12
@@ -263,6 +320,14 @@ autostart = true
 [connection signal="camera2" from="Control/camera_animation" to="amount_of_power_remaining/camera_flip_prompt" method="_on_camera_animation_camera_2"]
 [connection signal="check" from="Control/camera_animation" to="Control" method="_on_camera_animation_check"]
 [connection signal="check2" from="Control/camera_animation" to="Control" method="_on_camera_animation_check_2"]
+[connection signal="timeout" from="Control/light_out" to="Control" method="_on_light_out_timeout"]
+[connection signal="timeout" from="Control/light_out1" to="Control" method="_on_light_out_1_timeout"]
+[connection signal="timeout" from="Control/light_out2" to="Control" method="_on_light_out_2_timeout"]
+[connection signal="timeout" from="Control/light_out3" to="Control" method="_on_light_out_3_timeout"]
+[connection signal="timeout" from="Control/music_box1" to="Control" method="_on_music_box_1_timeout"]
+[connection signal="timeout" from="Control/music_box2" to="Control" method="_on_music_box_2_timeout"]
+[connection signal="timeout" from="Control/music_box3" to="Control" method="_on_music_box_3_timeout"]
+[connection signal="timeout" from="Control/music_box4" to="Control" method="_on_music_box_4_timeout"]
 [connection signal="triggered" from="amount_of_power_remaining/camera_flip_prompt" to="Control/camera_animation" method="_on_camera_flip_prompt_triggered"]
 [connection signal="triggered" from="amount_of_power_remaining/camera_flip_prompt" to="amount_of_power_remaining/usage_bar" method="_on_camera_flip_prompt_triggered"]
 [connection signal="triggered2" from="amount_of_power_remaining/camera_flip_prompt" to="Control/camera_animation" method="_on_camera_flip_prompt_triggered_2"]
