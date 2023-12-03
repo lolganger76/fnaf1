@@ -21,7 +21,8 @@ var both_on = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	pass
+	$open_left_lights.button_pressed = false
+	$close_left_door.button_pressed = false
 
 
 
@@ -109,3 +110,12 @@ func _on_open_left_lights_toggled(button_pressed): #makes the button white to sh
 
 
 
+
+
+func _on_camera_flip_prompt_triggered():
+	if panel_color.texture == both_on:
+		$open_left_lights.button_pressed = false
+		panel_color.set_texture(door_on)
+	else:
+		$open_left_lights.button_pressed = false
+		panel_color.set_texture(lights_off)

@@ -61,6 +61,5 @@ func _on_second_last_timer_timeout():
 		var chosen_brightness = brightness_choose.randf_range(0.2, 0.4)
 		var color = Color(2, 2, 2)
 		color.a = chosen_brightness
-		print(chosen_brightness)
 		modulate = color
 		

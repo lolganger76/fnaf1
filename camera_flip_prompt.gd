@@ -14,6 +14,10 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	if self.is_hovered() && check == true && AllGlobalValues.camera_off == false:
+		AllGlobalValues.is_right_light_on = false
+		AllGlobalValues.is_right_light_on2 = false
+		AllGlobalValues.is_left_light_on = false
+		AllGlobalValues.is_left_light_on2 = false
 		emit_signal("triggered")
 		check = false
 		await get_tree().create_timer(0.75).timeout
