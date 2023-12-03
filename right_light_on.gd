@@ -18,7 +18,7 @@ func _process(delta):
 
 
 func _on_right_light_timer_timeout(): #the logic behind the lights is that there is an image of the lights being on that it on top of the office sprite and all it does is just make visible when lights are on and invisible when lights are off and thats basically what this code does
-	if AllGlobalValues.is_right_light_on2 == true:
+	if AllGlobalValues.is_right_light_on2 == true && AllGlobalValues.full > 0:
 		emit_signal("right_light_on")
 		var chosen_number = randomnumber.randf_range(0.03, 0.1)
 		self.set_visible(false)
@@ -31,6 +31,10 @@ func _on_right_light_timer_timeout(): #the logic behind the lights is that there
 		emit_signal("right_light_off")
 		self.set_visible(false)
 		$light_sound2.stop()
+	if AllGlobalValues.full == 0:
+		self.set_visible(false)
+		AllGlobalValues.is_right_light_on2 = false
+		$light_sound2.stop()	
 
 
 
