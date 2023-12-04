@@ -5,7 +5,7 @@ var static_part = false
 var music_box_complete = false
 var almost_complete = false
 var lights_out
-var full = 0
+var full = 100
 var usage_amount = 1
 var is_left_light_on2 = false
 var is_right_light_on2 = false

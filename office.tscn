@@ -1,4 +1,4 @@
-[gd_scene load_steps=51 format=3 uid="uid://u4es3pf1m2e7"]
+[gd_scene load_steps=58 format=3 uid="uid://u4es3pf1m2e7"]
 
 [ext_resource type="Shader" path="res://office.gdshader" id="1_0cjqu"]
 [ext_resource type="Texture2D" uid="uid://rg333qy20vgw" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/1-OFFICE.png" id="1_vn400"]
@@ -38,6 +38,8 @@
 [ext_resource type="Script" path="res://light_out.gd" id="28_8khib"]
 [ext_resource type="Script" path="res://usage_bar.gd" id="28_bli1w"]
 [ext_resource type="AudioStream" uid="uid://djy3ghsjhgu78" path="res://sounds/FNaF 1 Audio/music box.wav" id="28_fwf2m"]
+[ext_resource type="Script" path="res://freddy_nose.gd" id="29_rdfbw"]
+[ext_resource type="AudioStream" uid="uid://dbxpnv8ghs306" path="res://sounds/FNaF 1 Audio/PartyFavorraspyPart_AC01__3.wav" id="30_6cp81"]
 [ext_resource type="AudioStream" uid="uid://dyyh0s7daar2t" path="res://sounds/FNaF 1 Audio/XSCREAM.wav" id="31_4u3vt"]
 [ext_resource type="AudioStream" uid="uid://cc5cmwonc20uh" path="res://sounds/FNaF 1 Audio/static2.wav" id="32_3o2xg"]
 [ext_resource type="Texture2D" uid="uid://cslk3o1v61dy1" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/OTHER_THINGS/8.png" id="35_niqq1"]
@@ -47,6 +49,16 @@ shader = ExtResource("1_0cjqu")
 shader_parameter/zoom = 300.0
 shader_parameter/pDir = false
 shader_parameter/noWrap = true
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ofja1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mtrv8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_imt1v"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jpvef"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dj4ah"]
 
 [sub_resource type="Animation" id="Animation_4b1sf"]
 length = 0.001
@@ -111,11 +123,24 @@ position = Vector2(-26.12, -1.10431)
 scale = Vector2(0.90625, 1.0092)
 texture = ExtResource("2_tbnmx")
 
+[node name="Label" type="Label" parent="Control/game_over_screen"]
+offset_left = 324.0
+offset_top = 276.0
+offset_right = 628.0
+offset_bottom = 353.0
+theme_override_font_sizes/font_size = 56
+text = "Game Over"
+
 [node name="black_screen" type="Sprite2D" parent="Control"]
 position = Vector2(-27.1202, -3.3129)
 scale = Vector2(0.907812, 1.01227)
 texture = ExtResource("2_iamac")
 script = ExtResource("3_limc5")
+
+[node name="bars" type="Sprite2D" parent="Control"]
+position = Vector2(-28.12, -2.76074)
+scale = Vector2(0.909375, 1.01994)
+texture = ExtResource("35_niqq1")
 
 [node name="main_office" type="Sprite2D" parent="Control"]
 texture = ExtResource("1_vn400")
@@ -238,6 +263,21 @@ autostart = true
 wait_time = 0.06
 autostart = true
 
+[node name="freddy_nose" type="Button" parent="Control/main_office"]
+offset_left = -133.0
+offset_top = -135.0
+offset_right = -110.0
+offset_bottom = -109.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ofja1")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_mtrv8")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_imt1v")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_jpvef")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dj4ah")
+script = ExtResource("29_rdfbw")
+
+[node name="boop" type="AudioStreamPlayer" parent="Control/main_office/freddy_nose"]
+stream = ExtResource("30_6cp81")
+
 [node name="camera_animation" type="Sprite2D" parent="Control"]
 position = Vector2(-25.62, 0)
 scale = Vector2(0.900781, 1)
@@ -301,11 +341,6 @@ stream = ExtResource("32_3o2xg")
 [node name="static2" type="Timer" parent="Control"]
 wait_time = 0.05
 autostart = true
-
-[node name="bars" type="Sprite2D" parent="Control"]
-position = Vector2(-28.12, -2.76074)
-scale = Vector2(0.909375, 1.01994)
-texture = ExtResource("35_niqq1")
 
 [node name="fading_animation" type="AnimationPlayer" parent="Control"]
 libraries = {
