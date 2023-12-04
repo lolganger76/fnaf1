@@ -1,9 +1,11 @@
-[gd_scene load_steps=45 format=3 uid="uid://u4es3pf1m2e7"]
+[gd_scene load_steps=51 format=3 uid="uid://u4es3pf1m2e7"]
 
 [ext_resource type="Shader" path="res://office.gdshader" id="1_0cjqu"]
 [ext_resource type="Texture2D" uid="uid://rg333qy20vgw" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/1-OFFICE.png" id="1_vn400"]
 [ext_resource type="Texture2D" uid="uid://b14pd2caj883n" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/LIGHTS_OUT/326.png" id="2_iamac"]
 [ext_resource type="Script" path="res://main_office.gd" id="2_ille1"]
+[ext_resource type="Texture2D" uid="uid://dggxbcpwt37r0" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/OTHER/GAME_OVER_.png" id="2_tbnmx"]
+[ext_resource type="Script" path="res://black_screen.gd" id="3_limc5"]
 [ext_resource type="Texture2D" uid="uid://bdfdml23f254i" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/RIGHT/1-STOPPED.png" id="3_tbqkw"]
 [ext_resource type="Texture2D" uid="uid://bpxfp68qkpkkd" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/LEFT/1-STOPPED.png" id="4_qr4xr"]
 [ext_resource type="Texture2D" uid="uid://dxbd1twgbktkr" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FAN/1.png" id="5_4i0vr"]
@@ -38,12 +40,50 @@
 [ext_resource type="AudioStream" uid="uid://djy3ghsjhgu78" path="res://sounds/FNaF 1 Audio/music box.wav" id="28_fwf2m"]
 [ext_resource type="AudioStream" uid="uid://dyyh0s7daar2t" path="res://sounds/FNaF 1 Audio/XSCREAM.wav" id="31_4u3vt"]
 [ext_resource type="AudioStream" uid="uid://cc5cmwonc20uh" path="res://sounds/FNaF 1 Audio/static2.wav" id="32_3o2xg"]
+[ext_resource type="Texture2D" uid="uid://cslk3o1v61dy1" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/OTHER_THINGS/8.png" id="35_niqq1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_upls2"]
 shader = ExtResource("1_0cjqu")
 shader_parameter/zoom = 300.0
 shader_parameter/pDir = false
 shader_parameter/noWrap = true
+
+[sub_resource type="Animation" id="Animation_4b1sf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("black_screen:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_mdvqv"]
+resource_name = "new_animation"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("black_screen:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7s8fr"]
+_data = {
+"RESET": SubResource("Animation_4b1sf"),
+"new_animation": SubResource("Animation_mdvqv")
+}
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d530i"]
 
@@ -66,10 +106,16 @@ offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("23_hm1xs")
 
+[node name="game_over_screen" type="Sprite2D" parent="Control"]
+position = Vector2(-26.12, -1.10431)
+scale = Vector2(0.90625, 1.0092)
+texture = ExtResource("2_tbnmx")
+
 [node name="black_screen" type="Sprite2D" parent="Control"]
 position = Vector2(-27.1202, -3.3129)
 scale = Vector2(0.907812, 1.01227)
 texture = ExtResource("2_iamac")
+script = ExtResource("3_limc5")
 
 [node name="main_office" type="Sprite2D" parent="Control"]
 texture = ExtResource("1_vn400")
@@ -252,6 +298,25 @@ stream = ExtResource("31_4u3vt")
 [node name="static" type="AudioStreamPlayer" parent="Control"]
 stream = ExtResource("32_3o2xg")
 
+[node name="static2" type="Timer" parent="Control"]
+wait_time = 0.05
+autostart = true
+
+[node name="bars" type="Sprite2D" parent="Control"]
+position = Vector2(-28.12, -2.76074)
+scale = Vector2(0.909375, 1.01994)
+texture = ExtResource("35_niqq1")
+
+[node name="fading_animation" type="AnimationPlayer" parent="Control"]
+libraries = {
+"": SubResource("AnimationLibrary_7s8fr")
+}
+
+[node name="activate_animation" type="Timer" parent="Control"]
+wait_time = 0.05
+one_shot = true
+autostart = true
+
 [node name="amount_of_power_remaining" type="Label" parent="."]
 offset_left = -439.12
 offset_top = 273.865
@@ -341,6 +406,8 @@ autostart = true
 [connection signal="timeout" from="Control/music_box3" to="Control" method="_on_music_box_3_timeout"]
 [connection signal="timeout" from="Control/music_box4" to="Control" method="_on_music_box_4_timeout"]
 [connection signal="timeout" from="Control/final_segment" to="Control" method="_on_final_segment_timeout"]
+[connection signal="timeout" from="Control/static2" to="Control" method="_on_static_2_timeout"]
+[connection signal="timeout" from="Control/activate_animation" to="Control" method="_on_activate_animation_timeout"]
 [connection signal="triggered" from="amount_of_power_remaining/camera_flip_prompt" to="Control/main_office/left_door/button_panel_left" method="_on_camera_flip_prompt_triggered"]
 [connection signal="triggered" from="amount_of_power_remaining/camera_flip_prompt" to="Control/main_office/right_door/button_panel_right" method="_on_camera_flip_prompt_triggered"]
 [connection signal="triggered" from="amount_of_power_remaining/camera_flip_prompt" to="Control/camera_animation" method="_on_camera_flip_prompt_triggered"]
