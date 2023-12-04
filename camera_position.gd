@@ -1,6 +1,7 @@
 extends Control
 signal cam_on()
 
+var preload_menu = preload("res://node_2d.tscn")
 const wait_time3 = 0.1
 const wait_time2 = 0.02
 const wait_time = 0.03
@@ -17,6 +18,9 @@ var section7 = false
 var section8 = false
 var toss = RandomNumberGenerator.new()
 
+var bar1 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/OTHER_THINGS/8.png")
+var bar2 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/OTHER_THINGS/10.png")
+var bar3 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/OTHER_THINGS/22.png")
 var static1 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/0-STATIC/1.png")
 var static2 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/0-STATIC/2.png")
 var static3 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/0-STATIC/3.png")
@@ -50,6 +54,7 @@ var lights_out_jumpscare18 = preload("res://textures/FNAF ASSETS REORGANIZED BY 
 var lights_out_jumpscare19 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/1-FREDDY_LIGHTS_OUT/18.png")
 var lights_out_jumpscare20 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/1-FREDDY_LIGHTS_OUT/19.png")
 var lights_out_jumpscare21 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/1-FREDDY_LIGHTS_OUT/20.png")
+var check7 = false
 @onready var scene2 = preload("res://camera_view.tscn")
 
 @onready var statics = get_node(".")
@@ -60,6 +65,9 @@ var check = true
 var check5 = false
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	$black_screen.modulate = Color(1, 1, 1, 1)
+	$bars.modulate = Color(1, 1, 1, 0)
+	AllGlobalValues.static_part = false
 	AllGlobalValues.camera_off = false
 	AllGlobalValues.music_box_complete = false
 	AllGlobalValues.almost_complete = false
@@ -77,10 +85,33 @@ func _ready():
 	$music_box3.set_paused(true)
 	$music_box4.set_paused(true)
 	$final_segment.set_paused(true)
+	$static2.set_paused(true)
+	$activate_animation.set_paused(true)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if check7 == true:
+		$activate_animation.set_paused(false)
+		check7 = false
+	if AllGlobalValues.static_part == true && check5 == false:
+		$static.play()
+		check5 = true
+	if AllGlobalValues.static_part == true:
+		$static2.set_paused(false)
+		await get_tree().create_timer(10).timeout
+		AllGlobalValues.static_part = false
+		$static.stop()
+		check7 = true
+	if AllGlobalValues.static_part == true:
+		$bars.modulate = Color(1, 1, 1, 1)
+		$bars.set_texture(bar1)
+		await get_tree().create_timer(0.1).timeout
+		$bars.set_texture(bar2)
+		await get_tree().create_timer(0.1).timeout
+		$bars.set_texture(bar3)
+		await get_tree().create_timer(0.1).timeout
+		$bars.modulate = Color(1, 1, 1, 0)
 	if AllGlobalValues.almost_complete == true && check3 == false && AllGlobalValues.music_box_complete == false:
 		$final_song.play()
 		$lights_out.stop()
@@ -131,26 +162,6 @@ func _process(delta):
 		$main_office/right_light_on.set_visible(false)
 		$main_office/left_door/button_panel_left.set_visible(false)
 		$main_office/right_door/button_panel_right.set_visible(false)
-	if AllGlobalValues.static_part == true && check5 == false:
-		$static.play()
-		check5 = true
-	if AllGlobalValues.static_part == true:
-		$black_screen.set_texture(static1)
-		await get_tree().create_timer(wait_time3).timeout
-		$black_screen.set_texture(static2)
-		await get_tree().create_timer(wait_time3).timeout
-		$black_screen.set_texture(static3)
-		await get_tree().create_timer(wait_time3).timeout
-		$black_screen.set_texture(static4)
-		await get_tree().create_timer(wait_time3).timeout
-		$black_screen.set_texture(static5)
-		await get_tree().create_timer(wait_time3).timeout
-		$black_screen.set_texture(static6)
-		await get_tree().create_timer(wait_time3).timeout
-		$black_screen.set_texture(static7)
-		await get_tree().create_timer(wait_time3).timeout
-		$black_screen.set_texture(static8)
-		await get_tree().create_timer(wait_time3).timeout
 	if AllGlobalValues.full == 0 && check == true && AllGlobalValues.almost_complete == false:
 		$lights_out.play()
 		check = false
@@ -312,3 +323,30 @@ func _on_final_segment_timeout():
 		$lights_out_jumpscare.stop()
 		AllGlobalValues.static_part = true
 		$final_segment.set_paused(true)
+
+
+
+func _on_static_2_timeout():
+	while AllGlobalValues.static_part == true:
+		$black_screen.set_texture(static1)
+		await get_tree().create_timer(wait_time3).timeout
+		$black_screen.set_texture(static2)
+		await get_tree().create_timer(wait_time3).timeout
+		$black_screen.set_texture(static3)
+		await get_tree().create_timer(wait_time3).timeout
+		$black_screen.set_texture(static4)
+		await get_tree().create_timer(wait_time3).timeout
+		$black_screen.set_texture(static5)
+		await get_tree().create_timer(wait_time3).timeout
+		$black_screen.set_texture(static6)
+		await get_tree().create_timer(wait_time3).timeout
+		$black_screen.set_texture(static7)
+		await get_tree().create_timer(wait_time3).timeout
+		$black_screen.set_texture(static8)
+		await get_tree().create_timer(wait_time3).timeout
+
+
+func _on_activate_animation_timeout():
+	$fading_animation.play("new_animation")
+	await get_tree().create_timer(7).timeout
+	get_tree().change_scene_to_file("res://node_2d.tscn")
