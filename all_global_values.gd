@@ -1,6 +1,6 @@
 extends Node
 
-
+var night_timer = 0
 var static_part = false
 var music_box_complete = false
 var almost_complete = false

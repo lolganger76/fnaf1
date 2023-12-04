@@ -1,4 +1,4 @@
-[gd_scene load_steps=58 format=3 uid="uid://u4es3pf1m2e7"]
+[gd_scene load_steps=59 format=3 uid="uid://u4es3pf1m2e7"]
 
 [ext_resource type="Shader" path="res://office.gdshader" id="1_0cjqu"]
 [ext_resource type="Texture2D" uid="uid://rg333qy20vgw" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/1-OFFICE.png" id="1_vn400"]
@@ -43,6 +43,7 @@
 [ext_resource type="AudioStream" uid="uid://dyyh0s7daar2t" path="res://sounds/FNaF 1 Audio/XSCREAM.wav" id="31_4u3vt"]
 [ext_resource type="AudioStream" uid="uid://cc5cmwonc20uh" path="res://sounds/FNaF 1 Audio/static2.wav" id="32_3o2xg"]
 [ext_resource type="Texture2D" uid="uid://cslk3o1v61dy1" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/OTHER_THINGS/8.png" id="35_niqq1"]
+[ext_resource type="Script" path="res://night_timer.gd" id="44_81xt3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_upls2"]
 shader = ExtResource("1_0cjqu")
@@ -277,6 +278,7 @@ script = ExtResource("29_rdfbw")
 
 [node name="boop" type="AudioStreamPlayer" parent="Control/main_office/freddy_nose"]
 stream = ExtResource("30_6cp81")
+volume_db = -13.117
 
 [node name="camera_animation" type="Sprite2D" parent="Control"]
 position = Vector2(-25.62, 0)
@@ -406,6 +408,20 @@ script = ExtResource("28_bli1w")
 wait_time = 9.6
 autostart = true
 
+[node name="night_timer" type="Label" parent="."]
+offset_left = 429.88
+offset_top = -355.583
+offset_right = 548.88
+offset_bottom = -289.583
+theme_override_fonts/font = ExtResource("21_kqcuo")
+theme_override_font_sizes/font_size = 81
+text = "12 AM"
+script = ExtResource("44_81xt3")
+
+[node name="night" type="Timer" parent="night_timer"]
+wait_time = 90.0
+autostart = true
+
 [connection signal="left_light_off" from="Control/main_office/left_light_on" to="amount_of_power_remaining/usage_bar" method="_on_left_light_on_left_light_off"]
 [connection signal="left_light_on" from="Control/main_office/left_light_on" to="amount_of_power_remaining/usage_bar" method="_on_left_light_on_left_light_on"]
 [connection signal="timeout" from="Control/main_office/left_light_on/light_timer" to="Control/main_office/left_light_on" method="_on_light_timer_timeout"]
@@ -450,3 +466,4 @@ autostart = true
 [connection signal="triggered2" from="amount_of_power_remaining/camera_flip_prompt" to="Control/camera_animation" method="_on_camera_flip_prompt_triggered_2"]
 [connection signal="triggered2" from="amount_of_power_remaining/camera_flip_prompt" to="amount_of_power_remaining/usage_bar" method="_on_camera_flip_prompt_triggered_2"]
 [connection signal="timeout" from="amount_of_power_remaining/power_timer" to="amount_of_power_remaining" method="_on_power_timer_timeout"]
+[connection signal="timeout" from="night_timer/night" to="night_timer" method="_on_night_timeout"]
