@@ -55,6 +55,7 @@ var lights_out_jumpscare19 = preload("res://textures/FNAF ASSETS REORGANIZED BY 
 var lights_out_jumpscare20 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/1-FREDDY_LIGHTS_OUT/19.png")
 var lights_out_jumpscare21 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/1-FREDDY_LIGHTS_OUT/20.png")
 var check7 = false
+var check8 = false
 @onready var scene2 = preload("res://camera_view.tscn")
 
 @onready var statics = get_node(".")
@@ -65,6 +66,8 @@ var check = true
 var check5 = false
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	AllGlobalValues.usage_amount = 100
+	AllGlobalValues.full = 1
 	$black_screen.modulate = Color(1, 1, 1, 1)
 	$bars.modulate = Color(1, 1, 1, 0)
 	AllGlobalValues.static_part = false
@@ -87,10 +90,13 @@ func _ready():
 	$final_segment.set_paused(true)
 	$static2.set_paused(true)
 	$activate_animation.set_paused(true)
+	$main_office/fan_buzzing.volume_db = -13.63
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if check8 == true:
+		get_tree().change_scene_to_file("res://node_2d.tscn")
 	if check7 == true:
 		$activate_animation.set_paused(false)
 		check7 = false
@@ -101,7 +107,6 @@ func _process(delta):
 		$static2.set_paused(false)
 		await get_tree().create_timer(10).timeout
 		AllGlobalValues.static_part = false
-		$static.stop()
 		check7 = true
 	if AllGlobalValues.static_part == true:
 		$bars.modulate = Color(1, 1, 1, 1)
@@ -165,11 +170,8 @@ func _process(delta):
 	if AllGlobalValues.full == 0 && check == true && AllGlobalValues.almost_complete == false:
 		$lights_out.play()
 		check = false
-	while AllGlobalValues.full == 0:
-		await get_tree().create_timer(0.05).timeout
-		$main_office/fan_buzzing.stop()
-		$main_office/left_light_on/light_sound.stop()
-		$main_office/right_light_on/light_sound2.stop()
+	if AllGlobalValues.full == 0:
+		$main_office/fan_buzzing.volume_db = -80
 
 
 
@@ -347,6 +349,7 @@ func _on_static_2_timeout():
 
 
 func _on_activate_animation_timeout():
-	$fading_animation.play("new_animation")
-	await get_tree().create_timer(7).timeout
-	get_tree().change_scene_to_file("res://node_2d.tscn")
+		$fading_animation.play("new_animation")
+		await get_tree().create_timer(7).timeout
+		$static.stop()
+		check8 = true
