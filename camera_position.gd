@@ -66,8 +66,9 @@ var check = true
 var check5 = false
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	AllGlobalValues.usage_amount = 100
-	AllGlobalValues.full = 1
+	AllGlobalValues.night_timer = 0
+	AllGlobalValues.usage_amount = 1
+	AllGlobalValues.full = 100
 	$black_screen.modulate = Color(1, 1, 1, 1)
 	$bars.modulate = Color(1, 1, 1, 0)
 	AllGlobalValues.static_part = false
@@ -90,6 +91,7 @@ func _ready():
 	$final_segment.set_paused(true)
 	$static2.set_paused(true)
 	$activate_animation.set_paused(true)
+	$main_office/freddy_nose.disabled = false
 	$main_office/fan_buzzing.volume_db = -13.63
 
 
@@ -156,6 +158,7 @@ func _process(delta):
 		$final_segment.set_paused(false)
 		hi4 = true
 	if AllGlobalValues.full == 0:
+		$main_office/freddy_nose.disabled = true
 		$light_out.set_paused(false)
 		section1 = true
 		AllGlobalValues.camera_off = false

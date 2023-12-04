@@ -8,6 +8,8 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	if self.button_pressed == true:
+	if self.button_pressed:
+		self.disabled = true
 		$boop.play()
-		await get_tree().create_timer(0.44).timeout	
+	if self.button_pressed == false:
+		self.disabled = false
