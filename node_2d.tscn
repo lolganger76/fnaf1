@@ -330,6 +330,7 @@ _data = {
 script = ExtResource("1_rb0o5")
 
 [node name="Screenshot2023-03-24161019" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(576.5, 324.5)
 scale = Vector2(2.8803, 2.80952)
 texture = ExtResource("3_2yhue")
@@ -341,7 +342,6 @@ texture = ExtResource("1_a1jc3")
 script = ExtResource("2_fi08h")
 
 [node name="block_input" type="Button" parent="Starting_animation"]
-visible = false
 modulate = Color(1, 1, 1, 0)
 offset_left = -680.969
 offset_top = -410.478
@@ -399,12 +399,10 @@ stream = ExtResource("4_qhpo7")
 autostart = true
 
 [node name="freddy_lil_dark" type="Sprite2D" parent="main_menu"]
-visible = false
 modulate = Color(0.490196, 0.490196, 0.490196, 1)
 texture = ExtResource("1_hs34o")
 
 [node name="freddy_very_dark" type="Sprite2D" parent="main_menu"]
-visible = false
 modulate = Color(0.25098, 0.25098, 0.25098, 1)
 texture = ExtResource("1_hs34o")
 
@@ -614,70 +612,6 @@ theme_override_fonts/font = ExtResource("14_2rhw0")
 theme_override_font_sizes/font_size = 41
 theme_override_styles/normal = SubResource("StyleBoxEmpty_kmgm3")
 text = "Night 1"
-
-[node name="Night2" type="Label" parent="main_menu/New_game_button/Continue_button"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = -1.237
-anchor_top = 3.63
-anchor_right = -1.237
-anchor_bottom = 3.63
-offset_left = 364.146
-offset_top = -186.329
-offset_right = 495.146
-offset_bottom = -149.329
-theme_override_fonts/font = ExtResource("14_2rhw0")
-theme_override_font_sizes/font_size = 41
-theme_override_styles/normal = SubResource("StyleBoxEmpty_kmgm3")
-text = "Night 2"
-
-[node name="Night3" type="Label" parent="main_menu/New_game_button/Continue_button"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = -1.237
-anchor_top = 3.63
-anchor_right = -1.237
-anchor_bottom = 3.63
-offset_left = 364.146
-offset_top = -186.329
-offset_right = 495.146
-offset_bottom = -149.329
-theme_override_fonts/font = ExtResource("14_2rhw0")
-theme_override_font_sizes/font_size = 41
-theme_override_styles/normal = SubResource("StyleBoxEmpty_kmgm3")
-text = "Night 3"
-
-[node name="Night4" type="Label" parent="main_menu/New_game_button/Continue_button"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = -1.237
-anchor_top = 3.63
-anchor_right = -1.237
-anchor_bottom = 3.63
-offset_left = 364.146
-offset_top = -186.329
-offset_right = 495.146
-offset_bottom = -149.329
-theme_override_fonts/font = ExtResource("14_2rhw0")
-theme_override_font_sizes/font_size = 41
-theme_override_styles/normal = SubResource("StyleBoxEmpty_kmgm3")
-text = "Night 4"
-
-[node name="Night5" type="Label" parent="main_menu/New_game_button/Continue_button"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = -1.237
-anchor_top = 3.63
-anchor_right = -1.237
-anchor_bottom = 3.63
-offset_left = 364.146
-offset_top = -186.329
-offset_right = 495.146
-offset_bottom = -149.329
-theme_override_fonts/font = ExtResource("14_2rhw0")
-theme_override_font_sizes/font_size = 41
-theme_override_styles/normal = SubResource("StyleBoxEmpty_kmgm3")
-text = "Night 5"
 
 [node name="disable button" type="Button" parent="main_menu"]
 modulate = Color(1, 1, 1, 0)

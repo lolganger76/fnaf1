@@ -1,6 +1,6 @@
 extends Sprite2D
 
-
+var check = false
 
 var frame1 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FAN/1.png")
 var frame2 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FAN/2.png")
@@ -15,11 +15,8 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	fan_animation.set_texture(frame1)
-	await get_tree().create_timer(0.1).timeout
-	fan_animation.set_texture(frame2)
-	await get_tree().create_timer(0.1).timeout
-	fan_animation.set_texture(frame3)
-	await get_tree().create_timer(0.1).timeout
 	if AllGlobalValues.full == 0:
 		self.set_visible(false)
+	while check == false:
+		await get_tree().create_timer(0.2).timeout
+		$fan_animation.play("fan_spin")

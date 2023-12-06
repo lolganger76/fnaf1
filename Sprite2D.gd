@@ -1,5 +1,6 @@
 extends Sprite2D
 
+var night_save = "user://night.dat"
 
 const wait_time = 0.06
 
@@ -22,6 +23,7 @@ var buttonclicklength = 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	var load1 = ResourceLoader.load(night_save)
 	$blip_noise.play()
 	var color = Color(1, 1, 1)
 	color.a = 1

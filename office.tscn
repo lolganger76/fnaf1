@@ -1,4 +1,4 @@
-[gd_scene load_steps=59 format=3 uid="uid://u4es3pf1m2e7"]
+[gd_scene load_steps=79 format=3 uid="uid://u4es3pf1m2e7"]
 
 [ext_resource type="Shader" path="res://office.gdshader" id="1_0cjqu"]
 [ext_resource type="Texture2D" uid="uid://rg333qy20vgw" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/1-OFFICE.png" id="1_vn400"]
@@ -18,7 +18,9 @@
 [ext_resource type="AudioStream" uid="uid://d2rrduu81inle" path="res://sounds/FNaF 1 Audio/Buzz_Fan_Florescent2.wav" id="8_5ga5l"]
 [ext_resource type="AudioStream" uid="uid://bmo2elxokl4dh" path="res://sounds/FNaF 1 Audio/SFXBible_12478.wav" id="9_ib4l4"]
 [ext_resource type="Script" path="res://light_sound.gd" id="9_orr2f"]
+[ext_resource type="Texture2D" uid="uid://ccv8dcto5osei" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FAN/2.png" id="10_47yxl"]
 [ext_resource type="Script" path="res://button_panel_right.gd" id="10_outvx"]
+[ext_resource type="Texture2D" uid="uid://kemrlemhkr0s" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FAN/3.png" id="11_vvunt"]
 [ext_resource type="AudioStream" uid="uid://co6djtx8judxd" path="res://sounds/FNaF 1 Audio/BallastHumMedium2.wav" id="12_4stu0"]
 [ext_resource type="Texture2D" uid="uid://b6o4y6c7m6nox" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/RIGHT_LIGHT.png" id="13_llpx1"]
 [ext_resource type="Script" path="res://right_light_on.gd" id="14_uanan"]
@@ -42,8 +44,103 @@
 [ext_resource type="AudioStream" uid="uid://dbxpnv8ghs306" path="res://sounds/FNaF 1 Audio/PartyFavorraspyPart_AC01__3.wav" id="30_6cp81"]
 [ext_resource type="AudioStream" uid="uid://dyyh0s7daar2t" path="res://sounds/FNaF 1 Audio/XSCREAM.wav" id="31_4u3vt"]
 [ext_resource type="AudioStream" uid="uid://cc5cmwonc20uh" path="res://sounds/FNaF 1 Audio/static2.wav" id="32_3o2xg"]
+[ext_resource type="AudioStream" uid="uid://r4h15t2kt8ke" path="res://sounds/FNaF 1 Audio/CAMERA_VIDEO_LOA_60105303.wav" id="33_6q2k4"]
+[ext_resource type="AudioStream" uid="uid://bk4mwmm0o68dl" path="res://sounds/FNaF 1 Audio/MiniDV_Tape_Eject_1.wav" id="34_yy8hq"]
 [ext_resource type="Texture2D" uid="uid://cslk3o1v61dy1" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/OTHER_THINGS/8.png" id="35_niqq1"]
 [ext_resource type="Script" path="res://night_timer.gd" id="44_81xt3"]
+[ext_resource type="Script" path="res://night_counter.gd" id="45_jro0m"]
+[ext_resource type="Texture2D" uid="uid://4b86hqj85e4h" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/7-NIGHT_LOADING/MUTE_CALL_BUTTON.png" id="50_3ju1h"]
+[ext_resource type="Script" path="res://mute_call.gd" id="51_f1stm"]
+[ext_resource type="AudioStream" uid="uid://dnlkuq17mx7dc" path="res://sounds/FNaF 1 Audio/voiceover1c.wav" id="52_ot8iw"]
+[ext_resource type="AudioStream" uid="uid://wtixnng7llg5" path="res://sounds/FNaF 1 Audio/voiceover2a.wav" id="53_wmx4i"]
+[ext_resource type="AudioStream" uid="uid://7i2kg4j5ikpq" path="res://sounds/FNaF 1 Audio/voiceover3.wav" id="54_f0vi1"]
+[ext_resource type="AudioStream" uid="uid://yi4g5se24lhk" path="res://sounds/FNaF 1 Audio/voiceover4.wav" id="55_uf1pu"]
+[ext_resource type="AudioStream" uid="uid://ca5f7fbklgo0s" path="res://sounds/FNaF 1 Audio/voiceover5.wav" id="56_e1303"]
+
+[sub_resource type="Animation" id="Animation_bwmla"]
+resource_name = "fan_spin"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("5_4i0vr"), ExtResource("10_47yxl"), ExtResource("11_vvunt")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.996, 0.997)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(48.22, 41.411), Vector2(47.92, 41.411)]
+}
+
+[sub_resource type="Animation" id="Animation_kumpw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("5_4i0vr")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.996, 0.997)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(48.855, 41.411)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_unmts"]
+_data = {
+"RESET": SubResource("Animation_kumpw"),
+"fan_spin": SubResource("Animation_bwmla")
+}
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_upls2"]
 shader = ExtResource("1_0cjqu")
@@ -108,6 +205,16 @@ _data = {
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fpqes"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jenbk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_plwye"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dk1qs"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q8s48"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ahamb"]
+
 [node name="office" type="Node2D"]
 position = Vector2(602.12, 325)
 scale = Vector2(1, 0.905556)
@@ -148,10 +255,16 @@ texture = ExtResource("1_vn400")
 script = ExtResource("2_ille1")
 
 [node name="fan" type="Sprite2D" parent="Control/main_office"]
-position = Vector2(49.6347, 41.411)
-scale = Vector2(1.01094, 0.997245)
+position = Vector2(48.855, 41.411)
+scale = Vector2(0.996, 0.997)
 texture = ExtResource("5_4i0vr")
 script = ExtResource("6_p5t54")
+
+[node name="fan_animation" type="AnimationPlayer" parent="Control/main_office/fan"]
+libraries = {
+"": SubResource("AnimationLibrary_unmts")
+}
+speed_scale = 4.0
 
 [node name="left_light_on" type="Sprite2D" parent="Control/main_office"]
 position = Vector2(-535.49, 0)
@@ -288,6 +401,12 @@ script = ExtResource("25_gmtwq")
 [node name="noise" type="AudioStreamPlayer" parent="Control/camera_animation"]
 stream = ExtResource("26_rfs8u")
 
+[node name="noise1" type="AudioStreamPlayer" parent="Control/camera_animation"]
+stream = ExtResource("33_6q2k4")
+
+[node name="noise2" type="AudioStreamPlayer" parent="Control/camera_animation"]
+stream = ExtResource("34_yy8hq")
+
 [node name="lights_out" type="AudioStreamPlayer" parent="Control"]
 stream = ExtResource("24_2qup3")
 
@@ -355,10 +474,10 @@ one_shot = true
 autostart = true
 
 [node name="amount_of_power_remaining" type="Label" parent="."]
-offset_left = -439.12
-offset_top = 273.865
-offset_right = -383.12
-offset_bottom = 314.865
+offset_left = -402.12
+offset_top = 267.239
+offset_right = -346.12
+offset_bottom = 308.239
 theme_override_fonts/font = ExtResource("21_kqcuo")
 theme_override_font_sizes/font_size = 46
 script = ExtResource("25_q3k7r")
@@ -409,12 +528,12 @@ wait_time = 9.6
 autostart = true
 
 [node name="night_timer" type="Label" parent="."]
-offset_left = 429.88
-offset_top = -355.583
-offset_right = 548.88
-offset_bottom = -289.583
+offset_left = 416.88
+offset_top = -343.435
+offset_right = 535.88
+offset_bottom = -277.435
 theme_override_fonts/font = ExtResource("21_kqcuo")
-theme_override_font_sizes/font_size = 81
+theme_override_font_sizes/font_size = 66
 text = "12 AM"
 script = ExtResource("44_81xt3")
 
@@ -422,6 +541,48 @@ script = ExtResource("44_81xt3")
 wait_time = 90.0
 autostart = true
 
+[node name="night_counter" type="Label" parent="."]
+offset_left = 415.0
+offset_top = -298.0
+offset_right = 514.0
+offset_bottom = -252.0
+theme_override_fonts/font = ExtResource("21_kqcuo")
+theme_override_font_sizes/font_size = 36
+text = "Night 1"
+script = ExtResource("45_jro0m")
+
+[node name="contu" type="Timer" parent="night_counter"]
+autostart = true
+
+[node name="mute_call" type="Button" parent="."]
+offset_left = -559.12
+offset_top = -323.558
+offset_right = -438.12
+offset_bottom = -292.558
+theme_override_styles/normal = SubResource("StyleBoxEmpty_jenbk")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_plwye")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_dk1qs")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_q8s48")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ahamb")
+icon = ExtResource("50_3ju1h")
+script = ExtResource("51_f1stm")
+
+[node name="phone_call1" type="AudioStreamPlayer" parent="mute_call"]
+stream = ExtResource("52_ot8iw")
+
+[node name="phone_call2" type="AudioStreamPlayer" parent="mute_call"]
+stream = ExtResource("53_wmx4i")
+
+[node name="phone_call3" type="AudioStreamPlayer" parent="mute_call"]
+stream = ExtResource("54_f0vi1")
+
+[node name="phone_call4" type="AudioStreamPlayer" parent="mute_call"]
+stream = ExtResource("55_uf1pu")
+
+[node name="phone_call5" type="AudioStreamPlayer" parent="mute_call"]
+stream = ExtResource("56_e1303")
+
+[connection signal="time_over" from="Control" to="night_timer" method="_on_control_time_over"]
 [connection signal="left_light_off" from="Control/main_office/left_light_on" to="amount_of_power_remaining/usage_bar" method="_on_left_light_on_left_light_off"]
 [connection signal="left_light_on" from="Control/main_office/left_light_on" to="amount_of_power_remaining/usage_bar" method="_on_left_light_on_left_light_on"]
 [connection signal="timeout" from="Control/main_office/left_light_on/light_timer" to="Control/main_office/left_light_on" method="_on_light_timer_timeout"]
@@ -466,4 +627,6 @@ autostart = true
 [connection signal="triggered2" from="amount_of_power_remaining/camera_flip_prompt" to="Control/camera_animation" method="_on_camera_flip_prompt_triggered_2"]
 [connection signal="triggered2" from="amount_of_power_remaining/camera_flip_prompt" to="amount_of_power_remaining/usage_bar" method="_on_camera_flip_prompt_triggered_2"]
 [connection signal="timeout" from="amount_of_power_remaining/power_timer" to="amount_of_power_remaining" method="_on_power_timer_timeout"]
+[connection signal="night_over" from="night_timer" to="night_counter" method="_on_night_timer_night_over"]
 [connection signal="timeout" from="night_timer/night" to="night_timer" method="_on_night_timeout"]
+[connection signal="timeout" from="night_counter/contu" to="night_counter" method="_on_contu_timeout"]

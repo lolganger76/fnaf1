@@ -1,5 +1,6 @@
 extends Sprite2D
 
+var night_save = "user://night.dat"
 
 var load_office = load("res://night112am.tscn")
 var game_on = AllGlobalValues.is_game_started
@@ -22,6 +23,7 @@ var is_escape_pressed = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	var load1 = ResourceLoader.load(night_save)
 	self.set_visible(true)
 	$warning_animation.play("new_animation")
 	$AnimationPlayer.play("background for warning animation")

@@ -1,6 +1,7 @@
 extends Control
 signal cam_on()
 
+signal time_over()
 var preload_menu = preload("res://node_2d.tscn")
 const wait_time3 = 0.1
 const wait_time2 = 0.02
@@ -282,6 +283,7 @@ func _on_music_box_4_timeout():
 func _on_final_segment_timeout():
 	var choosen = toss.randi_range(1, 10)
 	if choosen == 1 || choosen == 2:
+		emit_signal("time_over")
 		$lights_out_jumpscare.play()
 		$black_screen.modulate = Color(1, 1, 1, 1)
 		$black_screen.set_texture(lights_out_jumpscare1)
