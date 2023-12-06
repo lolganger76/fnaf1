@@ -1,10 +1,11 @@
-[gd_scene load_steps=10 format=3 uid="uid://bfk0oa3wk3g8a"]
+[gd_scene load_steps=11 format=3 uid="uid://bfk0oa3wk3g8a"]
 
 [ext_resource type="FontFile" uid="uid://evtrahsg0bbx" path="res://Fnaf font/five-nights-at-freddys.ttf" id="1_1bmsc"]
 [ext_resource type="Script" path="res://Sprite2D.gd" id="1_2c6sm"]
 [ext_resource type="Texture2D" uid="uid://cd4uqpbepk3yy" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/WHITE_BARS/1.png" id="1_aepst"]
 [ext_resource type="AudioStream" uid="uid://dsdp6vf7bhuer" path="res://sounds/FNaF 1 Audio/blip3.wav" id="3_vvjta"]
 [ext_resource type="Texture2D" uid="uid://7677bavn5oin" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/7-NIGHT_LOADING/LITTLE_CLOCK.png" id="4_tw67k"]
+[ext_resource type="Script" path="res://Night_value.gd" id="5_60kbi"]
 [ext_resource type="Script" path="res://LittleClock.gd" id="6_x0iax"]
 
 [sub_resource type="Animation" id="Animation_ud753"]
@@ -22,6 +23,18 @@ tracks/0/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Label2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_1c6gg"]
 length = 0.001
@@ -32,6 +45,18 @@ tracks/0/path = NodePath("../Label:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Label2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -68,8 +93,17 @@ offset_right = 703.0
 offset_bottom = 411.0
 theme_override_fonts/font = ExtResource("1_1bmsc")
 theme_override_font_sizes/font_size = 82
-text = "12:00 AM
-1st Night"
+text = "12:00 AM"
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 469.0
+offset_top = 341.0
+offset_right = 703.0
+offset_bottom = 411.0
+theme_override_fonts/font = ExtResource("1_1bmsc")
+theme_override_font_sizes/font_size = 82
+text = "1st Night"
+script = ExtResource("5_60kbi")
 
 [node name="LittleClock" type="Sprite2D" parent="."]
 position = Vector2(1107, 609)

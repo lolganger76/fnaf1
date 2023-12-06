@@ -60,7 +60,8 @@ func _process(delta):
 func _on_camera_flip_prompt_triggered():
 	self.set_visible(true)
 	emit_signal("camera")
-	$noise.play()
+	$noise1.play()
+	$noise2.play()
 	frames.set_texture(frame1)
 	await get_tree().create_timer(wait_time).timeout
 	frames.set_texture(frame2)
@@ -90,6 +91,8 @@ func _on_camera_flip_prompt_triggered():
 func _on_camera_flip_prompt_triggered_2():
 	emit_signal("check2")
 	emit_signal("camera")
+	$noise2.stop()
+	$noise1.stop()
 	$noise.play()
 	frames.set_texture(frame11)
 	await get_tree().create_timer(wait_time).timeout

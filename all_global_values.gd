@@ -17,6 +17,7 @@ var is_night_2_complete = false
 var is_night_3_complete = false
 var is_night_4_complete = false
 var is_game_complete = false
+var custom_night = false
 var camera_off = false
 
 

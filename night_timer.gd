@@ -1,15 +1,19 @@
 extends Label
 
+signal night_over()
 var amount = 1
 var check = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	pass # Replace with function body.
+	self.modulate = Color(1, 1, 1, 1)
+	amount = 1
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if AllGlobalValues.full == 0:
+		self.modulate = Color(1, 1, 1, 0)
 	if AllGlobalValues.night_timer == 1:
 		self.text = "1AM"
 	if AllGlobalValues.night_timer == 2:
@@ -22,8 +26,14 @@ func _process(delta):
 		self.text = "5AM"
 	if AllGlobalValues.night_timer == 6:
 		self.text = "6AM"
-		amount = 0
+		emit_signal("night_over")
+		AllGlobalValues.night_timer = 1
+		get_tree().change_scene_to_file("res://6am_animation.tscn")
 
 
 func _on_night_timeout():
 	AllGlobalValues.night_timer += amount
+
+
+func _on_control_time_over():
+	$night.set_paused(true)
