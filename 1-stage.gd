@@ -11,7 +11,6 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	print(position.x)
 	if AllGlobalValues.camera_off == true:
 		$Timer.set_paused(true)
 		$Timer2.set_paused(true)

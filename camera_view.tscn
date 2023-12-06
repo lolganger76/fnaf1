@@ -1,8 +1,23 @@
-[gd_scene load_steps=4 format=3 uid="uid://1n572ffj8qsr"]
+[gd_scene load_steps=14 format=3 uid="uid://1n572ffj8qsr"]
 
 [ext_resource type="Texture2D" uid="uid://cabe3ece78n2h" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-STAGE.png" id="1_xmn43"]
 [ext_resource type="Script" path="res://1-stage.gd" id="2_70uwk"]
 [ext_resource type="Texture2D" uid="uid://c47pcjlv7l1yv" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/OTHER_THINGS/11.png" id="3_33n2a"]
+[ext_resource type="Script" path="res://static2.gd" id="4_i6xp4"]
+[ext_resource type="Texture2D" uid="uid://eetud5g3agio" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/0-REC.png" id="4_slm46"]
+[ext_resource type="Script" path="res://recording.gd" id="5_wt0ox"]
+[ext_resource type="Texture2D" uid="uid://8qci55dw0unf" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-MAP2.png" id="7_hbgie"]
+[ext_resource type="FontFile" uid="uid://evtrahsg0bbx" path="res://Fnaf font/five-nights-at-freddys.ttf" id="8_7pyfb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yxtka"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dfpdb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xdrhc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d8jdm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vjjf6"]
 
 [node name="camera_view" type="Node2D"]
 position = Vector2(-725, -382)
@@ -25,11 +40,65 @@ autostart = true
 [node name="Timer3" type="Timer" parent="1-stage"]
 autostart = true
 
+[node name="static" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.286275)
+position = Vector2(546.274, 323.629)
+scale = Vector2(0.734681, 0.89428)
+script = ExtResource("4_i6xp4")
+
+[node name="brightness" type="Timer" parent="static"]
+wait_time = 0.1
+autostart = true
+
+[node name="animation" type="Timer" parent="static"]
+wait_time = 0.05
+autostart = true
+
 [node name="white_border" type="Sprite2D" parent="."]
-position = Vector2(552.941, 318.987)
-scale = Vector2(0.703431, 0.846226)
+position = Vector2(549.804, 318.987)
+scale = Vector2(0.698529, 0.846226)
 texture = ExtResource("3_33n2a")
+
+[node name="recording" type="Sprite2D" parent="."]
+position = Vector2(171.021, 97.046)
+texture = ExtResource("4_slm46")
+script = ExtResource("5_wt0ox")
+
+[node name="flash" type="Timer" parent="recording"]
+autostart = true
+
+[node name="1-map2" type="Sprite2D" parent="."]
+position = Vector2(792.941, 427.848)
+texture = ExtResource("7_hbgie")
+
+[node name="CAM_1_A2" type="Button" parent="."]
+offset_left = 698.0
+offset_top = 257.0
+offset_right = 757.0
+offset_bottom = 295.0
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxEmpty_yxtka")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_dfpdb")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_xdrhc")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_d8jdm")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_vjjf6")
+
+[node name="Sprite2D" type="Button" parent="."]
+offset_left = -121.0
+offset_top = 192.0
+offset_right = -53.0
+offset_bottom = 244.0
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 26
+text = "CAM
+1A"
+alignment = 0
 
 [connection signal="timeout" from="1-stage/Timer" to="1-stage" method="_on_timer_timeout"]
 [connection signal="timeout" from="1-stage/Timer2" to="1-stage" method="_on_timer_2_timeout"]
 [connection signal="timeout" from="1-stage/Timer3" to="1-stage" method="_on_timer_3_timeout"]
+[connection signal="timeout" from="static/brightness" to="static" method="_on_brightness_timeout"]
+[connection signal="timeout" from="static/animation" to="static" method="_on_animation_timeout"]
+[connection signal="timeout" from="recording/flash" to="recording" method="_on_flash_timeout"]
