@@ -1,23 +1,33 @@
-[gd_scene load_steps=14 format=3 uid="uid://1n572ffj8qsr"]
+[gd_scene load_steps=19 format=3 uid="uid://1n572ffj8qsr"]
 
 [ext_resource type="Texture2D" uid="uid://cabe3ece78n2h" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-STAGE.png" id="1_xmn43"]
 [ext_resource type="Script" path="res://1-stage.gd" id="2_70uwk"]
 [ext_resource type="Texture2D" uid="uid://c47pcjlv7l1yv" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/OTHER_THINGS/11.png" id="3_33n2a"]
+[ext_resource type="Texture2D" uid="uid://bfms2axsb0wmn" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/OTHER_THINGS/10.png" id="3_yiw2r"]
 [ext_resource type="Script" path="res://static2.gd" id="4_i6xp4"]
+[ext_resource type="Script" path="res://white_bars.gd" id="4_kddbu"]
 [ext_resource type="Texture2D" uid="uid://eetud5g3agio" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/0-REC.png" id="4_slm46"]
+[ext_resource type="AudioStream" uid="uid://dsdp6vf7bhuer" path="res://sounds/FNaF 1 Audio/blip3.wav" id="5_t81tq"]
 [ext_resource type="Script" path="res://recording.gd" id="5_wt0ox"]
 [ext_resource type="Texture2D" uid="uid://8qci55dw0unf" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-MAP2.png" id="7_hbgie"]
 [ext_resource type="FontFile" uid="uid://evtrahsg0bbx" path="res://Fnaf font/five-nights-at-freddys.ttf" id="8_7pyfb"]
+[ext_resource type="Texture2D" uid="uid://c2mfka1h6ddr8" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/CAM_BUTTONS/CAM_PRESSED2 (switch animation sequence).png" id="9_ecpu6"]
+[ext_resource type="Script" path="res://CAM_1A.gd" id="12_6nxl3"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yxtka"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fv4si"]
+texture = ExtResource("9_ecpu6")
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dfpdb"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ouhfx"]
+texture = ExtResource("9_ecpu6")
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xdrhc"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g0kp0"]
+texture = ExtResource("9_ecpu6")
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d8jdm"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_siqq7"]
+texture = ExtResource("9_ecpu6")
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vjjf6"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lubru"]
+texture = ExtResource("9_ecpu6")
 
 [node name="camera_view" type="Node2D"]
 position = Vector2(-725, -382)
@@ -39,6 +49,19 @@ autostart = true
 
 [node name="Timer3" type="Timer" parent="1-stage"]
 autostart = true
+
+[node name="white_bars" type="Sprite2D" parent="."]
+position = Vector2(541.569, 320.675)
+scale = Vector2(0.744485, 1)
+texture = ExtResource("3_yiw2r")
+script = ExtResource("4_kddbu")
+
+[node name="bar" type="Timer" parent="white_bars"]
+wait_time = 0.1
+autostart = true
+
+[node name="cam_change" type="AudioStreamPlayer" parent="white_bars"]
+stream = ExtResource("5_t81tq")
 
 [node name="static" type="Sprite2D" parent="."]
 modulate = Color(1, 1, 1, 0.286275)
@@ -71,34 +94,29 @@ autostart = true
 position = Vector2(792.941, 427.848)
 texture = ExtResource("7_hbgie")
 
-[node name="CAM_1_A2" type="Button" parent="."]
-offset_left = 698.0
-offset_top = 257.0
-offset_right = 757.0
-offset_bottom = 295.0
-theme_override_fonts/font = ExtResource("8_7pyfb")
-theme_override_font_sizes/font_size = 26
-theme_override_styles/normal = SubResource("StyleBoxEmpty_yxtka")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_dfpdb")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_xdrhc")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_d8jdm")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_vjjf6")
-
-[node name="Sprite2D" type="Button" parent="."]
-offset_left = -121.0
-offset_top = 192.0
-offset_right = -53.0
-offset_bottom = 244.0
+[node name="CAM_1A" type="Button" parent="."]
+offset_left = 687.843
+offset_top = 245.57
+offset_right = 748.843
+offset_bottom = 294.57
 theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("8_7pyfb")
-theme_override_font_sizes/font_size = 26
-text = "CAM
-1A"
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_fv4si")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ouhfx")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_g0kp0")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_siqq7")
+theme_override_styles/focus = SubResource("StyleBoxTexture_lubru")
+text = "  CAM 
+  1A"
 alignment = 0
+script = ExtResource("12_6nxl3")
 
 [connection signal="timeout" from="1-stage/Timer" to="1-stage" method="_on_timer_timeout"]
 [connection signal="timeout" from="1-stage/Timer2" to="1-stage" method="_on_timer_2_timeout"]
 [connection signal="timeout" from="1-stage/Timer3" to="1-stage" method="_on_timer_3_timeout"]
+[connection signal="timeout" from="white_bars/bar" to="white_bars" method="_on_bar_timeout"]
 [connection signal="timeout" from="static/brightness" to="static" method="_on_brightness_timeout"]
 [connection signal="timeout" from="static/animation" to="static" method="_on_animation_timeout"]
 [connection signal="timeout" from="recording/flash" to="recording" method="_on_flash_timeout"]
+[connection signal="pressed" from="CAM_1A" to="white_bars" method="_on_cam_1a_pressed"]
