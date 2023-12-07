@@ -2,7 +2,11 @@ extends Sprite2D
 
 var frames = 1
 var check = false
-
+var all_in_stage = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-STAGE.png")
+var all_not_in_stage = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-STAGE_ALL.png")
+var freddy_and_chica_in_stage = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-STAGE_BONNIE.png")
+var bonnie_and_freddy_in_stage = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-STAGE_CHICA.png")
+var all_looking_in_stage = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-STAGE_LOOKING.png")
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -38,3 +42,7 @@ func _on_timer_2_timeout():
 
 func _on_timer_3_timeout():
 	check = true
+
+
+func _on_cam_1a_pressed():
+	pass # Replace with function body.

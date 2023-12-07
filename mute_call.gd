@@ -18,6 +18,31 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if AllGlobalValues.is_night_1_complete == false:
+		await get_tree().create_timer(25.9).timeout
+		self.modulate = Color(1, 1, 1, 1)
+		await get_tree().create_timer(10).timeout
+		self.modulate = Color(1, 1, 1, 0)
+	if AllGlobalValues.is_night_1_complete == true:
+		await get_tree().create_timer(25.9).timeout
+		self.modulate = Color(1, 1, 1, 1)
+		await get_tree().create_timer(10).timeout
+		self.modulate = Color(1, 1, 1, 0)
+	if AllGlobalValues.is_night_2_complete == true:
+		await get_tree().create_timer(25.9).timeout
+		self.modulate = Color(1, 1, 1, 1)
+		await get_tree().create_timer(10).timeout
+		self.modulate = Color(1, 1, 1, 0)
+	if AllGlobalValues.is_night_3_complete == true:
+		await get_tree().create_timer(25.9).timeout
+		self.modulate = Color(1, 1, 1, 1)
+		await get_tree().create_timer(10).timeout
+		self.modulate = Color(1, 1, 1, 0)
+	if AllGlobalValues.is_night_4_complete == true:
+		await get_tree().create_timer(4).timeout
+		self.modulate = Color(1, 1, 1, 1)
+		await get_tree().create_timer(8).timeout
+		self.modulate = Color(1, 1, 1, 0)	
 	if self.modulate == Color(1, 1, 1, 1) && self.button_pressed == true:
 		self.set_visible(false)
 		$phone_call1.stop()
@@ -25,9 +50,4 @@ func _process(delta):
 		$phone_call3.stop()
 		$phone_call4.stop()
 		$phone_call5.stop()
-	if AllGlobalValues.is_night_1_complete == false:
-		await get_tree().create_timer(25.9).timeout
-		self.modulate = Color(1, 1, 1, 1)
-		await get_tree().create_timer(10).timeout
-		self.modulate = Color(1, 1, 1, 0)
 		
