@@ -1,4 +1,4 @@
-[gd_scene load_steps=83 format=3 uid="uid://1n572ffj8qsr"]
+[gd_scene load_steps=84 format=3 uid="uid://1n572ffj8qsr"]
 
 [ext_resource type="Texture2D" uid="uid://cabe3ece78n2h" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-STAGE.png" id="1_xmn43"]
 [ext_resource type="Script" path="res://1-stage.gd" id="2_70uwk"]
@@ -13,6 +13,7 @@
 [ext_resource type="FontFile" uid="uid://evtrahsg0bbx" path="res://Fnaf font/five-nights-at-freddys.ttf" id="8_7pyfb"]
 [ext_resource type="Script" path="res://where_camera_is.gd" id="9_44uau"]
 [ext_resource type="Texture2D" uid="uid://c2mfka1h6ddr8" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/CAM_BUTTONS/CAM_PRESSED2 (switch animation sequence).png" id="9_ecpu6"]
+[ext_resource type="Script" path="res://Camera_disabled.gd" id="10_t87bn"]
 [ext_resource type="Script" path="res://CAM_1A.gd" id="12_6nxl3"]
 [ext_resource type="Texture2D" uid="uid://hbuswudqjwla" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/CAM_BUTTONS/CAM_PRESSED1 (animation or stopped).png" id="15_8btse"]
 [ext_resource type="Script" path="res://CAM_1B.gd" id="16_w8gxh"]
@@ -255,6 +256,25 @@ theme_override_fonts/font = ExtResource("8_7pyfb")
 theme_override_font_sizes/font_size = 56
 text = "Show stage"
 script = ExtResource("9_44uau")
+
+[node name="Camera_disabled" type="Label" parent="."]
+offset_left = 410.196
+offset_top = 74.2616
+offset_right = 725.196
+offset_bottom = 129.262
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 56
+text = "-Camera Disabled-"
+script = ExtResource("10_t87bn")
+
+[node name="Label2" type="Label" parent="Camera_disabled"]
+offset_left = 66.83
+offset_top = 29.12
+offset_right = 381.83
+offset_bottom = 84.12
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 56
+text = "Audio Only"
 
 [node name="recording" type="Sprite2D" parent="."]
 position = Vector2(171.021, 97.046)
@@ -720,6 +740,7 @@ autostart = true
 [connection signal="hi" from="CAM_5" to="CAM_2B" method="_on_cam_5_hi"]
 [connection signal="hi" from="CAM_5" to="CAM_4B" method="_on_cam_5_hi"]
 [connection signal="hi" from="CAM_5" to="CAM_4A" method="_on_cam_5_hi"]
+[connection signal="hello" from="CAM_6" to="Camera_disabled" method="_on_cam_6_hello"]
 [connection signal="hi" from="CAM_6" to="1-stage" method="_on_cam_6_hi"]
 [connection signal="hi" from="CAM_6" to="white_bars" method="_on_cam_6_hi"]
 [connection signal="hi" from="CAM_6" to="where_camera_is" method="_on_cam_6_hi"]
@@ -733,6 +754,7 @@ autostart = true
 [connection signal="hi" from="CAM_6" to="CAM_2B" method="_on_cam_6_hi"]
 [connection signal="hi" from="CAM_6" to="CAM_4B" method="_on_cam_6_hi"]
 [connection signal="hi" from="CAM_6" to="CAM_4A" method="_on_cam_6_hi"]
+[connection signal="hi" from="CAM_6" to="Camera_disabled" method="_on_cam_6_hi"]
 [connection signal="hi" from="CAM_7" to="1-stage" method="_on_cam_7_hi"]
 [connection signal="hi" from="CAM_7" to="white_bars" method="_on_cam_7_hi"]
 [connection signal="hi" from="CAM_7" to="where_camera_is" method="_on_cam_7_hi"]
