@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://1n572ffj8qsr"]
+[gd_scene load_steps=83 format=3 uid="uid://1n572ffj8qsr"]
 
 [ext_resource type="Texture2D" uid="uid://cabe3ece78n2h" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-STAGE.png" id="1_xmn43"]
 [ext_resource type="Script" path="res://1-stage.gd" id="2_70uwk"]
@@ -14,21 +14,184 @@
 [ext_resource type="Script" path="res://where_camera_is.gd" id="9_44uau"]
 [ext_resource type="Texture2D" uid="uid://c2mfka1h6ddr8" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/CAM_BUTTONS/CAM_PRESSED2 (switch animation sequence).png" id="9_ecpu6"]
 [ext_resource type="Script" path="res://CAM_1A.gd" id="12_6nxl3"]
+[ext_resource type="Texture2D" uid="uid://hbuswudqjwla" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/CAM_BUTTONS/CAM_PRESSED1 (animation or stopped).png" id="15_8btse"]
+[ext_resource type="Script" path="res://CAM_1B.gd" id="16_w8gxh"]
+[ext_resource type="Script" path="res://CAM_5.gd" id="17_7ggmc"]
+[ext_resource type="Script" path="res://CAM_6.gd" id="18_gsg7a"]
+[ext_resource type="Script" path="res://CAM_7.gd" id="19_rlsyt"]
+[ext_resource type="Script" path="res://CAM_1C.gd" id="20_tosdk"]
+[ext_resource type="Script" path="res://CAM_3.gd" id="21_wlpao"]
+[ext_resource type="Script" path="res://CAM_2A.gd" id="22_wouop"]
+[ext_resource type="Script" path="res://CAM_2B.gd" id="23_spv4b"]
+[ext_resource type="Texture2D" uid="uid://bc7fe8x8kg28t" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/OTHER_THINGS/204.png" id="24_pt8tm"]
+[ext_resource type="Script" path="res://CAM_4B.gd" id="24_sgtge"]
+[ext_resource type="Script" path="res://CAM_4A.gd" id="25_fknrw"]
+[ext_resource type="Script" path="res://smol_box.gd" id="25_pphih"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fv4si"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qoktl"]
 texture = ExtResource("9_ecpu6")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ouhfx"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qnmqa"]
 texture = ExtResource("9_ecpu6")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g0kp0"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8i7w7"]
 texture = ExtResource("9_ecpu6")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_siqq7"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r4le0"]
 texture = ExtResource("9_ecpu6")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lubru"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nb36l"]
 texture = ExtResource("9_ecpu6")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3qdjm"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oprct"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_32pjl"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4absn"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n34uu"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gwx22"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dtbfs"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_td6qr"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i4n8x"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vp5hw"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vmkm1"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l6mxr"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gln50"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2awc6"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sk2oo"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wxkkl"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xksxm"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cf4m2"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2fjbd"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7yi0e"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_proif"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s8u25"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qiav1"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j864h"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8m7nt"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d08od"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ow6et"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4mhfv"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aa378"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8c3b6"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c6lgb"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4in3r"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_snwjc"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kckhq"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t3l5b"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w557v"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wgih6"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t8mce"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jycoe"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_knaky"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4jyaj"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pdrd7"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o5pdd"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h2cv8"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p4ofi"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yo6kd"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_od1v3"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6qq2u"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tu15h"]
+texture = ExtResource("15_8btse")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c8f5v"]
+texture = ExtResource("15_8btse")
 
 [node name="camera_view" type="Node2D"]
 position = Vector2(-725, -382)
@@ -84,10 +247,10 @@ scale = Vector2(0.698529, 0.846226)
 texture = ExtResource("3_33n2a")
 
 [node name="where_camera_is" type="Label" parent="."]
-offset_left = 589.804
-offset_top = 205.907
-offset_right = 778.804
-offset_bottom = 251.907
+offset_left = 669.44
+offset_top = 250.633
+offset_right = 858.44
+offset_bottom = 296.633
 theme_override_fonts/font = ExtResource("8_7pyfb")
 theme_override_font_sizes/font_size = 56
 text = "Show stage"
@@ -102,26 +265,413 @@ script = ExtResource("5_wt0ox")
 autostart = true
 
 [node name="1-map2" type="Sprite2D" parent="."]
-position = Vector2(792.941, 427.848)
+position = Vector2(821.245, 451.948)
+scale = Vector2(0.783971, 0.875)
 texture = ExtResource("7_hbgie")
 
 [node name="CAM_1A" type="Button" parent="."]
-offset_left = 687.843
-offset_top = 245.57
-offset_right = 748.843
-offset_bottom = 294.57
+offset_left = 742.0
+offset_top = 296.0
+offset_right = 789.0
+offset_bottom = 332.0
 theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("8_7pyfb")
 theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxTexture_fv4si")
-theme_override_styles/hover = SubResource("StyleBoxTexture_ouhfx")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_g0kp0")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_siqq7")
-theme_override_styles/focus = SubResource("StyleBoxTexture_lubru")
-text = "  CAM 
-  1A"
+theme_override_styles/normal = SubResource("StyleBoxTexture_qoktl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_qnmqa")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_8i7w7")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_r4le0")
+theme_override_styles/focus = SubResource("StyleBoxTexture_nb36l")
 alignment = 0
 script = ExtResource("12_6nxl3")
+
+[node name="text" type="Label" parent="CAM_1A"]
+layout_mode = 0
+offset_left = 7.865
+offset_top = 5.255
+offset_right = 47.865
+offset_bottom = 31.255
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 20
+text = "CAM"
+
+[node name="text2" type="Label" parent="CAM_1A"]
+layout_mode = 0
+offset_left = 8.83
+offset_top = 17.565
+offset_right = 48.83
+offset_bottom = 43.5651
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 20
+text = "1 A"
+
+[node name="CAM_1B" type="Button" parent="."]
+offset_left = 724.22
+offset_top = 341.805
+offset_right = 771.22
+offset_bottom = 377.805
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_3qdjm")
+theme_override_styles/hover = SubResource("StyleBoxTexture_oprct")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_32pjl")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_4absn")
+theme_override_styles/focus = SubResource("StyleBoxTexture_n34uu")
+alignment = 0
+script = ExtResource("16_w8gxh")
+
+[node name="text" type="Label" parent="CAM_1B"]
+layout_mode = 0
+offset_left = 7.865
+offset_top = 5.255
+offset_right = 47.865
+offset_bottom = 31.255
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 20
+text = "CAM"
+
+[node name="text2" type="Label" parent="CAM_1B"]
+layout_mode = 0
+offset_left = 8.83
+offset_top = 17.565
+offset_right = 48.83
+offset_bottom = 43.5651
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 20
+text = "1 B"
+
+[node name="CAM_5" type="Button" parent="."]
+offset_left = 649.58
+offset_top = 365.62
+offset_right = 696.58
+offset_bottom = 401.62
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_gwx22")
+theme_override_styles/hover = SubResource("StyleBoxTexture_dtbfs")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_td6qr")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_i4n8x")
+theme_override_styles/focus = SubResource("StyleBoxTexture_vp5hw")
+alignment = 0
+script = ExtResource("17_7ggmc")
+
+[node name="text" type="Label" parent="CAM_5"]
+layout_mode = 0
+offset_left = 7.865
+offset_top = 5.255
+offset_right = 47.865
+offset_bottom = 31.255
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 20
+text = "CAM"
+
+[node name="text2" type="Label" parent="CAM_5"]
+layout_mode = 0
+offset_left = 8.83
+offset_top = 17.565
+offset_right = 48.83
+offset_bottom = 43.5651
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 20
+text = "5"
+
+[node name="CAM_6" type="Button" parent="."]
+offset_left = 903.26
+offset_top = 482.66
+offset_right = 950.26
+offset_bottom = 518.662
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_vmkm1")
+theme_override_styles/hover = SubResource("StyleBoxTexture_l6mxr")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_gln50")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_2awc6")
+theme_override_styles/focus = SubResource("StyleBoxTexture_sk2oo")
+alignment = 0
+script = ExtResource("18_gsg7a")
+
+[node name="text" type="Label" parent="CAM_6"]
+layout_mode = 0
+offset_left = 7.865
+offset_top = 5.255
+offset_right = 47.865
+offset_bottom = 31.255
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 20
+text = "CAM"
+
+[node name="text2" type="Label" parent="CAM_6"]
+layout_mode = 0
+offset_left = 8.83
+offset_top = 17.565
+offset_right = 48.83
+offset_bottom = 43.5651
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 20
+text = "6"
+
+[node name="CAM_7" type="Button" parent="."]
+offset_left = 910.46
+offset_top = 372.24
+offset_right = 957.46
+offset_bottom = 408.241
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_wxkkl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_xksxm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cf4m2")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_2fjbd")
+theme_override_styles/focus = SubResource("StyleBoxTexture_7yi0e")
+alignment = 0
+script = ExtResource("19_rlsyt")
+
+[node name="text" type="Label" parent="CAM_7"]
+layout_mode = 0
+offset_left = 7.865
+offset_top = 5.255
+offset_right = 47.865
+offset_bottom = 31.255
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 20
+text = "CAM"
+
+[node name="text2" type="Label" parent="CAM_7"]
+layout_mode = 0
+offset_left = 8.83
+offset_top = 17.565
+offset_right = 48.83
+offset_bottom = 43.5651
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 20
+text = "7"
+
+[node name="CAM_1C" type="Button" parent="."]
+offset_left = 701.67
+offset_top = 409.99
+offset_right = 748.67
+offset_bottom = 445.991
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_proif")
+theme_override_styles/hover = SubResource("StyleBoxTexture_s8u25")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_qiav1")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_j864h")
+theme_override_styles/focus = SubResource("StyleBoxTexture_8m7nt")
+alignment = 0
+script = ExtResource("20_tosdk")
+
+[node name="text" type="Label" parent="CAM_1C"]
+layout_mode = 0
+offset_left = 7.865
+offset_top = 5.255
+offset_right = 47.865
+offset_bottom = 31.255
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 20
+text = "CAM"
+
+[node name="text2" type="Label" parent="CAM_1C"]
+layout_mode = 0
+offset_left = 8.83
+offset_top = 17.565
+offset_right = 48.83
+offset_bottom = 43.5651
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 20
+text = "1 C"
+
+[node name="CAM_3" type="Button" parent="."]
+offset_left = 682.505
+offset_top = 496.825
+offset_right = 729.505
+offset_bottom = 532.827
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_d08od")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ow6et")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4mhfv")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_aa378")
+theme_override_styles/focus = SubResource("StyleBoxTexture_8c3b6")
+alignment = 0
+script = ExtResource("21_wlpao")
+
+[node name="text" type="Label" parent="CAM_3"]
+layout_mode = 0
+offset_left = 7.865
+offset_top = 5.255
+offset_right = 47.865
+offset_bottom = 31.255
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 20
+text = "CAM"
+
+[node name="text2" type="Label" parent="CAM_3"]
+layout_mode = 0
+offset_left = 8.83
+offset_top = 17.565
+offset_right = 48.83
+offset_bottom = 43.5651
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 20
+text = "3"
+
+[node name="CAM_2A" type="Button" parent="."]
+offset_left = 747.87
+offset_top = 520.245
+offset_right = 794.87
+offset_bottom = 556.247
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_c6lgb")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4in3r")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_snwjc")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_kckhq")
+theme_override_styles/focus = SubResource("StyleBoxTexture_t3l5b")
+alignment = 0
+script = ExtResource("22_wouop")
+
+[node name="text" type="Label" parent="CAM_2A"]
+layout_mode = 0
+offset_left = 7.865
+offset_top = 5.255
+offset_right = 47.865
+offset_bottom = 31.255
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 20
+text = "CAM"
+
+[node name="text2" type="Label" parent="CAM_2A"]
+layout_mode = 0
+offset_left = 8.83
+offset_top = 17.565
+offset_right = 48.83
+offset_bottom = 43.5651
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 20
+text = "2 A"
+
+[node name="CAM_2B" type="Button" parent="."]
+offset_left = 747.87
+offset_top = 556.1
+offset_right = 794.87
+offset_bottom = 592.102
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_w557v")
+theme_override_styles/hover = SubResource("StyleBoxTexture_wgih6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_t8mce")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_jycoe")
+theme_override_styles/focus = SubResource("StyleBoxTexture_knaky")
+alignment = 0
+script = ExtResource("23_spv4b")
+
+[node name="text" type="Label" parent="CAM_2B"]
+layout_mode = 0
+offset_left = 7.865
+offset_top = 5.255
+offset_right = 47.865
+offset_bottom = 31.255
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 20
+text = "CAM"
+
+[node name="text2" type="Label" parent="CAM_2B"]
+layout_mode = 0
+offset_left = 8.83
+offset_top = 17.565
+offset_right = 48.83
+offset_bottom = 43.5651
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 20
+text = "2 A"
+
+[node name="CAM_4B" type="Button" parent="."]
+offset_left = 830.715
+offset_top = 556.1
+offset_right = 877.715
+offset_bottom = 592.102
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_4jyaj")
+theme_override_styles/hover = SubResource("StyleBoxTexture_pdrd7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_o5pdd")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_h2cv8")
+theme_override_styles/focus = SubResource("StyleBoxTexture_p4ofi")
+alignment = 0
+script = ExtResource("24_sgtge")
+
+[node name="text" type="Label" parent="CAM_4B"]
+layout_mode = 0
+offset_left = 7.865
+offset_top = 5.255
+offset_right = 47.865
+offset_bottom = 31.255
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 20
+text = "CAM"
+
+[node name="text2" type="Label" parent="CAM_4B"]
+layout_mode = 0
+offset_left = 8.83
+offset_top = 17.565
+offset_right = 48.83
+offset_bottom = 43.5651
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 20
+text = "4 B"
+
+[node name="CAM_4A" type="Button" parent="."]
+offset_left = 830.715
+offset_top = 520.35
+offset_right = 877.715
+offset_bottom = 556.352
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_yo6kd")
+theme_override_styles/hover = SubResource("StyleBoxTexture_od1v3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6qq2u")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_tu15h")
+theme_override_styles/focus = SubResource("StyleBoxTexture_c8f5v")
+alignment = 0
+script = ExtResource("25_fknrw")
+
+[node name="text" type="Label" parent="CAM_4A"]
+offset_left = 7.865
+offset_top = 5.255
+offset_right = 47.865
+offset_bottom = 31.255
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 20
+text = "CAM"
+
+[node name="text2" type="Label" parent="CAM_4A"]
+layout_mode = 0
+offset_left = 8.83
+offset_top = 17.565
+offset_right = 48.83
+offset_bottom = 43.5651
+theme_override_fonts/font = ExtResource("8_7pyfb")
+theme_override_font_sizes/font_size = 20
+text = "4 A"
+
+[node name="smol_box" type="Sprite2D" parent="."]
+position = Vector2(805.666, 578.736)
+scale = Vector2(2.915, 3.45)
+texture = ExtResource("24_pt8tm")
+script = ExtResource("25_pphih")
+
+[node name="Timer" type="Timer" parent="smol_box"]
+autostart = true
 
 [connection signal="timeout" from="1-stage/Timer" to="1-stage" method="_on_timer_timeout"]
 [connection signal="timeout" from="1-stage/Timer2" to="1-stage" method="_on_timer_2_timeout"]
@@ -130,6 +680,147 @@ script = ExtResource("12_6nxl3")
 [connection signal="timeout" from="static/brightness" to="static" method="_on_brightness_timeout"]
 [connection signal="timeout" from="static/animation" to="static" method="_on_animation_timeout"]
 [connection signal="timeout" from="recording/flash" to="recording" method="_on_flash_timeout"]
-[connection signal="pressed" from="CAM_1A" to="1-stage" method="_on_cam_1a_pressed"]
+[connection signal="hi" from="CAM_1A" to="1-stage" method="_on_cam_1a_hi"]
+[connection signal="hi" from="CAM_1A" to="white_bars" method="_on_cam_1a_hi"]
+[connection signal="hi" from="CAM_1A" to="where_camera_is" method="_on_cam_1a_hi"]
+[connection signal="hi" from="CAM_1A" to="CAM_1B" method="_on_cam_1a_hi"]
+[connection signal="hi" from="CAM_1A" to="CAM_5" method="_on_cam_1a_hi"]
+[connection signal="hi" from="CAM_1A" to="CAM_6" method="_on_cam_1a_hi"]
+[connection signal="hi" from="CAM_1A" to="CAM_7" method="_on_cam_1a_hi"]
+[connection signal="hi" from="CAM_1A" to="CAM_1C" method="_on_cam_1a_hi"]
+[connection signal="hi" from="CAM_1A" to="CAM_3" method="_on_cam_1a_hi"]
+[connection signal="hi" from="CAM_1A" to="CAM_2A" method="_on_cam_1a_hi"]
+[connection signal="hi" from="CAM_1A" to="CAM_2B" method="_on_cam_1a_hi"]
+[connection signal="hi" from="CAM_1A" to="CAM_4B" method="_on_cam_1a_hi"]
+[connection signal="hi" from="CAM_1A" to="CAM_4A" method="_on_cam_1a_hi"]
 [connection signal="pressed" from="CAM_1A" to="white_bars" method="_on_cam_1a_pressed"]
-[connection signal="pressed" from="CAM_1A" to="where_camera_is" method="_on_cam_1a_pressed"]
+[connection signal="hi" from="CAM_1B" to="1-stage" method="_on_cam_1b_hi"]
+[connection signal="hi" from="CAM_1B" to="white_bars" method="_on_cam_1b_hi"]
+[connection signal="hi" from="CAM_1B" to="where_camera_is" method="_on_cam_1b_hi"]
+[connection signal="hi" from="CAM_1B" to="CAM_1A" method="_on_cam_1b_hi"]
+[connection signal="hi" from="CAM_1B" to="CAM_5" method="_on_cam_1b_hi"]
+[connection signal="hi" from="CAM_1B" to="CAM_6" method="_on_cam_1b_hi"]
+[connection signal="hi" from="CAM_1B" to="CAM_7" method="_on_cam_1b_hi"]
+[connection signal="hi" from="CAM_1B" to="CAM_1C" method="_on_cam_1b_hi"]
+[connection signal="hi" from="CAM_1B" to="CAM_3" method="_on_cam_1b_hi"]
+[connection signal="hi" from="CAM_1B" to="CAM_2A" method="_on_cam_1b_hi"]
+[connection signal="hi" from="CAM_1B" to="CAM_2B" method="_on_cam_1b_hi"]
+[connection signal="hi" from="CAM_1B" to="CAM_4B" method="_on_cam_1b_hi"]
+[connection signal="hi" from="CAM_1B" to="CAM_4A" method="_on_cam_1b_hi"]
+[connection signal="hi" from="CAM_5" to="1-stage" method="_on_cam_5_hi"]
+[connection signal="hi" from="CAM_5" to="white_bars" method="_on_cam_5_hi"]
+[connection signal="hi" from="CAM_5" to="where_camera_is" method="_on_cam_5_hi"]
+[connection signal="hi" from="CAM_5" to="CAM_1A" method="_on_cam_5_hi"]
+[connection signal="hi" from="CAM_5" to="CAM_1B" method="_on_cam_5_hi"]
+[connection signal="hi" from="CAM_5" to="CAM_6" method="_on_cam_5_hi"]
+[connection signal="hi" from="CAM_5" to="CAM_7" method="_on_cam_5_hi"]
+[connection signal="hi" from="CAM_5" to="CAM_1C" method="_on_cam_5_hi"]
+[connection signal="hi" from="CAM_5" to="CAM_3" method="_on_cam_5_hi"]
+[connection signal="hi" from="CAM_5" to="CAM_2A" method="_on_cam_5_hi"]
+[connection signal="hi" from="CAM_5" to="CAM_2B" method="_on_cam_5_hi"]
+[connection signal="hi" from="CAM_5" to="CAM_4B" method="_on_cam_5_hi"]
+[connection signal="hi" from="CAM_5" to="CAM_4A" method="_on_cam_5_hi"]
+[connection signal="hi" from="CAM_6" to="1-stage" method="_on_cam_6_hi"]
+[connection signal="hi" from="CAM_6" to="white_bars" method="_on_cam_6_hi"]
+[connection signal="hi" from="CAM_6" to="where_camera_is" method="_on_cam_6_hi"]
+[connection signal="hi" from="CAM_6" to="CAM_1A" method="_on_cam_6_hi"]
+[connection signal="hi" from="CAM_6" to="CAM_1B" method="_on_cam_6_hi"]
+[connection signal="hi" from="CAM_6" to="CAM_5" method="_on_cam_6_hi"]
+[connection signal="hi" from="CAM_6" to="CAM_7" method="_on_cam_6_hi"]
+[connection signal="hi" from="CAM_6" to="CAM_1C" method="_on_cam_6_hi"]
+[connection signal="hi" from="CAM_6" to="CAM_3" method="_on_cam_6_hi"]
+[connection signal="hi" from="CAM_6" to="CAM_2A" method="_on_cam_6_hi"]
+[connection signal="hi" from="CAM_6" to="CAM_2B" method="_on_cam_6_hi"]
+[connection signal="hi" from="CAM_6" to="CAM_4B" method="_on_cam_6_hi"]
+[connection signal="hi" from="CAM_6" to="CAM_4A" method="_on_cam_6_hi"]
+[connection signal="hi" from="CAM_7" to="1-stage" method="_on_cam_7_hi"]
+[connection signal="hi" from="CAM_7" to="white_bars" method="_on_cam_7_hi"]
+[connection signal="hi" from="CAM_7" to="where_camera_is" method="_on_cam_7_hi"]
+[connection signal="hi" from="CAM_7" to="CAM_1A" method="_on_cam_7_hi"]
+[connection signal="hi" from="CAM_7" to="CAM_1B" method="_on_cam_7_hi"]
+[connection signal="hi" from="CAM_7" to="CAM_5" method="_on_cam_7_hi"]
+[connection signal="hi" from="CAM_7" to="CAM_6" method="_on_cam_7_hi"]
+[connection signal="hi" from="CAM_7" to="CAM_1C" method="_on_cam_7_hi"]
+[connection signal="hi" from="CAM_7" to="CAM_3" method="_on_cam_7_hi"]
+[connection signal="hi" from="CAM_7" to="CAM_2A" method="_on_cam_7_hi"]
+[connection signal="hi" from="CAM_7" to="CAM_2B" method="_on_cam_7_hi"]
+[connection signal="hi" from="CAM_7" to="CAM_4B" method="_on_cam_7_hi"]
+[connection signal="hi" from="CAM_7" to="CAM_4A" method="_on_cam_7_hi"]
+[connection signal="hi" from="CAM_1C" to="1-stage" method="_on_cam_1c_hi"]
+[connection signal="hi" from="CAM_1C" to="white_bars" method="_on_cam_1c_hi"]
+[connection signal="hi" from="CAM_1C" to="where_camera_is" method="_on_cam_1c_hi"]
+[connection signal="hi" from="CAM_1C" to="CAM_1A" method="_on_cam_1c_hi"]
+[connection signal="hi" from="CAM_1C" to="CAM_1B" method="_on_cam_1c_hi"]
+[connection signal="hi" from="CAM_1C" to="CAM_5" method="_on_cam_1c_hi"]
+[connection signal="hi" from="CAM_1C" to="CAM_6" method="_on_cam_1c_hi"]
+[connection signal="hi" from="CAM_1C" to="CAM_7" method="_on_cam_1c_hi"]
+[connection signal="hi" from="CAM_1C" to="CAM_3" method="_on_cam_1c_hi"]
+[connection signal="hi" from="CAM_1C" to="CAM_2A" method="_on_cam_1c_hi"]
+[connection signal="hi" from="CAM_1C" to="CAM_2B" method="_on_cam_1c_hi"]
+[connection signal="hi" from="CAM_1C" to="CAM_4B" method="_on_cam_1c_hi"]
+[connection signal="hi" from="CAM_1C" to="CAM_4A" method="_on_cam_1c_hi"]
+[connection signal="hi" from="CAM_3" to="1-stage" method="_on_cam_3_hi"]
+[connection signal="hi" from="CAM_3" to="white_bars" method="_on_cam_3_hi"]
+[connection signal="hi" from="CAM_3" to="where_camera_is" method="_on_cam_3_hi"]
+[connection signal="hi" from="CAM_3" to="CAM_1A" method="_on_cam_3_hi"]
+[connection signal="hi" from="CAM_3" to="CAM_1B" method="_on_cam_3_hi"]
+[connection signal="hi" from="CAM_3" to="CAM_5" method="_on_cam_3_hi"]
+[connection signal="hi" from="CAM_3" to="CAM_6" method="_on_cam_3_hi"]
+[connection signal="hi" from="CAM_3" to="CAM_7" method="_on_cam_3_hi"]
+[connection signal="hi" from="CAM_3" to="CAM_1C" method="_on_cam_3_hi"]
+[connection signal="hi" from="CAM_3" to="CAM_2A" method="_on_cam_3_hi"]
+[connection signal="hi" from="CAM_3" to="CAM_2B" method="_on_cam_3_hi"]
+[connection signal="hi" from="CAM_3" to="CAM_4B" method="_on_cam_3_hi"]
+[connection signal="hi" from="CAM_3" to="CAM_4A" method="_on_cam_3_hi"]
+[connection signal="hi" from="CAM_2A" to="1-stage" method="_on_cam_2a_hi"]
+[connection signal="hi" from="CAM_2A" to="white_bars" method="_on_cam_2a_hi"]
+[connection signal="hi" from="CAM_2A" to="where_camera_is" method="_on_cam_2a_hi"]
+[connection signal="hi" from="CAM_2A" to="CAM_1A" method="_on_cam_2a_hi"]
+[connection signal="hi" from="CAM_2A" to="CAM_1B" method="_on_cam_2a_hi"]
+[connection signal="hi" from="CAM_2A" to="CAM_5" method="_on_cam_2a_hi"]
+[connection signal="hi" from="CAM_2A" to="CAM_6" method="_on_cam_2a_hi"]
+[connection signal="hi" from="CAM_2A" to="CAM_7" method="_on_cam_2a_hi"]
+[connection signal="hi" from="CAM_2A" to="CAM_1C" method="_on_cam_2a_hi"]
+[connection signal="hi" from="CAM_2A" to="CAM_3" method="_on_cam_2a_hi"]
+[connection signal="hi" from="CAM_2A" to="CAM_2B" method="_on_cam_2a_hi"]
+[connection signal="hi" from="CAM_2A" to="CAM_4B" method="_on_cam_2a_hi"]
+[connection signal="hi" from="CAM_2A" to="CAM_4A" method="_on_cam_2a_hi"]
+[connection signal="hi" from="CAM_2B" to="1-stage" method="_on_cam_2b_hi"]
+[connection signal="hi" from="CAM_2B" to="white_bars" method="_on_cam_2b_hi"]
+[connection signal="hi" from="CAM_2B" to="where_camera_is" method="_on_cam_2b_hi"]
+[connection signal="hi" from="CAM_2B" to="CAM_1A" method="_on_cam_2b_hi"]
+[connection signal="hi" from="CAM_2B" to="CAM_1B" method="_on_cam_2b_hi"]
+[connection signal="hi" from="CAM_2B" to="CAM_5" method="_on_cam_2b_hi"]
+[connection signal="hi" from="CAM_2B" to="CAM_6" method="_on_cam_2b_hi"]
+[connection signal="hi" from="CAM_2B" to="CAM_7" method="_on_cam_2b_hi"]
+[connection signal="hi" from="CAM_2B" to="CAM_1C" method="_on_cam_2b_hi"]
+[connection signal="hi" from="CAM_2B" to="CAM_3" method="_on_cam_2b_hi"]
+[connection signal="hi" from="CAM_2B" to="CAM_2A" method="_on_cam_2b_hi"]
+[connection signal="hi" from="CAM_2B" to="CAM_4B" method="_on_cam_2b_hi"]
+[connection signal="hi" from="CAM_2B" to="CAM_4A" method="_on_cam_2b_hi"]
+[connection signal="hi" from="CAM_4B" to="1-stage" method="_on_cam_4b_hi"]
+[connection signal="hi" from="CAM_4B" to="white_bars" method="_on_cam_4b_hi"]
+[connection signal="hi" from="CAM_4B" to="where_camera_is" method="_on_cam_4b_hi"]
+[connection signal="hi" from="CAM_4B" to="CAM_1A" method="_on_cam_4b_hi"]
+[connection signal="hi" from="CAM_4B" to="CAM_1B" method="_on_cam_4b_hi"]
+[connection signal="hi" from="CAM_4B" to="CAM_5" method="_on_cam_4b_hi"]
+[connection signal="hi" from="CAM_4B" to="CAM_6" method="_on_cam_4b_hi"]
+[connection signal="hi" from="CAM_4B" to="CAM_7" method="_on_cam_4b_hi"]
+[connection signal="hi" from="CAM_4B" to="CAM_1C" method="_on_cam_4b_hi"]
+[connection signal="hi" from="CAM_4B" to="CAM_3" method="_on_cam_4b_hi"]
+[connection signal="hi" from="CAM_4B" to="CAM_2A" method="_on_cam_4b_hi"]
+[connection signal="hi" from="CAM_4B" to="CAM_2B" method="_on_cam_4b_hi"]
+[connection signal="hi" from="CAM_4B" to="CAM_4A" method="_on_cam_4b_hi"]
+[connection signal="hi" from="CAM_4A" to="1-stage" method="_on_cam_4a_hi"]
+[connection signal="hi" from="CAM_4A" to="white_bars" method="_on_cam_4a_hi"]
+[connection signal="hi" from="CAM_4A" to="where_camera_is" method="_on_cam_4a_hi"]
+[connection signal="hi" from="CAM_4A" to="CAM_1A" method="_on_cam_4a_hi"]
+[connection signal="hi" from="CAM_4A" to="CAM_1B" method="_on_cam_4a_hi"]
+[connection signal="hi" from="CAM_4A" to="CAM_5" method="_on_cam_4a_hi"]
+[connection signal="hi" from="CAM_4A" to="CAM_6" method="_on_cam_4a_hi"]
+[connection signal="hi" from="CAM_4A" to="CAM_7" method="_on_cam_4a_hi"]
+[connection signal="hi" from="CAM_4A" to="CAM_3" method="_on_cam_4a_hi"]
+[connection signal="hi" from="CAM_4A" to="CAM_2A" method="_on_cam_4a_hi"]
+[connection signal="hi" from="CAM_4A" to="CAM_2B" method="_on_cam_4a_hi"]
+[connection signal="hi" from="CAM_4A" to="CAM_4B" method="_on_cam_4a_hi"]
+[connection signal="timeout" from="smol_box/Timer" to="smol_box" method="_on_timer_timeout"]

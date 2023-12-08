@@ -330,7 +330,6 @@ _data = {
 script = ExtResource("1_rb0o5")
 
 [node name="Screenshot2023-03-24161019" type="Sprite2D" parent="."]
-visible = false
 position = Vector2(576.5, 324.5)
 scale = Vector2(2.8803, 2.80952)
 texture = ExtResource("3_2yhue")
@@ -645,5 +644,6 @@ texture = ExtResource("3_31t2f")
 [connection signal="pressed" from="main_menu/New_game_button" to="Starting_animation" method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="main_menu/New_game_button" to="main_menu" method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="main_menu/New_game_button" to="main_menu/cutscene" method="_on_new_game_button_pressed"]
+[connection signal="reset_game" from="main_menu/New_game_button" to="." method="_on_new_game_button_reset_game"]
 [connection signal="pressed" from="main_menu/New_game_button/Continue_button" to="Starting_animation" method="_on_continue_button_pressed"]
 [connection signal="pressed" from="main_menu/New_game_button/Continue_button" to="main_menu" method="_on_continue_button_pressed"]

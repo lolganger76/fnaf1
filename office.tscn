@@ -195,15 +195,20 @@ _data = {
 "new_animation": SubResource("Animation_mdvqv")
 }
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d530i"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pyvsi"]
+texture = ExtResource("22_3q5ae")
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vj8ly"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l61eh"]
+texture = ExtResource("22_3q5ae")
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lnet2"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7uxln"]
+texture = ExtResource("22_3q5ae")
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qc4mr"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yfi3h"]
+texture = ExtResource("22_3q5ae")
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fpqes"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wfifo"]
+texture = ExtResource("22_3q5ae")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jenbk"]
 
@@ -505,16 +510,15 @@ text = "power left:"
 [node name="camera_flip_prompt" type="Button" parent="amount_of_power_remaining"]
 layout_mode = 0
 offset_left = 63.0
-offset_top = 7.57
-offset_right = 671.0
-offset_bottom = 67.57
-theme_override_styles/normal = SubResource("StyleBoxEmpty_d530i")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_vj8ly")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_lnet2")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_qc4mr")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_fpqes")
+offset_top = 8.0
+offset_right = 559.0
+offset_bottom = 68.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_pyvsi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_l61eh")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7uxln")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_yfi3h")
+theme_override_styles/focus = SubResource("StyleBoxTexture_wfifo")
 action_mode = 0
-icon = ExtResource("22_3q5ae")
 script = ExtResource("23_16f3x")
 
 [node name="usage_bar" type="Sprite2D" parent="amount_of_power_remaining"]

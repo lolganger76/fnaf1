@@ -1,6 +1,6 @@
 extends Button
 
-
+signal reset_game()
 var game_on = AllGlobalValues.is_game_started
 var grab_values = AllGlobalValues.is_night_1_complete
 var grab_values2 = AllGlobalValues.is_night_2_complete
@@ -27,5 +27,6 @@ func _process(delta):
 			check = false	
 		if AllGlobalValues.is_game_started == true:
 			$lil_arrows.set_visible(true)
-		
+	if self.button_pressed:
+		emit_signal("reset_game")	
 

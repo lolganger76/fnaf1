@@ -1,12 +1,24 @@
 extends Sprite2D
 
+
 var frames = 1
 var check = false
 var all_in_stage = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-STAGE.png")
 var all_not_in_stage = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-STAGE_ALL.png")
 var freddy_and_chica_in_stage = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-STAGE_BONNIE.png")
+var freddy_in_stage = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-STAGE_BONNIE_CHICA.png")
 var bonnie_and_freddy_in_stage = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-STAGE_CHICA.png")
+var freddy_looking_in_stage = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-STAGE_FREDDY_LOOKING.png")
 var all_looking_in_stage = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-STAGE_LOOKING.png")
+var Dining_area_empty = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/2-DINING_AREA.png")
+var pirate_cove_closed = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/3-PIRATE_COVE.png")
+var restrooms_empty = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/4-RESTROOMS.png")
+var backstage_empty = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/5-BACKSTAGE.png")
+var west_hall_empty = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/6-WEST_HALL_CORNER.png")
+var east_hall_empty = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/7-EAST_HALL_CORNER.png")
+var supply_room_empty = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/8-SUPPLY_ROOM.png")
+var west_hall_corner_empty = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/9-WEST_HALL.png")
+var east_hall_corner_empty = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/10-EAST_HALL.png")
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -44,5 +56,57 @@ func _on_timer_3_timeout():
 	check = true
 
 
-func _on_cam_1a_pressed():
-	pass # Replace with function body.
+
+
+func _on_cam_1b_hi():
+	self.modulate = Color(1, 1, 1, 1)
+	self.set_texture(Dining_area_empty)
+
+
+func _on_cam_1a_hi():
+	self.modulate = Color(1, 1, 1, 1)
+	self.set_texture(all_in_stage)
+
+
+func _on_cam_5_hi():
+	self.modulate = Color(1, 1, 1, 1)
+	self.set_texture(backstage_empty)
+
+
+func _on_cam_6_hi():
+	self.modulate = Color(0, 0, 0, 1)
+
+
+func _on_cam_7_hi():
+	self.modulate = Color(1, 1, 1, 1)
+	self.set_texture(restrooms_empty)
+
+
+func _on_cam_1c_hi():
+	self.modulate = Color(1, 1, 1, 1)
+	self.set_texture(pirate_cove_closed)
+
+
+func _on_cam_3_hi():
+	self.modulate = Color(1, 1, 1, 1)
+	self.set_texture(supply_room_empty)
+
+
+func _on_cam_2a_hi():
+	self.modulate = Color(1, 1, 1, 1)
+	self.set_texture(west_hall_empty)
+
+
+func _on_cam_2b_hi():
+	self.modulate = Color(1, 1, 1, 1)
+	self.set_texture(west_hall_corner_empty)
+
+
+func _on_cam_4b_hi():
+	self.modulate = Color(1, 1, 1, 1)
+	self.set_texture(east_hall_corner_empty)
+
+
+func _on_cam_4a_hi():
+	self.modulate = Color(1, 1, 1, 1)
+	self.set_texture(east_hall_empty)
