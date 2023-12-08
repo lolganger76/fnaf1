@@ -1,6 +1,6 @@
 extends Button
 
-
+signal hello()
 signal hi()
 var check = false
 var colors = self.get_theme_stylebox("normal") 
@@ -29,6 +29,8 @@ func _process(delta):
 	if self.button_pressed == false && check == true:
 		check = false
 		self.button_pressed = false
+	if colors.texture == off:
+		emit_signal("hello")
 
 
 func _on_cam_1a_hi():
