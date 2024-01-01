@@ -1,4 +1,6 @@
 extends Label
+signal cove()
+signal west_hall()
 
 
 # Called when the node enters the scene tree for the first time.
@@ -8,8 +10,10 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	pass
-
+	if self.text == "Pirate Cove":
+		emit_signal("cove")
+	if self.text == "West Hall":
+		emit_signal("west_hall")
 
 
 

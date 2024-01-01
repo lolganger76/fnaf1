@@ -1,6 +1,8 @@
 extends Sprite2D
 
+signal make_vanish()
 
+var check2 = true
 var frames = 1
 var check = false
 var all_in_stage = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-STAGE.png")
@@ -12,6 +14,9 @@ var freddy_looking_in_stage = preload("res://textures/FNAF ASSETS REORGANIZED BY
 var all_looking_in_stage = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-STAGE_LOOKING.png")
 var Dining_area_empty = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/2-DINING_AREA.png")
 var pirate_cove_closed = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/3-PIRATE_COVE.png")
+var foxy_peaking = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/3-PIRATE_COVE_FOXY.png")
+var foxy_almost_out = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/3-PIRATE_COVE_FOXY2.png")
+var foxy_out = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/3-PIRATE_COVE_FOXY3.png")
 var restrooms_empty = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/4-RESTROOMS.png")
 var backstage_empty = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/5-BACKSTAGE.png")
 var west_hall_empty = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/6-WEST_HALL_CORNER.png")
@@ -59,54 +64,83 @@ func _on_timer_3_timeout():
 
 
 func _on_cam_1b_hi():
+	emit_signal("make_vanish")
+	check2 = false
 	self.modulate = Color(1, 1, 1, 1)
 	self.set_texture(Dining_area_empty)
 
 
 func _on_cam_1a_hi():
+	emit_signal("make_vanish")
+	check2 = false
 	self.modulate = Color(1, 1, 1, 1)
 	self.set_texture(all_in_stage)
 
 
 func _on_cam_5_hi():
+	emit_signal("make_vanish")
+	check2 = false
 	self.modulate = Color(1, 1, 1, 1)
 	self.set_texture(backstage_empty)
 
 
 func _on_cam_6_hi():
+	emit_signal("make_vanish")
+	check2 = false
 	self.modulate = Color(0, 0, 0, 1)
 
 
 func _on_cam_7_hi():
+	emit_signal("make_vanish")
+	check2 = false
 	self.modulate = Color(1, 1, 1, 1)
 	self.set_texture(restrooms_empty)
 
 
 func _on_cam_1c_hi():
-	self.modulate = Color(1, 1, 1, 1)
-	self.set_texture(pirate_cove_closed)
+	emit_signal("make_vanish")
+	check2 = false
 
 
 func _on_cam_3_hi():
+	emit_signal("make_vanish")
 	self.modulate = Color(1, 1, 1, 1)
 	self.set_texture(supply_room_empty)
 
 
 func _on_cam_2a_hi():
+	var hi = true
 	self.modulate = Color(1, 1, 1, 1)
 	self.set_texture(west_hall_empty)
 
-
 func _on_cam_2b_hi():
+	emit_signal("make_vanish")
+	check2 = false
 	self.modulate = Color(1, 1, 1, 1)
 	self.set_texture(west_hall_corner_empty)
 
 
 func _on_cam_4b_hi():
+	emit_signal("make_vanish")
+	check2 = false
 	self.modulate = Color(1, 1, 1, 1)
 	self.set_texture(east_hall_corner_empty)
 
 
 func _on_cam_4a_hi():
+	emit_signal("make_vanish")
+	check2 = false
 	self.modulate = Color(1, 1, 1, 1)
 	self.set_texture(east_hall_empty)
+
+
+func _on_where_camera_is_cove():
+	self.modulate = Color(1, 1, 1, 1)
+	if AllGlobalValues.foxy_phase == 0:
+		self.set_texture(pirate_cove_closed)
+	if AllGlobalValues.foxy_phase == 1:
+		self.set_texture(foxy_peaking)
+	if AllGlobalValues.foxy_phase == 2:
+		self.set_texture(foxy_almost_out)
+	if AllGlobalValues.foxy_phase == 3:
+		self.set_texture(foxy_out)
