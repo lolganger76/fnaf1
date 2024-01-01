@@ -545,6 +545,10 @@ script = ExtResource("44_81xt3")
 wait_time = 90.0
 autostart = true
 
+[node name="foxy" type="Timer" parent="night_timer"]
+wait_time = 5.0
+autostart = true
+
 [node name="night_counter" type="Label" parent="."]
 offset_left = 415.0
 offset_top = -298.0
@@ -628,9 +632,12 @@ stream = ExtResource("56_e1303")
 [connection signal="triggered" from="amount_of_power_remaining/camera_flip_prompt" to="Control/main_office/right_door/button_panel_right" method="_on_camera_flip_prompt_triggered"]
 [connection signal="triggered" from="amount_of_power_remaining/camera_flip_prompt" to="Control/camera_animation" method="_on_camera_flip_prompt_triggered"]
 [connection signal="triggered" from="amount_of_power_remaining/camera_flip_prompt" to="amount_of_power_remaining/usage_bar" method="_on_camera_flip_prompt_triggered"]
+[connection signal="triggered" from="amount_of_power_remaining/camera_flip_prompt" to="night_timer" method="_on_camera_flip_prompt_triggered"]
 [connection signal="triggered2" from="amount_of_power_remaining/camera_flip_prompt" to="Control/camera_animation" method="_on_camera_flip_prompt_triggered_2"]
 [connection signal="triggered2" from="amount_of_power_remaining/camera_flip_prompt" to="amount_of_power_remaining/usage_bar" method="_on_camera_flip_prompt_triggered_2"]
+[connection signal="triggered2" from="amount_of_power_remaining/camera_flip_prompt" to="night_timer" method="_on_camera_flip_prompt_triggered_2"]
 [connection signal="timeout" from="amount_of_power_remaining/power_timer" to="amount_of_power_remaining" method="_on_power_timer_timeout"]
 [connection signal="night_over" from="night_timer" to="night_counter" method="_on_night_timer_night_over"]
 [connection signal="timeout" from="night_timer/night" to="night_timer" method="_on_night_timeout"]
+[connection signal="timeout" from="night_timer/foxy" to="night_timer" method="_on_foxy_timeout"]
 [connection signal="timeout" from="night_counter/contu" to="night_counter" method="_on_contu_timeout"]

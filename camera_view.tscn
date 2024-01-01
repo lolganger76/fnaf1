@@ -1,33 +1,102 @@
-[gd_scene load_steps=84 format=3 uid="uid://1n572ffj8qsr"]
+[gd_scene load_steps=119 format=3 uid="uid://1n572ffj8qsr"]
 
 [ext_resource type="Texture2D" uid="uid://cabe3ece78n2h" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-STAGE.png" id="1_xmn43"]
 [ext_resource type="Script" path="res://1-stage.gd" id="2_70uwk"]
+[ext_resource type="Script" path="res://1-stage2.gd" id="3_5ienn"]
 [ext_resource type="Texture2D" uid="uid://c47pcjlv7l1yv" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/OTHER_THINGS/11.png" id="3_33n2a"]
+[ext_resource type="Texture2D" uid="uid://brq2yyqhyuhu1" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/1_AA.png" id="3_qnx2v"]
 [ext_resource type="Texture2D" uid="uid://ekwyp76u8px7" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/OTHER_THINGS/22.png" id="3_waa2t"]
 [ext_resource type="Script" path="res://static2.gd" id="4_i6xp4"]
+[ext_resource type="Texture2D" uid="uid://ptrs3x18nf" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/1_AB.png" id="4_k23w1"]
 [ext_resource type="Script" path="res://white_bars.gd" id="4_kddbu"]
 [ext_resource type="Texture2D" uid="uid://eetud5g3agio" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/0-REC.png" id="4_slm46"]
+[ext_resource type="Texture2D" uid="uid://ftq33rq5famp" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/2.png" id="5_ceemj"]
 [ext_resource type="AudioStream" uid="uid://dsdp6vf7bhuer" path="res://sounds/FNaF 1 Audio/blip3.wav" id="5_t81tq"]
 [ext_resource type="Script" path="res://recording.gd" id="5_wt0ox"]
+[ext_resource type="Texture2D" uid="uid://c5uay0lh3exo" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/3.png" id="6_c4cdp"]
+[ext_resource type="Texture2D" uid="uid://d4btv8dnite1j" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/4.png" id="7_3aw5v"]
 [ext_resource type="Texture2D" uid="uid://8qci55dw0unf" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-MAP2.png" id="7_hbgie"]
 [ext_resource type="FontFile" uid="uid://evtrahsg0bbx" path="res://Fnaf font/five-nights-at-freddys.ttf" id="8_7pyfb"]
+[ext_resource type="Texture2D" uid="uid://do4hqfwqka6p0" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/5.png" id="8_u7k1v"]
 [ext_resource type="Script" path="res://where_camera_is.gd" id="9_44uau"]
 [ext_resource type="Texture2D" uid="uid://c2mfka1h6ddr8" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/CAM_BUTTONS/CAM_PRESSED2 (switch animation sequence).png" id="9_ecpu6"]
+[ext_resource type="Texture2D" uid="uid://7pvstue7revk" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/6.png" id="9_mwb7c"]
+[ext_resource type="Texture2D" uid="uid://dtssj8x7cku81" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/7.png" id="10_64b01"]
 [ext_resource type="Script" path="res://Camera_disabled.gd" id="10_t87bn"]
+[ext_resource type="Texture2D" uid="uid://b0wqk26rjxf1y" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/8.png" id="11_efxyc"]
 [ext_resource type="Script" path="res://CAM_1A.gd" id="12_6nxl3"]
+[ext_resource type="Texture2D" uid="uid://cwk1cs2ycgrds" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/9.png" id="12_ombps"]
+[ext_resource type="Texture2D" uid="uid://y2pkakc8vgt5" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/11.png" id="13_vu8eq"]
+[ext_resource type="Texture2D" uid="uid://8kgdi8wb745k" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/12.png" id="14_4oijb"]
 [ext_resource type="Texture2D" uid="uid://hbuswudqjwla" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/CAM_BUTTONS/CAM_PRESSED1 (animation or stopped).png" id="15_8btse"]
+[ext_resource type="Texture2D" uid="uid://dah8nkuv81fnp" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/13.png" id="15_fxdwo"]
+[ext_resource type="Texture2D" uid="uid://1fyylhxvscya" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/14.png" id="16_8aj4v"]
 [ext_resource type="Script" path="res://CAM_1B.gd" id="16_w8gxh"]
 [ext_resource type="Script" path="res://CAM_5.gd" id="17_7ggmc"]
+[ext_resource type="Texture2D" uid="uid://xuv1alj6bjl1" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/15.png" id="17_wmb48"]
+[ext_resource type="Texture2D" uid="uid://dekar6km34rbb" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/16.png" id="18_c1o4j"]
 [ext_resource type="Script" path="res://CAM_6.gd" id="18_gsg7a"]
+[ext_resource type="Texture2D" uid="uid://kxoa6vd6st6p" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/17.png" id="19_lxjqr"]
 [ext_resource type="Script" path="res://CAM_7.gd" id="19_rlsyt"]
+[ext_resource type="Texture2D" uid="uid://e0fcntviu2ab" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/18.png" id="20_bf73f"]
 [ext_resource type="Script" path="res://CAM_1C.gd" id="20_tosdk"]
+[ext_resource type="Texture2D" uid="uid://cryef8ir50dcl" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/19.png" id="21_7me4x"]
 [ext_resource type="Script" path="res://CAM_3.gd" id="21_wlpao"]
+[ext_resource type="Texture2D" uid="uid://7l7e2ydawaq" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/20.png" id="22_bew67"]
 [ext_resource type="Script" path="res://CAM_2A.gd" id="22_wouop"]
+[ext_resource type="Texture2D" uid="uid://g76hm74eqwbl" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/21.png" id="23_5o7mv"]
 [ext_resource type="Script" path="res://CAM_2B.gd" id="23_spv4b"]
+[ext_resource type="Texture2D" uid="uid://dd4iub0n1nvs2" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/22.png" id="24_p0mqx"]
 [ext_resource type="Texture2D" uid="uid://bc7fe8x8kg28t" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/OTHER_THINGS/204.png" id="24_pt8tm"]
 [ext_resource type="Script" path="res://CAM_4B.gd" id="24_sgtge"]
 [ext_resource type="Script" path="res://CAM_4A.gd" id="25_fknrw"]
 [ext_resource type="Script" path="res://smol_box.gd" id="25_pphih"]
+[ext_resource type="Texture2D" uid="uid://oh5chfpyklcr" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/23.png" id="25_udvxg"]
+[ext_resource type="Texture2D" uid="uid://bl381013hr4es" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/24.png" id="26_rib26"]
+[ext_resource type="Texture2D" uid="uid://dv3yun4babshf" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/25.png" id="27_socme"]
+[ext_resource type="Texture2D" uid="uid://dpux241dhkqe7" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/26.png" id="28_jtj5p"]
+[ext_resource type="Texture2D" uid="uid://s4wgdighfb7k" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/27.png" id="29_7dnkm"]
+[ext_resource type="Texture2D" uid="uid://bvwsgin5n087y" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/28.png" id="30_a6jbg"]
+[ext_resource type="Texture2D" uid="uid://blyj8c031hrx6" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/29.png" id="31_84eir"]
+[ext_resource type="Texture2D" uid="uid://d333ccu6xic31" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/30.png" id="32_kgr4s"]
+[ext_resource type="AudioStream" uid="uid://cf464q8jphtva" path="res://sounds/FNaF 1 Audio/run.wav" id="33_xnxq7"]
+
+[sub_resource type="Animation" id="Animation_4k3w4"]
+resource_name = "foxy_run"
+length = 2.9
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("3_qnx2v"), ExtResource("4_k23w1"), ExtResource("5_ceemj"), ExtResource("6_c4cdp"), ExtResource("7_3aw5v"), ExtResource("8_u7k1v"), ExtResource("9_mwb7c"), ExtResource("10_64b01"), ExtResource("11_efxyc"), ExtResource("12_ombps"), ExtResource("13_vu8eq"), ExtResource("14_4oijb"), ExtResource("15_fxdwo"), ExtResource("16_8aj4v"), ExtResource("17_wmb48"), ExtResource("18_c1o4j"), ExtResource("19_lxjqr"), ExtResource("20_bf73f"), ExtResource("21_7me4x"), ExtResource("22_bew67"), ExtResource("23_5o7mv"), ExtResource("24_p0mqx"), ExtResource("25_udvxg"), ExtResource("26_rib26"), ExtResource("27_socme"), ExtResource("28_jtj5p"), ExtResource("29_7dnkm"), ExtResource("30_a6jbg"), ExtResource("31_84eir"), ExtResource("32_kgr4s")]
+}
+
+[sub_resource type="Animation" id="Animation_l8xom"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_xmn43")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2wsy0"]
+_data = {
+"RESET": SubResource("Animation_l8xom"),
+"foxy_run": SubResource("Animation_4k3w4")
+}
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qoktl"]
 texture = ExtResource("9_ecpu6")
@@ -215,6 +284,32 @@ autostart = true
 [node name="Timer3" type="Timer" parent="1-stage"]
 autostart = true
 
+[node name="1-stage2" type="Sprite2D" parent="."]
+position = Vector2(579.895, 322.95)
+scale = Vector2(0.835, 0.9)
+texture = ExtResource("1_xmn43")
+script = ExtResource("3_5ienn")
+
+[node name="foxy_running" type="AnimationPlayer" parent="1-stage2"]
+libraries = {
+"": SubResource("AnimationLibrary_2wsy0")
+}
+speed_scale = 2.5
+
+[node name="running_noise" type="AudioStreamPlayer" parent="1-stage2"]
+stream = ExtResource("33_xnxq7")
+
+[node name="Timer" type="Timer" parent="1-stage2"]
+wait_time = 1.5
+autostart = true
+
+[node name="Timer2" type="Timer" parent="1-stage2"]
+wait_time = 1.5
+autostart = true
+
+[node name="Timer3" type="Timer" parent="1-stage2"]
+autostart = true
+
 [node name="white_bars" type="Sprite2D" parent="."]
 position = Vector2(541.569, 320.675)
 scale = Vector2(0.744485, 1)
@@ -268,6 +363,7 @@ text = "-Camera Disabled-"
 script = ExtResource("10_t87bn")
 
 [node name="Label2" type="Label" parent="Camera_disabled"]
+layout_mode = 0
 offset_left = 66.83
 offset_top = 29.12
 offset_right = 381.83
@@ -666,6 +762,7 @@ alignment = 0
 script = ExtResource("25_fknrw")
 
 [node name="text" type="Label" parent="CAM_4A"]
+layout_mode = 0
 offset_left = 7.865
 offset_top = 5.255
 offset_right = 47.865
@@ -693,12 +790,18 @@ script = ExtResource("25_pphih")
 [node name="Timer" type="Timer" parent="smol_box"]
 autostart = true
 
+[connection signal="make_vanish" from="1-stage" to="1-stage2" method="_on_stage_make_vanish"]
 [connection signal="timeout" from="1-stage/Timer" to="1-stage" method="_on_timer_timeout"]
 [connection signal="timeout" from="1-stage/Timer2" to="1-stage" method="_on_timer_2_timeout"]
 [connection signal="timeout" from="1-stage/Timer3" to="1-stage" method="_on_timer_3_timeout"]
+[connection signal="timeout" from="1-stage2/Timer" to="1-stage2" method="_on_timer_timeout"]
+[connection signal="timeout" from="1-stage2/Timer2" to="1-stage2" method="_on_timer_2_timeout"]
+[connection signal="timeout" from="1-stage2/Timer3" to="1-stage2" method="_on_timer_3_timeout"]
 [connection signal="timeout" from="white_bars/bar" to="white_bars" method="_on_bar_timeout"]
 [connection signal="timeout" from="static/brightness" to="static" method="_on_brightness_timeout"]
 [connection signal="timeout" from="static/animation" to="static" method="_on_animation_timeout"]
+[connection signal="cove" from="where_camera_is" to="1-stage" method="_on_where_camera_is_cove"]
+[connection signal="west_hall" from="where_camera_is" to="1-stage2" method="_on_where_camera_is_west_hall"]
 [connection signal="timeout" from="recording/flash" to="recording" method="_on_flash_timeout"]
 [connection signal="hi" from="CAM_1A" to="1-stage" method="_on_cam_1a_hi"]
 [connection signal="hi" from="CAM_1A" to="white_bars" method="_on_cam_1a_hi"]
@@ -744,6 +847,7 @@ autostart = true
 [connection signal="hi" from="CAM_6" to="1-stage" method="_on_cam_6_hi"]
 [connection signal="hi" from="CAM_6" to="white_bars" method="_on_cam_6_hi"]
 [connection signal="hi" from="CAM_6" to="where_camera_is" method="_on_cam_6_hi"]
+[connection signal="hi" from="CAM_6" to="Camera_disabled" method="_on_cam_6_hi"]
 [connection signal="hi" from="CAM_6" to="CAM_1A" method="_on_cam_6_hi"]
 [connection signal="hi" from="CAM_6" to="CAM_1B" method="_on_cam_6_hi"]
 [connection signal="hi" from="CAM_6" to="CAM_5" method="_on_cam_6_hi"]
@@ -754,7 +858,6 @@ autostart = true
 [connection signal="hi" from="CAM_6" to="CAM_2B" method="_on_cam_6_hi"]
 [connection signal="hi" from="CAM_6" to="CAM_4B" method="_on_cam_6_hi"]
 [connection signal="hi" from="CAM_6" to="CAM_4A" method="_on_cam_6_hi"]
-[connection signal="hi" from="CAM_6" to="Camera_disabled" method="_on_cam_6_hi"]
 [connection signal="hi" from="CAM_7" to="1-stage" method="_on_cam_7_hi"]
 [connection signal="hi" from="CAM_7" to="white_bars" method="_on_cam_7_hi"]
 [connection signal="hi" from="CAM_7" to="where_camera_is" method="_on_cam_7_hi"]
