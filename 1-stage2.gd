@@ -58,5 +58,3 @@ func _on_timer_3_timeout():
 	check = true
 
 
-func _on_cam_1c_hi():
-	pass # Replace with function body.
