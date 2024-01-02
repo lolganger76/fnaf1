@@ -38,3 +38,8 @@ func _on_power_timer_timeout():
 		$power_timer.wait_time = four_bar
 		AllGlobalValues.full -= 1
 		self.text = str(AllGlobalValues.full) + percent
+
+
+func _on_control_2_death_static():
+	self.set_visible(false)
+	$power_timer.set_paused(true)

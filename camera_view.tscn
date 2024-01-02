@@ -1,5 +1,6 @@
 [gd_scene load_steps=119 format=3 uid="uid://1n572ffj8qsr"]
 
+[ext_resource type="Script" path="res://camera_view.gd" id="1_6b2fg"]
 [ext_resource type="Texture2D" uid="uid://cabe3ece78n2h" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-STAGE.png" id="1_xmn43"]
 [ext_resource type="Script" path="res://1-stage.gd" id="2_70uwk"]
 [ext_resource type="Script" path="res://1-stage2.gd" id="3_5ienn"]
@@ -59,7 +60,21 @@
 [ext_resource type="Texture2D" uid="uid://bvwsgin5n087y" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/28.png" id="30_a6jbg"]
 [ext_resource type="Texture2D" uid="uid://blyj8c031hrx6" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/29.png" id="31_84eir"]
 [ext_resource type="Texture2D" uid="uid://d333ccu6xic31" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/30.png" id="32_kgr4s"]
-[ext_resource type="AudioStream" uid="uid://cf464q8jphtva" path="res://sounds/FNaF 1 Audio/run.wav" id="33_xnxq7"]
+
+[sub_resource type="Animation" id="Animation_l8xom"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_xmn43")]
+}
 
 [sub_resource type="Animation" id="Animation_4k3w4"]
 resource_name = "foxy_run"
@@ -75,21 +90,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [ExtResource("3_qnx2v"), ExtResource("4_k23w1"), ExtResource("5_ceemj"), ExtResource("6_c4cdp"), ExtResource("7_3aw5v"), ExtResource("8_u7k1v"), ExtResource("9_mwb7c"), ExtResource("10_64b01"), ExtResource("11_efxyc"), ExtResource("12_ombps"), ExtResource("13_vu8eq"), ExtResource("14_4oijb"), ExtResource("15_fxdwo"), ExtResource("16_8aj4v"), ExtResource("17_wmb48"), ExtResource("18_c1o4j"), ExtResource("19_lxjqr"), ExtResource("20_bf73f"), ExtResource("21_7me4x"), ExtResource("22_bew67"), ExtResource("23_5o7mv"), ExtResource("24_p0mqx"), ExtResource("25_udvxg"), ExtResource("26_rib26"), ExtResource("27_socme"), ExtResource("28_jtj5p"), ExtResource("29_7dnkm"), ExtResource("30_a6jbg"), ExtResource("31_84eir"), ExtResource("32_kgr4s")]
-}
-
-[sub_resource type="Animation" id="Animation_l8xom"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("1_xmn43")]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_2wsy0"]
@@ -266,6 +266,7 @@ texture = ExtResource("15_8btse")
 [node name="camera_view" type="Node2D"]
 position = Vector2(-725, -382)
 scale = Vector2(1.275, 1.185)
+script = ExtResource("1_6b2fg")
 
 [node name="1-stage" type="Sprite2D" parent="."]
 position = Vector2(579.895, 322.95)
@@ -295,9 +296,6 @@ libraries = {
 "": SubResource("AnimationLibrary_2wsy0")
 }
 speed_scale = 2.5
-
-[node name="running_noise" type="AudioStreamPlayer" parent="1-stage2"]
-stream = ExtResource("33_xnxq7")
 
 [node name="Timer" type="Timer" parent="1-stage2"]
 wait_time = 1.5
@@ -791,6 +789,7 @@ script = ExtResource("25_pphih")
 autostart = true
 
 [connection signal="make_vanish" from="1-stage" to="1-stage2" method="_on_stage_make_vanish"]
+[connection signal="reset" from="1-stage" to="CAM_1A" method="_on_stage_reset"]
 [connection signal="timeout" from="1-stage/Timer" to="1-stage" method="_on_timer_timeout"]
 [connection signal="timeout" from="1-stage/Timer2" to="1-stage" method="_on_timer_2_timeout"]
 [connection signal="timeout" from="1-stage/Timer3" to="1-stage" method="_on_timer_3_timeout"]

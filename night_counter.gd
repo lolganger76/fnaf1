@@ -82,3 +82,8 @@ func load_game():
 		AllGlobalValues.is_game_complete  = config.get_value("night_check", "five", AllGlobalValues.is_game_complete)
 		AllGlobalValues.custom_night  = config.get_value("night_check", "six", AllGlobalValues.custom_night)
 	
+
+
+func _on_control_2_death_static():
+	self.set_visible(false)
+	$contu.set_paused(true)

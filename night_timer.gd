@@ -58,10 +58,10 @@ func _on_foxy_timeout():
 	print("worked")
 	var number = movement_opp.randi_range(0, 20)
 	print(number)
-	if AllGlobalValues.foxy_level >= number && check == true && AllGlobalValues.foxy_phase <= 3:
+	if AllGlobalValues.foxy_level >= number && check == true && 2 >= AllGlobalValues.foxy_phase:
 		print("moved")
 		AllGlobalValues.foxy_phase += 1
-	elif AllGlobalValues.foxy_level >= number && check == true && AllGlobalValues.foxy_phase == 3:
+	elif check == true && AllGlobalValues.foxy_phase == 3:
 		return
 
 func _on_camera_flip_prompt_triggered():

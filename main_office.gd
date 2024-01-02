@@ -2,7 +2,7 @@ extends Sprite2D
 
 
 
-
+var check = true
 
 
 var is_mouse_paused = false

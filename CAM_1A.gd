@@ -1,6 +1,7 @@
 extends Button
 
 signal hi()
+var checky = true
 var check = false
 var colors = self.get_theme_stylebox("normal") 
 var colors1 = self.get_theme_stylebox("hover")
@@ -119,3 +120,7 @@ func _on_cam_4a_hi():
 		colors2.texture = off
 		colors3.texture = off
 		colors4.texture = off
+
+
+func _on_stage_reset():
+	pass
