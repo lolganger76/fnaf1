@@ -27,7 +27,7 @@ var foxy_phase = 0
 var freddy_phase = 0
 var chica_phase = 0
 var bonnie_phase = 0
-
+var foxy_check = false
 
 
 

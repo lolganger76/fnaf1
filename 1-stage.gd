@@ -1,5 +1,6 @@
 extends Sprite2D
 
+signal reset()
 signal make_vanish()
 
 var check2 = true
@@ -27,7 +28,7 @@ var east_hall_corner_empty = preload("res://textures/FNAF ASSETS REORGANIZED BY 
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	pass
+	emit_signal("reset")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

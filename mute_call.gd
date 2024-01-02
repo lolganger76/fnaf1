@@ -52,3 +52,12 @@ func _process(delta):
 		await get_tree().create_timer(8).timeout
 		self.set_visible(false)	
 		
+
+
+func _on_control_2_death_static():
+	self.set_visible(false)
+	$phone_call1.stop()
+	$phone_call2.stop()
+	$phone_call3.stop()
+	$phone_call4.stop()
+	$phone_call5.stop()

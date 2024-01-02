@@ -358,3 +358,11 @@ func _on_activate_animation_timeout():
 		await get_tree().create_timer(7).timeout
 		$static.stop()
 		check8 = true
+
+
+func _on_control_2_death_static():
+	AllGlobalValues.static_part = true
+	$main_office/left_light_on/light_sound.stop()
+	$main_office/right_light_on/light_sound2.stop()
+	$main_office/fan_buzzing.volume_db = -200
+	$main_office/freddy_nose.set_visible(false)

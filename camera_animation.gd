@@ -120,3 +120,36 @@ func _on_camera_flip_prompt_triggered_2():
 	emit_signal("camera2")
 	AllGlobalValues.camera_off = false
 	
+
+
+func _on_control_2_close_cam():
+	emit_signal("check2")
+	emit_signal("camera")
+	$noise2.stop()
+	$noise1.stop()
+	$noise.play()
+	frames.set_texture(frame11)
+	await get_tree().create_timer(wait_time).timeout
+	frames.set_texture(frame10)
+	await get_tree().create_timer(wait_time).timeout
+	frames.set_texture(frame9)
+	await get_tree().create_timer(wait_time).timeout
+	frames.set_texture(frame8)
+	await get_tree().create_timer(wait_time).timeout
+	frames.set_texture(frame7)
+	await get_tree().create_timer(wait_time).timeout
+	frames.set_texture(frame6)
+	await get_tree().create_timer(wait_time).timeout
+	frames.set_texture(frame5)
+	await get_tree().create_timer(wait_time).timeout
+	frames.set_texture(frame4)
+	await get_tree().create_timer(wait_time).timeout
+	frames.set_texture(frame3)
+	await get_tree().create_timer(wait_time).timeout
+	frames.set_texture(frame2)
+	await get_tree().create_timer(wait_time).timeout
+	frames.set_texture(frame1)
+	await get_tree().create_timer(wait_time).timeout
+	self.set_visible(false)
+	emit_signal("camera2")
+	AllGlobalValues.camera_off = false

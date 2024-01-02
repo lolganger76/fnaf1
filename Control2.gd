@@ -1,0 +1,44 @@
+extends Control
+
+signal death_static()
+signal close_cam()
+var check = true
+var check2 = true
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	check = true
+	check2 = true
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta):
+	if AllGlobalValues.foxy_check == true:
+		AllGlobalValues.foxy_check = false
+		$running_noise.play()
+		await get_tree().create_timer(2.9).timeout
+		if $Control/main_office/left_door/button_panel_left/close_left_door.button_pressed == true:
+			$foxy_knocking.play()
+		if $Control/main_office/left_door/button_panel_left/close_left_door.button_pressed == false && check == true:
+			if AllGlobalValues.camera_off == true:
+				emit_signal("close_cam")
+			$Control/main_office/left_light_on.modulate = Color(1, 1, 1, 0)
+			$Control/main_office/left_door.modulate = Color(1, 1, 1, 0)
+			$foxy_jumpscare.play("jumpscare")
+			$Control/lights_out_jumpscare.play()
+			await get_tree().create_timer(2.4).timeout
+			$Control/lights_out_jumpscare.stop()
+			emit_signal("death_static")
+			$Control/main_office.set_visible(false)
+			check = false
+	if $foxy_knocking.is_playing() && $Control/main_office/left_door/button_panel_left/close_left_door.button_pressed == false && check == true: 
+					check = false
+					$foxy_knocking.stop()
+					$foxy_jumpscare.play("jumpscare")
+					$Control/lights_out_jumpscare.play()
+					$Control/main_office/left_light_on.modulate = Color(1, 1, 1, 0)
+					$Control/main_office/left_door.modulate = Color(1, 1, 1, 0)
+					await get_tree().create_timer(2.4).timeout
+					$Control/lights_out_jumpscare.stop()
+					$Control/main_office.set_visible(false)
+					emit_signal("death_static")

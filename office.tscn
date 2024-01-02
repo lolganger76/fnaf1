@@ -1,35 +1,57 @@
-[gd_scene load_steps=79 format=3 uid="uid://u4es3pf1m2e7"]
+[gd_scene load_steps=106 format=3 uid="uid://u4es3pf1m2e7"]
 
 [ext_resource type="Shader" path="res://office.gdshader" id="1_0cjqu"]
+[ext_resource type="Script" path="res://Control2.gd" id="1_mwhnf"]
 [ext_resource type="Texture2D" uid="uid://rg333qy20vgw" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/1-OFFICE.png" id="1_vn400"]
+[ext_resource type="Texture2D" uid="uid://cwjsx8m2qqlq8" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FOXY/1.png" id="2_34tiw"]
 [ext_resource type="Texture2D" uid="uid://b14pd2caj883n" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/LIGHTS_OUT/326.png" id="2_iamac"]
 [ext_resource type="Script" path="res://main_office.gd" id="2_ille1"]
 [ext_resource type="Texture2D" uid="uid://dggxbcpwt37r0" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/OTHER/GAME_OVER_.png" id="2_tbnmx"]
+[ext_resource type="Texture2D" uid="uid://d2ln4f72cuwtw" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FOXY/2.png" id="3_6ndav"]
 [ext_resource type="Script" path="res://black_screen.gd" id="3_limc5"]
 [ext_resource type="Texture2D" uid="uid://bdfdml23f254i" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/RIGHT/1-STOPPED.png" id="3_tbqkw"]
+[ext_resource type="Texture2D" uid="uid://cebuqr1uax62a" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FOXY/3.png" id="4_0u6j4"]
 [ext_resource type="Texture2D" uid="uid://bpxfp68qkpkkd" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/LEFT/1-STOPPED.png" id="4_qr4xr"]
 [ext_resource type="Texture2D" uid="uid://dxbd1twgbktkr" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FAN/1.png" id="5_4i0vr"]
 [ext_resource type="Texture2D" uid="uid://d36uhfjbt082q" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/LEFT_LIGHT.png" id="5_mh8ys"]
+[ext_resource type="Texture2D" uid="uid://cc5wx0w4re5b6" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FOXY/4.png" id="5_v74jj"]
 [ext_resource type="Texture2D" uid="uid://bu4jfe45d8qxi" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/LEFT/1.png" id="5_wd8ws"]
 [ext_resource type="Script" path="res://left_light_on.gd" id="6_gnpmb"]
 [ext_resource type="Script" path="res://button_panel1.gd" id="6_kglsb"]
 [ext_resource type="Script" path="res://fan.gd" id="6_p5t54"]
+[ext_resource type="Texture2D" uid="uid://fo4lo7tjhcxs" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FOXY/5.png" id="6_wudpo"]
 [ext_resource type="Script" path="res://left_door.gd" id="6_wwtqk"]
+[ext_resource type="Texture2D" uid="uid://dvq18w6enasbl" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FOXY/6.png" id="7_akxvt"]
 [ext_resource type="AudioStream" uid="uid://d2rrduu81inle" path="res://sounds/FNaF 1 Audio/Buzz_Fan_Florescent2.wav" id="8_5ga5l"]
+[ext_resource type="Texture2D" uid="uid://c8053hv1ve35y" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FOXY/7.png" id="8_mxbqr"]
 [ext_resource type="AudioStream" uid="uid://bmo2elxokl4dh" path="res://sounds/FNaF 1 Audio/SFXBible_12478.wav" id="9_ib4l4"]
 [ext_resource type="Script" path="res://light_sound.gd" id="9_orr2f"]
+[ext_resource type="Texture2D" uid="uid://d3ionkqn5lw8e" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FOXY/8.png" id="9_ypuqr"]
 [ext_resource type="Texture2D" uid="uid://ccv8dcto5osei" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FAN/2.png" id="10_47yxl"]
 [ext_resource type="Script" path="res://button_panel_right.gd" id="10_outvx"]
+[ext_resource type="Texture2D" uid="uid://b1aou61cio4d" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FOXY/9.png" id="10_uvkhc"]
+[ext_resource type="Texture2D" uid="uid://c7lqeq8y7aclv" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FOXY/10.png" id="11_0g3h7"]
 [ext_resource type="Texture2D" uid="uid://kemrlemhkr0s" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FAN/3.png" id="11_vvunt"]
 [ext_resource type="AudioStream" uid="uid://co6djtx8judxd" path="res://sounds/FNaF 1 Audio/BallastHumMedium2.wav" id="12_4stu0"]
+[ext_resource type="Texture2D" uid="uid://cyexs016ih3rm" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FOXY/11.png" id="12_23kvo"]
+[ext_resource type="Texture2D" uid="uid://b60e4foayiwuj" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FOXY/12.png" id="13_bjerw"]
 [ext_resource type="Texture2D" uid="uid://b6o4y6c7m6nox" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/RIGHT_LIGHT.png" id="13_llpx1"]
+[ext_resource type="Texture2D" uid="uid://cqgo7826n7phy" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FOXY/13.png" id="14_0wja2"]
 [ext_resource type="Script" path="res://right_light_on.gd" id="14_uanan"]
+[ext_resource type="Texture2D" uid="uid://bh33vv7dypml3" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FOXY/14.png" id="15_2k0ux"]
 [ext_resource type="Texture2D" uid="uid://db3dql18pxjp" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/STOPPED/103.png" id="15_xxkgr"]
 [ext_resource type="Script" path="res://right_door.gd" id="16_8l20b"]
+[ext_resource type="Texture2D" uid="uid://bneb70r78upbs" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FOXY/15.png" id="16_un4ct"]
+[ext_resource type="Texture2D" uid="uid://b51gudiio8m37" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FOXY/16.png" id="17_6dawb"]
 [ext_resource type="Script" path="res://light_sound2.gd" id="17_d7f8f"]
+[ext_resource type="Texture2D" uid="uid://c4tf5jj0vjxcw" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FOXY/17.png" id="18_47pbk"]
+[ext_resource type="Texture2D" uid="uid://d37pajdk5hysa" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FOXY/18.png" id="19_hgcm5"]
+[ext_resource type="Texture2D" uid="uid://ba077b5uuc3bt" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FOXY/19.png" id="20_eaci5"]
 [ext_resource type="FontFile" uid="uid://evtrahsg0bbx" path="res://Fnaf font/five-nights-at-freddys.ttf" id="21_kqcuo"]
+[ext_resource type="Texture2D" uid="uid://bt23w3dmmsogl" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FOXY/20.png" id="21_wat14"]
 [ext_resource type="Texture2D" uid="uid://bs3wgyfb2na2q" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/0-FLIP.png" id="22_3q5ae"]
 [ext_resource type="Script" path="res://fan_buzzing.gd" id="22_oxqt8"]
+[ext_resource type="Texture2D" uid="uid://bnh7l6l2rcvlk" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/FOXY/21.png" id="22_wr6y5"]
 [ext_resource type="Script" path="res://camera_flip_prompt.gd" id="23_16f3x"]
 [ext_resource type="Script" path="res://camera_position.gd" id="23_hm1xs"]
 [ext_resource type="AudioStream" uid="uid://gxev240bopks" path="res://sounds/FNaF 1 Audio/powerdown.wav" id="24_2qup3"]
@@ -56,6 +78,45 @@
 [ext_resource type="AudioStream" uid="uid://7i2kg4j5ikpq" path="res://sounds/FNaF 1 Audio/voiceover3.wav" id="54_f0vi1"]
 [ext_resource type="AudioStream" uid="uid://yi4g5se24lhk" path="res://sounds/FNaF 1 Audio/voiceover4.wav" id="55_uf1pu"]
 [ext_resource type="AudioStream" uid="uid://ca5f7fbklgo0s" path="res://sounds/FNaF 1 Audio/voiceover5.wav" id="56_e1303"]
+[ext_resource type="AudioStream" uid="uid://cf464q8jphtva" path="res://sounds/FNaF 1 Audio/run.wav" id="64_y35t6"]
+[ext_resource type="AudioStream" uid="uid://c50jwj2f7tgig" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/9-AUDIO/knock2.wav" id="65_eml8u"]
+
+[sub_resource type="Animation" id="Animation_dpktx"]
+resource_name = "jumpscare"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/main_office:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("2_34tiw"), ExtResource("3_6ndav"), ExtResource("4_0u6j4"), ExtResource("5_v74jj"), ExtResource("6_wudpo"), ExtResource("7_akxvt"), ExtResource("8_mxbqr"), ExtResource("9_ypuqr"), ExtResource("10_uvkhc"), ExtResource("11_0g3h7"), ExtResource("12_23kvo"), ExtResource("13_bjerw"), ExtResource("14_0wja2"), ExtResource("15_2k0ux"), ExtResource("16_un4ct"), ExtResource("17_6dawb"), ExtResource("18_47pbk"), ExtResource("19_hgcm5"), ExtResource("20_eaci5"), ExtResource("21_wat14"), ExtResource("22_wr6y5")]
+}
+
+[sub_resource type="Animation" id="Animation_0hlkt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/main_office:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_vn400")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yc1hu"]
+_data = {
+"RESET": SubResource("Animation_0hlkt"),
+"jumpscare": SubResource("Animation_dpktx")
+}
 
 [sub_resource type="Animation" id="Animation_kumpw"]
 length = 0.001
@@ -224,19 +285,35 @@ texture = ExtResource("22_3q5ae")
 position = Vector2(602.12, 325)
 scale = Vector2(1, 0.905556)
 
-[node name="Control" type="Control" parent="."]
+[node name="Control2" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_mwhnf")
+
+[node name="running_noise" type="AudioStreamPlayer" parent="Control2"]
+stream = ExtResource("64_y35t6")
+
+[node name="foxy_jumpscare" type="AnimationPlayer" parent="Control2"]
+libraries = {
+"": SubResource("AnimationLibrary_yc1hu")
+}
+speed_scale = 2.5
+
+[node name="Control" type="Control" parent="Control2"]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("23_hm1xs")
 
-[node name="game_over_screen" type="Sprite2D" parent="Control"]
+[node name="game_over_screen" type="Sprite2D" parent="Control2/Control"]
 position = Vector2(-26.12, -1.10431)
 scale = Vector2(0.90625, 1.0092)
 texture = ExtResource("2_tbnmx")
 
-[node name="Label" type="Label" parent="Control/game_over_screen"]
+[node name="Label" type="Label" parent="Control2/Control/game_over_screen"]
 offset_left = 324.0
 offset_top = 276.0
 offset_right = 628.0
@@ -244,59 +321,59 @@ offset_bottom = 353.0
 theme_override_font_sizes/font_size = 56
 text = "Game Over"
 
-[node name="black_screen" type="Sprite2D" parent="Control"]
+[node name="black_screen" type="Sprite2D" parent="Control2/Control"]
 position = Vector2(-27.1202, -3.3129)
 scale = Vector2(0.907812, 1.01227)
 texture = ExtResource("2_iamac")
 script = ExtResource("3_limc5")
 
-[node name="bars" type="Sprite2D" parent="Control"]
+[node name="bars" type="Sprite2D" parent="Control2/Control"]
 position = Vector2(-28.12, -2.76074)
 scale = Vector2(0.909375, 1.01994)
 texture = ExtResource("35_niqq1")
 
-[node name="main_office" type="Sprite2D" parent="Control"]
+[node name="main_office" type="Sprite2D" parent="Control2/Control"]
 texture = ExtResource("1_vn400")
 script = ExtResource("2_ille1")
 
-[node name="fan" type="Sprite2D" parent="Control/main_office"]
+[node name="fan" type="Sprite2D" parent="Control2/Control/main_office"]
 position = Vector2(48.855, 41.411)
 scale = Vector2(0.996, 0.997)
 texture = ExtResource("5_4i0vr")
 script = ExtResource("6_p5t54")
 
-[node name="fan_animation" type="AnimationPlayer" parent="Control/main_office/fan"]
+[node name="fan_animation" type="AnimationPlayer" parent="Control2/Control/main_office/fan"]
 libraries = {
 "": SubResource("AnimationLibrary_unmts")
 }
 speed_scale = 4.0
 
-[node name="left_light_on" type="Sprite2D" parent="Control/main_office"]
+[node name="left_light_on" type="Sprite2D" parent="Control2/Control/main_office"]
 position = Vector2(-535.49, 0)
 texture = ExtResource("5_mh8ys")
 script = ExtResource("6_gnpmb")
 
-[node name="light_timer" type="Timer" parent="Control/main_office/left_light_on"]
+[node name="light_timer" type="Timer" parent="Control2/Control/main_office/left_light_on"]
 wait_time = 0.1
 autostart = true
 
-[node name="light_sound" type="AudioStreamPlayer" parent="Control/main_office/left_light_on"]
+[node name="light_sound" type="AudioStreamPlayer" parent="Control2/Control/main_office/left_light_on"]
 stream = ExtResource("12_4stu0")
 script = ExtResource("9_orr2f")
 
-[node name="left_door" type="Sprite2D" parent="Control/main_office"]
+[node name="left_door" type="Sprite2D" parent="Control2/Control/main_office"]
 position = Vector2(-627.955, -1.38101)
 scale = Vector2(0.886413, 1)
 texture = ExtResource("5_wd8ws")
 script = ExtResource("6_wwtqk")
 
-[node name="button_panel_left" type="Sprite2D" parent="Control/main_office/left_door"]
+[node name="button_panel_left" type="Sprite2D" parent="Control2/Control/main_office/left_door"]
 position = Vector2(-113, 16.8411)
 scale = Vector2(1.12814, 1)
 texture = ExtResource("4_qr4xr")
 script = ExtResource("6_kglsb")
 
-[node name="close_left_door" type="Button" parent="Control/main_office/left_door/button_panel_left"]
+[node name="close_left_door" type="Button" parent="Control2/Control/main_office/left_door/button_panel_left"]
 modulate = Color(1, 1, 1, 0)
 offset_left = -33.0
 offset_top = -120.0
@@ -305,7 +382,7 @@ offset_bottom = -6.0
 rotation = 0.020944
 toggle_mode = true
 
-[node name="open_left_lights" type="Button" parent="Control/main_office/left_door/button_panel_left"]
+[node name="open_left_lights" type="Button" parent="Control2/Control/main_office/left_door/button_panel_left"]
 modulate = Color(1, 1, 1, 0)
 offset_left = -30.0
 offset_top = -7.0
@@ -313,36 +390,36 @@ offset_right = 32.0
 offset_bottom = 139.0
 toggle_mode = true
 
-[node name="door_sound" type="AudioStreamPlayer" parent="Control/main_office/left_door"]
+[node name="door_sound" type="AudioStreamPlayer" parent="Control2/Control/main_office/left_door"]
 stream = ExtResource("9_ib4l4")
 
-[node name="right_light_on" type="Sprite2D" parent="Control/main_office"]
+[node name="right_light_on" type="Sprite2D" parent="Control2/Control/main_office"]
 position = Vector2(534.515, 0)
 texture = ExtResource("13_llpx1")
 script = ExtResource("14_uanan")
 
-[node name="right_light_timer" type="Timer" parent="Control/main_office/right_light_on"]
+[node name="right_light_timer" type="Timer" parent="Control2/Control/main_office/right_light_on"]
 wait_time = 0.1
 autostart = true
 
-[node name="light_sound2" type="AudioStreamPlayer" parent="Control/main_office/right_light_on"]
+[node name="light_sound2" type="AudioStreamPlayer" parent="Control2/Control/main_office/right_light_on"]
 stream = ExtResource("12_4stu0")
 script = ExtResource("17_d7f8f")
 
-[node name="right_door" type="Sprite2D" parent="Control/main_office"]
+[node name="right_door" type="Sprite2D" parent="Control2/Control/main_office"]
 position = Vector2(592.78, -1.381)
 scale = Vector2(0.886413, 1)
 texture = ExtResource("15_xxkgr")
 flip_h = true
 script = ExtResource("16_8l20b")
 
-[node name="button_panel_right" type="Sprite2D" parent="Control/main_office/right_door"]
+[node name="button_panel_right" type="Sprite2D" parent="Control2/Control/main_office/right_door"]
 position = Vector2(122.483, 16.8411)
 scale = Vector2(1.12814, 1)
 texture = ExtResource("3_tbqkw")
 script = ExtResource("10_outvx")
 
-[node name="open_right_lights" type="Button" parent="Control/main_office/right_door/button_panel_right"]
+[node name="open_right_lights" type="Button" parent="Control2/Control/main_office/right_door/button_panel_right"]
 modulate = Color(1, 1, 1, 0)
 anchors_preset = -1
 anchor_top = 0.339
@@ -354,7 +431,7 @@ offset_bottom = -34.733
 scale = Vector2(1, 3.17)
 toggle_mode = true
 
-[node name="close_right_door" type="Button" parent="Control/main_office/right_door/button_panel_right"]
+[node name="close_right_door" type="Button" parent="Control2/Control/main_office/right_door/button_panel_right"]
 modulate = Color(1, 1, 1, 0)
 offset_left = -31.0
 offset_top = -114.0
@@ -362,27 +439,27 @@ offset_right = 35.0
 offset_bottom = 3.0
 toggle_mode = true
 
-[node name="door_sound2" type="AudioStreamPlayer" parent="Control/main_office/right_door"]
+[node name="door_sound2" type="AudioStreamPlayer" parent="Control2/Control/main_office/right_door"]
 stream = ExtResource("9_ib4l4")
 
-[node name="panorama_filter" type="Sprite2D" parent="Control/main_office"]
+[node name="panorama_filter" type="Sprite2D" parent="Control2/Control/main_office"]
 material = SubResource("ShaderMaterial_upls2")
 texture = ExtResource("1_vn400")
 
-[node name="fan_buzzing" type="AudioStreamPlayer" parent="Control/main_office"]
+[node name="fan_buzzing" type="AudioStreamPlayer" parent="Control2/Control/main_office"]
 stream = ExtResource("8_5ga5l")
 volume_db = -13.63
 script = ExtResource("22_oxqt8")
 
-[node name="music_replay" type="Timer" parent="Control/main_office"]
+[node name="music_replay" type="Timer" parent="Control2/Control/main_office"]
 wait_time = 9.59
 autostart = true
 
-[node name="fan_timer" type="Timer" parent="Control/main_office"]
+[node name="fan_timer" type="Timer" parent="Control2/Control/main_office"]
 wait_time = 0.06
 autostart = true
 
-[node name="freddy_nose" type="Button" parent="Control/main_office"]
+[node name="freddy_nose" type="Button" parent="Control2/Control/main_office"]
 offset_left = -133.0
 offset_top = -135.0
 offset_right = -110.0
@@ -394,89 +471,92 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_jpvef")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_dj4ah")
 script = ExtResource("29_rdfbw")
 
-[node name="boop" type="AudioStreamPlayer" parent="Control/main_office/freddy_nose"]
+[node name="boop" type="AudioStreamPlayer" parent="Control2/Control/main_office/freddy_nose"]
 stream = ExtResource("30_6cp81")
 volume_db = -13.117
 
-[node name="camera_animation" type="Sprite2D" parent="Control"]
+[node name="camera_animation" type="Sprite2D" parent="Control2/Control"]
 position = Vector2(-25.62, 0)
 scale = Vector2(0.900781, 1)
 script = ExtResource("25_gmtwq")
 
-[node name="noise" type="AudioStreamPlayer" parent="Control/camera_animation"]
+[node name="noise" type="AudioStreamPlayer" parent="Control2/Control/camera_animation"]
 stream = ExtResource("26_rfs8u")
 
-[node name="noise1" type="AudioStreamPlayer" parent="Control/camera_animation"]
+[node name="noise1" type="AudioStreamPlayer" parent="Control2/Control/camera_animation"]
 stream = ExtResource("33_6q2k4")
 
-[node name="noise2" type="AudioStreamPlayer" parent="Control/camera_animation"]
+[node name="noise2" type="AudioStreamPlayer" parent="Control2/Control/camera_animation"]
 stream = ExtResource("34_yy8hq")
 
-[node name="lights_out" type="AudioStreamPlayer" parent="Control"]
+[node name="lights_out" type="AudioStreamPlayer" parent="Control2/Control"]
 stream = ExtResource("24_2qup3")
 
-[node name="light_out" type="Timer" parent="Control"]
+[node name="light_out" type="Timer" parent="Control2/Control"]
 wait_time = 5.0
 autostart = true
 script = ExtResource("28_8khib")
 
-[node name="final_song" type="AudioStreamPlayer" parent="Control"]
+[node name="final_song" type="AudioStreamPlayer" parent="Control2/Control"]
 stream = ExtResource("28_fwf2m")
 
-[node name="light_out1" type="Timer" parent="Control"]
+[node name="light_out1" type="Timer" parent="Control2/Control"]
 wait_time = 5.0
 autostart = true
 
-[node name="light_out2" type="Timer" parent="Control"]
+[node name="light_out2" type="Timer" parent="Control2/Control"]
 wait_time = 5.0
 autostart = true
 
-[node name="light_out3" type="Timer" parent="Control"]
+[node name="light_out3" type="Timer" parent="Control2/Control"]
 wait_time = 5.0
 autostart = true
 
-[node name="music_box1" type="Timer" parent="Control"]
+[node name="music_box1" type="Timer" parent="Control2/Control"]
 wait_time = 5.0
 autostart = true
 
-[node name="music_box2" type="Timer" parent="Control"]
+[node name="music_box2" type="Timer" parent="Control2/Control"]
 wait_time = 5.0
 autostart = true
 
-[node name="music_box3" type="Timer" parent="Control"]
+[node name="music_box3" type="Timer" parent="Control2/Control"]
 wait_time = 5.0
 autostart = true
 
-[node name="music_box4" type="Timer" parent="Control"]
+[node name="music_box4" type="Timer" parent="Control2/Control"]
 wait_time = 5.0
 autostart = true
 
-[node name="light_flickering" type="AudioStreamPlayer" parent="Control"]
+[node name="light_flickering" type="AudioStreamPlayer" parent="Control2/Control"]
 stream = ExtResource("12_4stu0")
 
-[node name="final_segment" type="Timer" parent="Control"]
+[node name="final_segment" type="Timer" parent="Control2/Control"]
 wait_time = 2.0
 autostart = true
 
-[node name="lights_out_jumpscare" type="AudioStreamPlayer" parent="Control"]
+[node name="lights_out_jumpscare" type="AudioStreamPlayer" parent="Control2/Control"]
 stream = ExtResource("31_4u3vt")
 
-[node name="static" type="AudioStreamPlayer" parent="Control"]
+[node name="static" type="AudioStreamPlayer" parent="Control2/Control"]
 stream = ExtResource("32_3o2xg")
 
-[node name="static2" type="Timer" parent="Control"]
+[node name="static2" type="Timer" parent="Control2/Control"]
 wait_time = 0.05
 autostart = true
 
-[node name="fading_animation" type="AnimationPlayer" parent="Control"]
+[node name="fading_animation" type="AnimationPlayer" parent="Control2/Control"]
 libraries = {
 "": SubResource("AnimationLibrary_7s8fr")
 }
 
-[node name="activate_animation" type="Timer" parent="Control"]
+[node name="activate_animation" type="Timer" parent="Control2/Control"]
 wait_time = 0.05
 one_shot = true
 autostart = true
+
+[node name="foxy_knocking" type="AudioStreamPlayer" parent="Control2"]
+stream = ExtResource("65_eml8u")
 
 [node name="amount_of_power_remaining" type="Label" parent="."]
 offset_left = -402.12
@@ -590,50 +670,55 @@ stream = ExtResource("55_uf1pu")
 [node name="phone_call5" type="AudioStreamPlayer" parent="mute_call"]
 stream = ExtResource("56_e1303")
 
-[connection signal="time_over" from="Control" to="night_timer" method="_on_control_time_over"]
-[connection signal="left_light_off" from="Control/main_office/left_light_on" to="amount_of_power_remaining/usage_bar" method="_on_left_light_on_left_light_off"]
-[connection signal="left_light_on" from="Control/main_office/left_light_on" to="amount_of_power_remaining/usage_bar" method="_on_left_light_on_left_light_on"]
-[connection signal="timeout" from="Control/main_office/left_light_on/light_timer" to="Control/main_office/left_light_on" method="_on_light_timer_timeout"]
-[connection signal="left_door_off" from="Control/main_office/left_door" to="amount_of_power_remaining/usage_bar" method="_on_left_door_left_door_off"]
-[connection signal="left_door_on" from="Control/main_office/left_door" to="amount_of_power_remaining/usage_bar" method="_on_left_door_left_door_on"]
-[connection signal="is_door_closed" from="Control/main_office/left_door/button_panel_left" to="Control/main_office" method="_on_button_panel_left_is_door_closed"]
-[connection signal="toggled" from="Control/main_office/left_door/button_panel_left/close_left_door" to="Control/main_office/left_door" method="_on_close_left_door_toggled"]
-[connection signal="toggled" from="Control/main_office/left_door/button_panel_left/close_left_door" to="Control/main_office/left_door/button_panel_left" method="_on_close_left_door_toggled"]
-[connection signal="toggled" from="Control/main_office/left_door/button_panel_left/open_left_lights" to="Control/main_office/left_light_on" method="_on_open_left_lights_toggled"]
-[connection signal="toggled" from="Control/main_office/left_door/button_panel_left/open_left_lights" to="Control/main_office/left_door/button_panel_left" method="_on_open_left_lights_toggled"]
-[connection signal="right_light_off" from="Control/main_office/right_light_on" to="amount_of_power_remaining/usage_bar" method="_on_right_light_on_right_light_off"]
-[connection signal="right_light_on" from="Control/main_office/right_light_on" to="amount_of_power_remaining/usage_bar" method="_on_right_light_on_right_light_on"]
-[connection signal="timeout" from="Control/main_office/right_light_on/right_light_timer" to="Control/main_office/right_light_on" method="_on_right_light_timer_timeout"]
-[connection signal="right_door_off" from="Control/main_office/right_door" to="amount_of_power_remaining/usage_bar" method="_on_right_door_right_door_off"]
-[connection signal="right_door_on" from="Control/main_office/right_door" to="amount_of_power_remaining/usage_bar" method="_on_right_door_right_door_on"]
-[connection signal="is_light_closed" from="Control/main_office/right_door/button_panel_right" to="Control/main_office/left_door/button_panel_left" method="_on_button_panel_right_is_light_closed"]
-[connection signal="toggled" from="Control/main_office/right_door/button_panel_right/open_right_lights" to="Control/main_office/right_light_on" method="_on_open_right_lights_toggled"]
-[connection signal="toggled" from="Control/main_office/right_door/button_panel_right/open_right_lights" to="Control/main_office/right_door/button_panel_right" method="_on_open_right_lights_toggled"]
-[connection signal="toggled" from="Control/main_office/right_door/button_panel_right/close_right_door" to="Control/main_office/right_door" method="_on_close_right_door_toggled"]
-[connection signal="toggled" from="Control/main_office/right_door/button_panel_right/close_right_door" to="Control/main_office/right_door/button_panel_right" method="_on_close_right_door_toggled"]
-[connection signal="timeout" from="Control/main_office/music_replay" to="Control/main_office" method="_on_timer_timeout"]
-[connection signal="timeout" from="Control/main_office/fan_timer" to="Control/main_office" method="_on_fan_timer_timeout"]
-[connection signal="camera" from="Control/camera_animation" to="amount_of_power_remaining/camera_flip_prompt" method="_on_camera_animation_camera"]
-[connection signal="camera2" from="Control/camera_animation" to="amount_of_power_remaining/camera_flip_prompt" method="_on_camera_animation_camera_2"]
-[connection signal="check" from="Control/camera_animation" to="Control" method="_on_camera_animation_check"]
-[connection signal="check2" from="Control/camera_animation" to="Control" method="_on_camera_animation_check_2"]
-[connection signal="timeout" from="Control/light_out" to="Control" method="_on_light_out_timeout"]
-[connection signal="timeout" from="Control/light_out1" to="Control" method="_on_light_out_1_timeout"]
-[connection signal="timeout" from="Control/light_out2" to="Control" method="_on_light_out_2_timeout"]
-[connection signal="timeout" from="Control/light_out3" to="Control" method="_on_light_out_3_timeout"]
-[connection signal="timeout" from="Control/music_box1" to="Control" method="_on_music_box_1_timeout"]
-[connection signal="timeout" from="Control/music_box2" to="Control" method="_on_music_box_2_timeout"]
-[connection signal="timeout" from="Control/music_box3" to="Control" method="_on_music_box_3_timeout"]
-[connection signal="timeout" from="Control/music_box4" to="Control" method="_on_music_box_4_timeout"]
-[connection signal="timeout" from="Control/final_segment" to="Control" method="_on_final_segment_timeout"]
-[connection signal="timeout" from="Control/static2" to="Control" method="_on_static_2_timeout"]
-[connection signal="timeout" from="Control/activate_animation" to="Control" method="_on_activate_animation_timeout"]
-[connection signal="triggered" from="amount_of_power_remaining/camera_flip_prompt" to="Control/main_office/left_door/button_panel_left" method="_on_camera_flip_prompt_triggered"]
-[connection signal="triggered" from="amount_of_power_remaining/camera_flip_prompt" to="Control/main_office/right_door/button_panel_right" method="_on_camera_flip_prompt_triggered"]
-[connection signal="triggered" from="amount_of_power_remaining/camera_flip_prompt" to="Control/camera_animation" method="_on_camera_flip_prompt_triggered"]
+[connection signal="close_cam" from="Control2" to="Control2/Control/camera_animation" method="_on_control_2_close_cam"]
+[connection signal="death_static" from="Control2" to="Control2/Control" method="_on_control_2_death_static"]
+[connection signal="death_static" from="Control2" to="amount_of_power_remaining" method="_on_control_2_death_static"]
+[connection signal="death_static" from="Control2" to="night_counter" method="_on_control_2_death_static"]
+[connection signal="death_static" from="Control2" to="mute_call" method="_on_control_2_death_static"]
+[connection signal="time_over" from="Control2/Control" to="night_timer" method="_on_control_time_over"]
+[connection signal="left_light_off" from="Control2/Control/main_office/left_light_on" to="amount_of_power_remaining/usage_bar" method="_on_left_light_on_left_light_off"]
+[connection signal="left_light_on" from="Control2/Control/main_office/left_light_on" to="amount_of_power_remaining/usage_bar" method="_on_left_light_on_left_light_on"]
+[connection signal="timeout" from="Control2/Control/main_office/left_light_on/light_timer" to="Control2/Control/main_office/left_light_on" method="_on_light_timer_timeout"]
+[connection signal="left_door_off" from="Control2/Control/main_office/left_door" to="amount_of_power_remaining/usage_bar" method="_on_left_door_left_door_off"]
+[connection signal="left_door_on" from="Control2/Control/main_office/left_door" to="amount_of_power_remaining/usage_bar" method="_on_left_door_left_door_on"]
+[connection signal="is_door_closed" from="Control2/Control/main_office/left_door/button_panel_left" to="Control2/Control/main_office" method="_on_button_panel_left_is_door_closed"]
+[connection signal="toggled" from="Control2/Control/main_office/left_door/button_panel_left/close_left_door" to="Control2/Control/main_office/left_door" method="_on_close_left_door_toggled"]
+[connection signal="toggled" from="Control2/Control/main_office/left_door/button_panel_left/close_left_door" to="Control2/Control/main_office/left_door/button_panel_left" method="_on_close_left_door_toggled"]
+[connection signal="toggled" from="Control2/Control/main_office/left_door/button_panel_left/open_left_lights" to="Control2/Control/main_office/left_light_on" method="_on_open_left_lights_toggled"]
+[connection signal="toggled" from="Control2/Control/main_office/left_door/button_panel_left/open_left_lights" to="Control2/Control/main_office/left_door/button_panel_left" method="_on_open_left_lights_toggled"]
+[connection signal="right_light_off" from="Control2/Control/main_office/right_light_on" to="amount_of_power_remaining/usage_bar" method="_on_right_light_on_right_light_off"]
+[connection signal="right_light_on" from="Control2/Control/main_office/right_light_on" to="amount_of_power_remaining/usage_bar" method="_on_right_light_on_right_light_on"]
+[connection signal="timeout" from="Control2/Control/main_office/right_light_on/right_light_timer" to="Control2/Control/main_office/right_light_on" method="_on_right_light_timer_timeout"]
+[connection signal="right_door_off" from="Control2/Control/main_office/right_door" to="amount_of_power_remaining/usage_bar" method="_on_right_door_right_door_off"]
+[connection signal="right_door_on" from="Control2/Control/main_office/right_door" to="amount_of_power_remaining/usage_bar" method="_on_right_door_right_door_on"]
+[connection signal="is_light_closed" from="Control2/Control/main_office/right_door/button_panel_right" to="Control2/Control/main_office/left_door/button_panel_left" method="_on_button_panel_right_is_light_closed"]
+[connection signal="toggled" from="Control2/Control/main_office/right_door/button_panel_right/open_right_lights" to="Control2/Control/main_office/right_light_on" method="_on_open_right_lights_toggled"]
+[connection signal="toggled" from="Control2/Control/main_office/right_door/button_panel_right/open_right_lights" to="Control2/Control/main_office/right_door/button_panel_right" method="_on_open_right_lights_toggled"]
+[connection signal="toggled" from="Control2/Control/main_office/right_door/button_panel_right/close_right_door" to="Control2/Control/main_office/right_door" method="_on_close_right_door_toggled"]
+[connection signal="toggled" from="Control2/Control/main_office/right_door/button_panel_right/close_right_door" to="Control2/Control/main_office/right_door/button_panel_right" method="_on_close_right_door_toggled"]
+[connection signal="timeout" from="Control2/Control/main_office/music_replay" to="Control2/Control/main_office" method="_on_timer_timeout"]
+[connection signal="timeout" from="Control2/Control/main_office/fan_timer" to="Control2/Control/main_office" method="_on_fan_timer_timeout"]
+[connection signal="camera" from="Control2/Control/camera_animation" to="amount_of_power_remaining/camera_flip_prompt" method="_on_camera_animation_camera"]
+[connection signal="camera2" from="Control2/Control/camera_animation" to="amount_of_power_remaining/camera_flip_prompt" method="_on_camera_animation_camera_2"]
+[connection signal="check" from="Control2/Control/camera_animation" to="Control2/Control" method="_on_camera_animation_check"]
+[connection signal="check2" from="Control2/Control/camera_animation" to="Control2/Control" method="_on_camera_animation_check_2"]
+[connection signal="timeout" from="Control2/Control/light_out" to="Control2/Control" method="_on_light_out_timeout"]
+[connection signal="timeout" from="Control2/Control/light_out1" to="Control2/Control" method="_on_light_out_1_timeout"]
+[connection signal="timeout" from="Control2/Control/light_out2" to="Control2/Control" method="_on_light_out_2_timeout"]
+[connection signal="timeout" from="Control2/Control/light_out3" to="Control2/Control" method="_on_light_out_3_timeout"]
+[connection signal="timeout" from="Control2/Control/music_box1" to="Control2/Control" method="_on_music_box_1_timeout"]
+[connection signal="timeout" from="Control2/Control/music_box2" to="Control2/Control" method="_on_music_box_2_timeout"]
+[connection signal="timeout" from="Control2/Control/music_box3" to="Control2/Control" method="_on_music_box_3_timeout"]
+[connection signal="timeout" from="Control2/Control/music_box4" to="Control2/Control" method="_on_music_box_4_timeout"]
+[connection signal="timeout" from="Control2/Control/final_segment" to="Control2/Control" method="_on_final_segment_timeout"]
+[connection signal="timeout" from="Control2/Control/static2" to="Control2/Control" method="_on_static_2_timeout"]
+[connection signal="timeout" from="Control2/Control/activate_animation" to="Control2/Control" method="_on_activate_animation_timeout"]
+[connection signal="triggered" from="amount_of_power_remaining/camera_flip_prompt" to="Control2/Control/main_office/left_door/button_panel_left" method="_on_camera_flip_prompt_triggered"]
+[connection signal="triggered" from="amount_of_power_remaining/camera_flip_prompt" to="Control2/Control/main_office/right_door/button_panel_right" method="_on_camera_flip_prompt_triggered"]
+[connection signal="triggered" from="amount_of_power_remaining/camera_flip_prompt" to="Control2/Control/camera_animation" method="_on_camera_flip_prompt_triggered"]
 [connection signal="triggered" from="amount_of_power_remaining/camera_flip_prompt" to="amount_of_power_remaining/usage_bar" method="_on_camera_flip_prompt_triggered"]
 [connection signal="triggered" from="amount_of_power_remaining/camera_flip_prompt" to="night_timer" method="_on_camera_flip_prompt_triggered"]
-[connection signal="triggered2" from="amount_of_power_remaining/camera_flip_prompt" to="Control/camera_animation" method="_on_camera_flip_prompt_triggered_2"]
+[connection signal="triggered2" from="amount_of_power_remaining/camera_flip_prompt" to="Control2/Control/camera_animation" method="_on_camera_flip_prompt_triggered_2"]
 [connection signal="triggered2" from="amount_of_power_remaining/camera_flip_prompt" to="amount_of_power_remaining/usage_bar" method="_on_camera_flip_prompt_triggered_2"]
 [connection signal="triggered2" from="amount_of_power_remaining/camera_flip_prompt" to="night_timer" method="_on_camera_flip_prompt_triggered_2"]
 [connection signal="timeout" from="amount_of_power_remaining/power_timer" to="amount_of_power_remaining" method="_on_power_timer_timeout"]
