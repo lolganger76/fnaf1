@@ -1,5 +1,7 @@
 extends Sprite2D
 
+var number = 5
+var check4 = true
 var check3 = true
 var check2 = true
 var check = true
@@ -83,3 +85,11 @@ func _on_camera_flip_prompt_triggered_2():
 	if check3 == false:
 		AllGlobalValues.usage_amount -= 1
 		check3 = true
+
+
+func _on_control_2_lose_power():
+	pass
+
+
+func _on_control_2_death_static():
+	check4 = true

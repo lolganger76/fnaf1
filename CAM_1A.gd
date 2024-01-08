@@ -13,11 +13,20 @@ var on = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/C
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	pass
+	print("hi")
+	if AllGlobalValues.reset_camera == true:
+		emit_signal("hi")
+		colors.texture = on
+		colors1.texture = on
+		colors2.texture = on
+		colors3.texture = on
+		colors4.texture = on
+		AllGlobalValues.reset_camera = false
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	
 	if self.button_pressed == true && check == false:
 		emit_signal("hi")
 		colors.texture = on
@@ -123,4 +132,8 @@ func _on_cam_4a_hi():
 
 
 func _on_stage_reset():
+	pass
+
+
+func _on_where_camera_is_reset_cam():
 	pass

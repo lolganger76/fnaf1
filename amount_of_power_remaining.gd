@@ -1,4 +1,7 @@
 extends Label
+
+var number = 5
+var check4 = true
 var percent = "%"
 var three = RandomNumberGenerator.new()
 var four = RandomNumberGenerator.new()
@@ -43,3 +46,14 @@ func _on_power_timer_timeout():
 func _on_control_2_death_static():
 	self.set_visible(false)
 	$power_timer.set_paused(true)
+
+
+func _on_control_2_lose_power():
+	if check4 == true:
+		AllGlobalValues.full -= 1
+		check4 = false
+		return
+	if check4 == false:
+		AllGlobalValues.full -= number
+		number += 5
+		self.text = str(AllGlobalValues.full) + percent

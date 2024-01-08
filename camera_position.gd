@@ -366,3 +366,11 @@ func _on_control_2_death_static():
 	$main_office/right_light_on/light_sound2.stop()
 	$main_office/fan_buzzing.volume_db = -200
 	$main_office/freddy_nose.set_visible(false)
+	AllGlobalValues.foxy_phase = 0
+	AllGlobalValues.freddy_phase = 0 
+	AllGlobalValues.bonnie_phase = 0
+	AllGlobalValues.chica_phase = 0
+	AllGlobalValues.foxy_level = 20
+	AllGlobalValues.freddy_level = 0
+	AllGlobalValues.bonnie_level = 0
+	AllGlobalValues.chica_level = 0

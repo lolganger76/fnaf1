@@ -23,6 +23,7 @@ var is_escape_pressed = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	AllGlobalValues.reset_camera = true
 	var load1 = ResourceLoader.load(night_save)
 	self.set_visible(true)
 	$warning_animation.play("new_animation")

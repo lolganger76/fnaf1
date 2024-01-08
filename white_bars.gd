@@ -30,11 +30,7 @@ func _process(delta):
 
 
 func _on_cam_1a_pressed():
-	check = false
-	check1 = false
-	check2 = false
-	check3 = false
-	check4 = false
+	pass
 	
 
 
@@ -74,6 +70,11 @@ func _on_bar_timeout():
 
 func _on_cam_1a_hi():
 	if $bar.paused == false:
+		check2 = false
+		check1 = false
+		check = false
+		check3 = false
+		check4 = false
 		$bar.start()
 	else:
 		$bar.set_paused(false)
@@ -82,6 +83,11 @@ func _on_cam_1a_hi():
 
 func _on_cam_1b_hi():
 	if $bar.paused == false:
+		check2 = false
+		check1 = false
+		check = false
+		check3 = false
+		check4 = false
 		$bar.start()
 	else:
 		$bar.set_paused(false)
@@ -89,6 +95,11 @@ func _on_cam_1b_hi():
 
 func _on_cam_5_hi():
 	if $bar.paused == false:
+		check2 = false
+		check1 = false
+		check = false
+		check3 = false
+		check4 = false
 		$bar.start()
 	else:
 		$bar.set_paused(false)
@@ -96,6 +107,11 @@ func _on_cam_5_hi():
 
 func _on_cam_6_hi():
 	if $bar.paused == false:
+		check2 = false
+		check1 = false
+		check = false
+		check3 = false
+		check4 = false
 		$bar.start()
 	else:
 		$bar.set_paused(false)
@@ -103,6 +119,11 @@ func _on_cam_6_hi():
 
 func _on_cam_7_hi():
 	if $bar.paused == false:
+		check2 = false
+		check1 = false
+		check = false
+		check3 = false
+		check4 = false
 		$bar.start()
 	else:
 		$bar.set_paused(false)
@@ -110,6 +131,11 @@ func _on_cam_7_hi():
 
 func _on_cam_1c_hi():
 	if $bar.paused == false:
+		check2 = false
+		check1 = false
+		check = false
+		check3 = false
+		check4 = false
 		$bar.start()
 	else:
 		$bar.set_paused(false)
@@ -117,6 +143,11 @@ func _on_cam_1c_hi():
 
 func _on_cam_3_hi():
 	if $bar.paused == false:
+		check2 = false
+		check1 = false
+		check = false
+		check3 = false
+		check4 = false
 		$bar.start()
 	else:
 		$bar.set_paused(false)
@@ -124,6 +155,11 @@ func _on_cam_3_hi():
 
 func _on_cam_2a_hi():
 	if $bar.paused == false:
+		check2 = false
+		check1 = false
+		check = false
+		check3 = false
+		check4 = false
 		$bar.start()
 	else:
 		$bar.set_paused(false)
@@ -131,6 +167,11 @@ func _on_cam_2a_hi():
 
 func _on_cam_2b_hi():
 	if $bar.paused == false:
+		check2 = false
+		check1 = false
+		check = false
+		check3 = false
+		check4 = false
 		$bar.start()
 	else:
 		$bar.set_paused(false)
@@ -138,6 +179,11 @@ func _on_cam_2b_hi():
 
 func _on_cam_4b_hi():
 	if $bar.paused == false:
+		check2 = false
+		check1 = false
+		check = false
+		check3 = false
+		check4 = false
 		$bar.start()
 	else:
 		$bar.set_paused(false)
@@ -145,7 +191,11 @@ func _on_cam_4b_hi():
 
 func _on_cam_4a_hi():
 	if $bar.paused == false:
-		print("hi")
+		check2 = false
+		check1 = false
+		check = false
+		check3 = false
+		check4 = false
 		$bar.start()
 	else:
 		$bar.set_paused(false)

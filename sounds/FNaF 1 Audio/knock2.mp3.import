@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://5hb8ie2dvbyf"
+path="res://.godot/imported/knock2.mp3-3c3947c40b5c3f73670ebdc6eca10aa4.mp3str"
+
+[deps]
+
+source_file="res://sounds/FNaF 1 Audio/knock2.mp3"
+dest_files=["res://.godot/imported/knock2.mp3-3c3947c40b5c3f73670ebdc6eca10aa4.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

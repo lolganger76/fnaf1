@@ -1,5 +1,6 @@
 extends Sprite2D
 
+var nope = true
 var na = false
 var frames = 1
 var check = false
@@ -28,6 +29,8 @@ func _process(delta):
 
 
 func _on_where_camera_is_west_hall():
+	if AllGlobalValues.hide == true:
+		na = false
 	if na == false:
 		self.modulate = Color(1, 1, 1, 0)
 	if na == true:	
@@ -39,8 +42,7 @@ func _on_where_camera_is_west_hall():
 		na = true
 		self.modulate = Color(1, 1, 1, 1)
 		$foxy_running.play("foxy_run")
-		AllGlobalValues.foxy_phase = 0
-		await get_tree().create_timer(2.9).timeout
+		await get_tree().create_timer(2.57).timeout
 		self.modulate = Color(1, 1, 1, 0)
 
 
