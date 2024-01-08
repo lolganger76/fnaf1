@@ -1,11 +1,13 @@
 extends Label
 signal cove()
 signal west_hall()
-
+signal reset_cam()
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	pass # Replace with function body.
+	self.text = "Show Stage"
+	if self.text == "Show Stage":
+		emit_signal("reset_cam")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -14,7 +16,6 @@ func _process(delta):
 		emit_signal("cove")
 	if self.text == "West Hall":
 		emit_signal("west_hall")
-
 
 
 func _on_cam_1a_hi():

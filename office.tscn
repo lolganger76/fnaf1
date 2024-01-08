@@ -79,7 +79,22 @@
 [ext_resource type="AudioStream" uid="uid://yi4g5se24lhk" path="res://sounds/FNaF 1 Audio/voiceover4.wav" id="55_uf1pu"]
 [ext_resource type="AudioStream" uid="uid://ca5f7fbklgo0s" path="res://sounds/FNaF 1 Audio/voiceover5.wav" id="56_e1303"]
 [ext_resource type="AudioStream" uid="uid://cf464q8jphtva" path="res://sounds/FNaF 1 Audio/run.wav" id="64_y35t6"]
-[ext_resource type="AudioStream" uid="uid://c50jwj2f7tgig" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/9-AUDIO/knock2.wav" id="65_eml8u"]
+[ext_resource type="AudioStream" uid="uid://5hb8ie2dvbyf" path="res://sounds/FNaF 1 Audio/knock2.mp3" id="65_1rxlx"]
+
+[sub_resource type="Animation" id="Animation_0hlkt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/main_office:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_vn400")]
+}
 
 [sub_resource type="Animation" id="Animation_dpktx"]
 resource_name = "jumpscare"
@@ -95,21 +110,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [ExtResource("2_34tiw"), ExtResource("3_6ndav"), ExtResource("4_0u6j4"), ExtResource("5_v74jj"), ExtResource("6_wudpo"), ExtResource("7_akxvt"), ExtResource("8_mxbqr"), ExtResource("9_ypuqr"), ExtResource("10_uvkhc"), ExtResource("11_0g3h7"), ExtResource("12_23kvo"), ExtResource("13_bjerw"), ExtResource("14_0wja2"), ExtResource("15_2k0ux"), ExtResource("16_un4ct"), ExtResource("17_6dawb"), ExtResource("18_47pbk"), ExtResource("19_hgcm5"), ExtResource("20_eaci5"), ExtResource("21_wat14"), ExtResource("22_wr6y5")]
-}
-
-[sub_resource type="Animation" id="Animation_0hlkt"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Control/main_office:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("1_vn400")]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_yc1hu"]
@@ -556,7 +556,7 @@ one_shot = true
 autostart = true
 
 [node name="foxy_knocking" type="AudioStreamPlayer" parent="Control2"]
-stream = ExtResource("65_eml8u")
+stream = ExtResource("65_1rxlx")
 
 [node name="amount_of_power_remaining" type="Label" parent="."]
 offset_left = -402.12
@@ -629,6 +629,10 @@ autostart = true
 wait_time = 5.0
 autostart = true
 
+[node name="bonnie" type="Timer" parent="night_timer"]
+wait_time = 5.0
+autostart = true
+
 [node name="night_counter" type="Label" parent="."]
 offset_left = 415.0
 offset_top = -298.0
@@ -673,8 +677,12 @@ stream = ExtResource("56_e1303")
 [connection signal="close_cam" from="Control2" to="Control2/Control/camera_animation" method="_on_control_2_close_cam"]
 [connection signal="death_static" from="Control2" to="Control2/Control" method="_on_control_2_death_static"]
 [connection signal="death_static" from="Control2" to="amount_of_power_remaining" method="_on_control_2_death_static"]
+[connection signal="death_static" from="Control2" to="amount_of_power_remaining/usage_bar" method="_on_control_2_death_static"]
+[connection signal="death_static" from="Control2" to="night_timer" method="_on_control_2_death_static"]
 [connection signal="death_static" from="Control2" to="night_counter" method="_on_control_2_death_static"]
 [connection signal="death_static" from="Control2" to="mute_call" method="_on_control_2_death_static"]
+[connection signal="lose_power" from="Control2" to="amount_of_power_remaining" method="_on_control_2_lose_power"]
+[connection signal="lose_power" from="Control2" to="amount_of_power_remaining/usage_bar" method="_on_control_2_lose_power"]
 [connection signal="time_over" from="Control2/Control" to="night_timer" method="_on_control_time_over"]
 [connection signal="left_light_off" from="Control2/Control/main_office/left_light_on" to="amount_of_power_remaining/usage_bar" method="_on_left_light_on_left_light_off"]
 [connection signal="left_light_on" from="Control2/Control/main_office/left_light_on" to="amount_of_power_remaining/usage_bar" method="_on_left_light_on_left_light_on"]
@@ -725,4 +733,5 @@ stream = ExtResource("56_e1303")
 [connection signal="night_over" from="night_timer" to="night_counter" method="_on_night_timer_night_over"]
 [connection signal="timeout" from="night_timer/night" to="night_timer" method="_on_night_timeout"]
 [connection signal="timeout" from="night_timer/foxy" to="night_timer" method="_on_foxy_timeout"]
+[connection signal="timeout" from="night_timer/bonnie" to="night_timer" method="_on_bonnie_timeout"]
 [connection signal="timeout" from="night_counter/contu" to="night_counter" method="_on_contu_timeout"]

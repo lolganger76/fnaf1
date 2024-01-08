@@ -19,15 +19,18 @@ var is_night_4_complete = false
 var is_game_complete = false
 var custom_night = false
 var camera_off = false
-var foxy_level = 20
+var foxy_level = 0
 var freddy_level = 0
 var chica_level = 0
-var bonnie_level = 0
+var bonnie_level = 20
 var foxy_phase = 0
 var freddy_phase = 0
 var chica_phase = 0
 var bonnie_phase = 0
 var foxy_check = false
+var reset_camera = true
+var hide = false
+
 
 
 
