@@ -1,4 +1,4 @@
-[gd_scene load_steps=106 format=3 uid="uid://u4es3pf1m2e7"]
+[gd_scene load_steps=121 format=3 uid="uid://u4es3pf1m2e7"]
 
 [ext_resource type="Shader" path="res://office.gdshader" id="1_0cjqu"]
 [ext_resource type="Script" path="res://Control2.gd" id="1_mwhnf"]
@@ -69,6 +69,7 @@
 [ext_resource type="AudioStream" uid="uid://r4h15t2kt8ke" path="res://sounds/FNaF 1 Audio/CAMERA_VIDEO_LOA_60105303.wav" id="33_6q2k4"]
 [ext_resource type="AudioStream" uid="uid://bk4mwmm0o68dl" path="res://sounds/FNaF 1 Audio/MiniDV_Tape_Eject_1.wav" id="34_yy8hq"]
 [ext_resource type="Texture2D" uid="uid://cslk3o1v61dy1" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/OTHER_THINGS/8.png" id="35_niqq1"]
+[ext_resource type="AudioStream" uid="uid://dxps4np1o6ax8" path="res://sounds/FNaF 1 Audio/windowscare.wav" id="39_y34y3"]
 [ext_resource type="Script" path="res://night_timer.gd" id="44_81xt3"]
 [ext_resource type="Script" path="res://night_counter.gd" id="45_jro0m"]
 [ext_resource type="Texture2D" uid="uid://4b86hqj85e4h" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/7-NIGHT_LOADING/MUTE_CALL_BUTTON.png" id="50_3ju1h"]
@@ -80,6 +81,17 @@
 [ext_resource type="AudioStream" uid="uid://ca5f7fbklgo0s" path="res://sounds/FNaF 1 Audio/voiceover5.wav" id="56_e1303"]
 [ext_resource type="AudioStream" uid="uid://cf464q8jphtva" path="res://sounds/FNaF 1 Audio/run.wav" id="64_y35t6"]
 [ext_resource type="AudioStream" uid="uid://5hb8ie2dvbyf" path="res://sounds/FNaF 1 Audio/knock2.mp3" id="65_1rxlx"]
+[ext_resource type="Texture2D" uid="uid://c4e8cm1eqeuyk" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/2-BONNIE/1.png" id="67_4etvl"]
+[ext_resource type="Texture2D" uid="uid://dehq8y0f5ef08" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/2-BONNIE/2.png" id="68_2xxih"]
+[ext_resource type="Texture2D" uid="uid://c6khyb3kgkw73" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/2-BONNIE/3.png" id="69_doox5"]
+[ext_resource type="Texture2D" uid="uid://ci11f8ee6ddsj" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/2-BONNIE/4.png" id="70_x7hga"]
+[ext_resource type="Texture2D" uid="uid://ch0ogiinbsos" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/2-BONNIE/5.png" id="71_k0lad"]
+[ext_resource type="Texture2D" uid="uid://b3cawg6vw6ibc" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/2-BONNIE/6.png" id="72_kws6a"]
+[ext_resource type="Texture2D" uid="uid://ck0fniyae1lmp" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/2-BONNIE/7.png" id="73_0idlp"]
+[ext_resource type="Texture2D" uid="uid://bg7ukxpviepo3" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/2-BONNIE/8.png" id="74_bg5my"]
+[ext_resource type="Texture2D" uid="uid://b6v3d8c1grtd2" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/2-BONNIE/9.png" id="75_ru3m0"]
+[ext_resource type="Texture2D" uid="uid://cnhlofiksca35" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/2-BONNIE/10.png" id="76_5d8th"]
+[ext_resource type="Texture2D" uid="uid://dotblncjnj7fb" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/2-BONNIE/11.png" id="77_i0tay"]
 
 [sub_resource type="Animation" id="Animation_0hlkt"]
 length = 0.001
@@ -256,6 +268,42 @@ _data = {
 "new_animation": SubResource("Animation_mdvqv")
 }
 
+[sub_resource type="Animation" id="Animation_s5u86"]
+resource_name = "jumpscare"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/main_office:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("67_4etvl"), ExtResource("68_2xxih"), ExtResource("69_doox5"), ExtResource("70_x7hga"), ExtResource("71_k0lad"), ExtResource("72_kws6a"), ExtResource("73_0idlp"), ExtResource("74_bg5my"), ExtResource("75_ru3m0"), ExtResource("76_5d8th"), ExtResource("77_i0tay")]
+}
+
+[sub_resource type="Animation" id="Animation_h1k6j"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/main_office:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_vn400")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_p7kmh"]
+_data = {
+"RESET": SubResource("Animation_h1k6j"),
+"jumpscare": SubResource("Animation_s5u86")
+}
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pyvsi"]
 texture = ExtResource("22_3q5ae")
 
@@ -360,6 +408,9 @@ autostart = true
 [node name="light_sound" type="AudioStreamPlayer" parent="Control2/Control/main_office/left_light_on"]
 stream = ExtResource("12_4stu0")
 script = ExtResource("9_orr2f")
+
+[node name="jump_scare" type="AudioStreamPlayer" parent="Control2/Control/main_office/left_light_on"]
+stream = ExtResource("39_y34y3")
 
 [node name="left_door" type="Sprite2D" parent="Control2/Control/main_office"]
 position = Vector2(-627.955, -1.38101)
@@ -558,6 +609,12 @@ autostart = true
 [node name="foxy_knocking" type="AudioStreamPlayer" parent="Control2"]
 stream = ExtResource("65_1rxlx")
 
+[node name="bonnie_jumpscare" type="AnimationPlayer" parent="Control2"]
+libraries = {
+"": SubResource("AnimationLibrary_p7kmh")
+}
+speed_scale = 2.5
+
 [node name="amount_of_power_remaining" type="Label" parent="."]
 offset_left = -402.12
 offset_top = 267.239
@@ -684,6 +741,7 @@ stream = ExtResource("56_e1303")
 [connection signal="lose_power" from="Control2" to="amount_of_power_remaining" method="_on_control_2_lose_power"]
 [connection signal="lose_power" from="Control2" to="amount_of_power_remaining/usage_bar" method="_on_control_2_lose_power"]
 [connection signal="time_over" from="Control2/Control" to="night_timer" method="_on_control_time_over"]
+[connection signal="ded" from="Control2/Control/main_office/left_light_on" to="Control2" method="_on_left_light_on_ded"]
 [connection signal="left_light_off" from="Control2/Control/main_office/left_light_on" to="amount_of_power_remaining/usage_bar" method="_on_left_light_on_left_light_off"]
 [connection signal="left_light_on" from="Control2/Control/main_office/left_light_on" to="amount_of_power_remaining/usage_bar" method="_on_left_light_on_left_light_on"]
 [connection signal="timeout" from="Control2/Control/main_office/left_light_on/light_timer" to="Control2/Control/main_office/left_light_on" method="_on_light_timer_timeout"]

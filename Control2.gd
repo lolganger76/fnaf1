@@ -8,7 +8,7 @@ var check2 = true
 var check3 = false
 var check4 = true
 var check5 = true
-
+var check6 = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -59,7 +59,7 @@ func _process(delta):
 					emit_signal("death_static")
 	if AllGlobalValues.foxy_check == false && AllGlobalValues.foxy_phase == 3 && check5 == true:
 		check5 = false
-		await get_tree().create_timer(5).timeout
+		await get_tree().create_timer(15).timeout
 		AllGlobalValues.foxy_phase = 0
 		if $Control/main_office/left_door/button_panel_left/close_left_door.button_pressed == true:
 			$foxy_knocking.play()
@@ -79,14 +79,31 @@ func _process(delta):
 			$Control/main_office.set_visible(false)
 			check4 = false
 	if $foxy_knocking.is_playing() && $Control/main_office/left_door/button_panel_left/close_left_door.button_pressed == false && check4 == true: 
-					check4 = false
-					AllGlobalValues.hide = false
-					$foxy_knocking.stop()
-					$foxy_jumpscare.play("jumpscare")
-					$Control/lights_out_jumpscare.play()
-					$Control/main_office/left_light_on.modulate = Color(1, 1, 1, 0)
-					$Control/main_office/left_door.modulate = Color(1, 1, 1, 0)
-					await get_tree().create_timer(2.4).timeout
-					$Control/lights_out_jumpscare.stop()
-					$Control/main_office.set_visible(false)
-					emit_signal("death_static")
+			check4 = false
+			AllGlobalValues.hide = false
+			$foxy_knocking.stop()
+			$foxy_jumpscare.play("jumpscare")
+			$Control/lights_out_jumpscare.play()
+			$Control/main_office/left_light_on.modulate = Color(1, 1, 1, 0)
+			$Control/main_office/left_door.modulate = Color(1, 1, 1, 0)
+			await get_tree().create_timer(2.4).timeout
+			$Control/lights_out_jumpscare.stop()
+			$Control/main_office.set_visible(false)
+			emit_signal("death_static")
+
+
+func _on_left_light_on_ded():
+	if check6 == true:
+		check6 = false
+		$Control/main_office/fan.set_visible(false)
+		$Control/main_office/left_light_on.set_visible(false)
+		$Control/main_office/right_light_on.set_visible(false)
+		$Control/main_office/left_light_on.modulate = Color(1, 1, 1, 0)
+		$Control/main_office/left_door.modulate = Color(1, 1, 1, 0)
+		$bonnie_jumpscare.play("jumpscare")
+		$Control/lights_out_jumpscare.play()
+		await get_tree().create_timer(0.5).timeout
+		$Control/lights_out_jumpscare.stop()
+		emit_signal("death_static")
+		$Control/main_office.set_visible(false)
+		check = false

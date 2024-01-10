@@ -60,6 +60,7 @@ func _process(delta):
 		door_animation.set_texture(door1)
 
 func door_close():
+	AllGlobalValues.is_left_door_on = true
 	emit_signal("left_door_on")
 	await get_tree().create_timer(wait_time).timeout
 	door_animation.set_texture(door1)
@@ -92,6 +93,7 @@ func door_close():
 	is_anim_done = false
 
 func door_open():
+		AllGlobalValues.is_left_door_on = false
 		emit_signal("left_door_off")
 		door_animation.set_texture(door13)
 		await get_tree().create_timer(wait_time).timeout
