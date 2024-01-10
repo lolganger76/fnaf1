@@ -7,6 +7,8 @@ var almost_complete = false
 var lights_out
 var full = 100
 var usage_amount = 1
+var is_left_door_on = false
+var is_right_door_on = false
 var is_left_light_on2 = false
 var is_right_light_on2 = false
 var is_left_light_on = false

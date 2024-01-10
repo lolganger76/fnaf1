@@ -14,6 +14,8 @@ signal night_over()
 var amount = 1
 var check = true
 var check2 = true
+var hey = -1
+var check3 = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -101,14 +103,28 @@ func _on_control_2_death_static():
 
 
 func _on_bonnie_timeout():
+	print(AllGlobalValues.bonnie_phase)
 	var number = movement_opp.randi_range(0, 20)
 	var pos = bonnie_position.randi_range(0, 5)
-	if AllGlobalValues.bonnie_level >= number && check2 == true && AllGlobalValues.bonnie_phase >= 0 && AllGlobalValues.bonnie_level <= 4:
+	if 0 > AllGlobalValues.bonnie_phase:
+		print("reset")
+		AllGlobalValues.bonnie_level == 0
+	if AllGlobalValues.bonnie_level >= number && check2 == true && AllGlobalValues.bonnie_phase >= 0 && AllGlobalValues.bonnie_phase <= 4:
 		if pos <= 4:
+			print("forward")
 			AllGlobalValues.bonnie_phase += 1
 		if pos == 5:
+			print("backward")
 			AllGlobalValues.bonnie_phase -= 1
-	if AllGlobalValues.bonnie_phase == -1:
-		AllGlobalValues.bonnie_level = 0
-	if AllGlobalValues.bonnie_phase == 5:
+	if AllGlobalValues.bonnie_phase == 5 && check3 == true:
+		print("in office")
+		check3 = false
 		return
+	if AllGlobalValues.bonnie_level >= number && check3 == false && AllGlobalValues.is_left_door_on == true:
+		if pos <= 4:
+			print("backward")
+			AllGlobalValues.bonnie_phase -= 1
+			check3 = true
+		if pos == 5:
+			print("stay")
+			AllGlobalValues.bonnie_phase -= 0

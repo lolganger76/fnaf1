@@ -35,6 +35,7 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	if AllGlobalValues.full == 0 && door_animation.texture == door14:
+		AllGlobalValues.is_right_door_on = false
 		$door_sound2.play()
 		door_animation.set_texture(door13)
 		await get_tree().create_timer(wait_time).timeout
@@ -63,6 +64,7 @@ func _process(delta):
 		door_animation.set_texture(door1)
 
 func door_close(): #this is the door closing animation
+	AllGlobalValues.is_right_door_on = true
 	emit_signal("right_door_on")
 	await get_tree().create_timer(wait_time).timeout
 	door_animation.set_texture(door1)
