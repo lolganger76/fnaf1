@@ -9,6 +9,7 @@ var check3 = false
 var check4 = true
 var check5 = true
 var check6 = true
+var rand = RandomNumberGenerator.new()
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -30,6 +31,8 @@ func _process(delta):
 		$running_noise.play()
 		await get_tree().create_timer(2.57).timeout
 		if $Control/main_office/left_door/button_panel_left/close_left_door.button_pressed == true:
+			var number = rand.randi_range(0, 1)
+			AllGlobalValues.foxy_phase = number
 			$foxy_knocking.play()
 			emit_signal("lose_power")
 		if $Control/main_office/left_door/button_panel_left/close_left_door.button_pressed == false && check == true:
@@ -62,6 +65,8 @@ func _process(delta):
 		await get_tree().create_timer(15).timeout
 		AllGlobalValues.foxy_phase = 0
 		if $Control/main_office/left_door/button_panel_left/close_left_door.button_pressed == true:
+			var number = rand.randi_range(0, 1)
+			AllGlobalValues.foxy_phase = number
 			$foxy_knocking.play()
 			emit_signal("lose_power")
 			check5 = true
@@ -102,7 +107,7 @@ func _on_left_light_on_ded():
 		$Control/main_office/left_door.modulate = Color(1, 1, 1, 0)
 		$bonnie_jumpscare.play("jumpscare")
 		$Control/lights_out_jumpscare.play()
-		await get_tree().create_timer(0.5).timeout
+		await get_tree().create_timer(0.7).timeout
 		$Control/lights_out_jumpscare.stop()
 		emit_signal("death_static")
 		$Control/main_office.set_visible(false)
