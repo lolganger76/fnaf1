@@ -1,5 +1,6 @@
 extends Label
 
+signal lock_door()
 var bonnie_position = RandomNumberGenerator.new()
 var bonnie_movement_opp = RandomNumberGenerator
 var hi2 = true
@@ -106,16 +107,18 @@ func _on_bonnie_timeout():
 	print(AllGlobalValues.bonnie_phase)
 	var number = movement_opp.randi_range(0, 20)
 	var pos = bonnie_position.randi_range(0, 5)
-	if 0 > AllGlobalValues.bonnie_phase:
+	if AllGlobalValues.bonnie_phase == 0 && AllGlobalValues.bonnie_level >= number:
 		print("reset")
-		AllGlobalValues.bonnie_level == 0
-	if AllGlobalValues.bonnie_level >= number && check2 == true && AllGlobalValues.bonnie_phase >= 0 && AllGlobalValues.bonnie_phase <= 4:
+		AllGlobalValues.bonnie_phase += 1
+		return
+	if AllGlobalValues.bonnie_level >= number && check2 == true && AllGlobalValues.bonnie_phase >= 1 && AllGlobalValues.bonnie_phase <= 4:
 		if pos <= 4:
 			print("forward")
 			AllGlobalValues.bonnie_phase += 1
 		if pos == 5:
 			print("backward")
 			AllGlobalValues.bonnie_phase -= 1
+			return
 	if AllGlobalValues.bonnie_phase == 5 && check3 == true:
 		print("in office")
 		check3 = false
@@ -128,3 +131,5 @@ func _on_bonnie_timeout():
 		if pos == 5:
 			print("stay")
 			AllGlobalValues.bonnie_phase -= 0
+	if AllGlobalValues.bonnie_level >= number && check3 == false && AllGlobalValues.is_left_door_on == false:
+		emit_signal("lock_door")

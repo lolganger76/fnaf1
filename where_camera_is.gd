@@ -2,6 +2,9 @@ extends Label
 signal cove()
 signal west_hall()
 signal reset_cam()
+signal show_stage()
+
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -12,6 +15,8 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if self.text == "Show Stage":
+		emit_signal("show_stage")
 	if self.text == "Pirate Cove":
 		emit_signal("cove")
 	if self.text == "West Hall":

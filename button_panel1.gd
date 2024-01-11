@@ -119,3 +119,10 @@ func _on_camera_flip_prompt_triggered():
 	else:
 		$open_left_lights.button_pressed = false
 		panel_color.set_texture(lights_off)
+
+
+func _on_left_door_locked():
+	if $close_left_door.button_pressed == true:
+		panel_color.set_texture(lights_off)
+	if $open_left_lights.button_pressed == true:
+		panel_color.set_texture(lights_on)

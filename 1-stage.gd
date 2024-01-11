@@ -144,3 +144,7 @@ func _on_where_camera_is_cove():
 		self.set_texture(foxy_almost_out)
 	if AllGlobalValues.foxy_phase == 3:
 		self.set_texture(foxy_out)
+
+
+func _on_where_camera_is_show_stage():
+	pass # Replace with function body.

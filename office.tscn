@@ -1,4 +1,4 @@
-[gd_scene load_steps=121 format=3 uid="uid://u4es3pf1m2e7"]
+[gd_scene load_steps=124 format=3 uid="uid://u4es3pf1m2e7"]
 
 [ext_resource type="Shader" path="res://office.gdshader" id="1_0cjqu"]
 [ext_resource type="Script" path="res://Control2.gd" id="1_mwhnf"]
@@ -71,7 +71,10 @@
 [ext_resource type="Texture2D" uid="uid://cslk3o1v61dy1" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/OTHER_THINGS/8.png" id="35_niqq1"]
 [ext_resource type="AudioStream" uid="uid://dxps4np1o6ax8" path="res://sounds/FNaF 1 Audio/windowscare.wav" id="39_y34y3"]
 [ext_resource type="Script" path="res://night_timer.gd" id="44_81xt3"]
+[ext_resource type="AudioStream" uid="uid://cht78eyiyspph" path="res://sounds/FNaF 1 Audio/error.wav" id="45_aj51x"]
 [ext_resource type="Script" path="res://night_counter.gd" id="45_jro0m"]
+[ext_resource type="Texture2D" uid="uid://j6i8xp6h4t3h" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/BUTTONS/LEFT/STOPPED.png" id="46_1vy86"]
+[ext_resource type="Script" path="res://lock.gd" id="47_wrv2i"]
 [ext_resource type="Texture2D" uid="uid://4b86hqj85e4h" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/7-NIGHT_LOADING/MUTE_CALL_BUTTON.png" id="50_3ju1h"]
 [ext_resource type="Script" path="res://mute_call.gd" id="51_f1stm"]
 [ext_resource type="AudioStream" uid="uid://dnlkuq17mx7dc" path="res://sounds/FNaF 1 Audio/voiceover1c.wav" id="52_ot8iw"]
@@ -268,21 +271,6 @@ _data = {
 "new_animation": SubResource("Animation_mdvqv")
 }
 
-[sub_resource type="Animation" id="Animation_s5u86"]
-resource_name = "jumpscare"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Control/main_office:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [ExtResource("67_4etvl"), ExtResource("68_2xxih"), ExtResource("69_doox5"), ExtResource("70_x7hga"), ExtResource("71_k0lad"), ExtResource("72_kws6a"), ExtResource("73_0idlp"), ExtResource("74_bg5my"), ExtResource("75_ru3m0"), ExtResource("76_5d8th"), ExtResource("77_i0tay")]
-}
-
 [sub_resource type="Animation" id="Animation_h1k6j"]
 length = 0.001
 tracks/0/type = "value"
@@ -296,6 +284,22 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [ExtResource("1_vn400")]
+}
+
+[sub_resource type="Animation" id="Animation_s5u86"]
+resource_name = "jumpscare"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/main_office:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("67_4etvl"), ExtResource("68_2xxih"), ExtResource("69_doox5"), ExtResource("70_x7hga"), ExtResource("71_k0lad"), ExtResource("72_kws6a"), ExtResource("73_0idlp"), ExtResource("74_bg5my"), ExtResource("75_ru3m0"), ExtResource("76_5d8th"), ExtResource("67_4etvl"), ExtResource("68_2xxih"), ExtResource("69_doox5"), ExtResource("70_x7hga"), ExtResource("71_k0lad"), ExtResource("72_kws6a"), ExtResource("73_0idlp"), ExtResource("74_bg5my"), ExtResource("75_ru3m0"), ExtResource("76_5d8th"), ExtResource("77_i0tay")]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_p7kmh"]
@@ -412,6 +416,9 @@ script = ExtResource("9_orr2f")
 [node name="jump_scare" type="AudioStreamPlayer" parent="Control2/Control/main_office/left_light_on"]
 stream = ExtResource("39_y34y3")
 
+[node name="bonnie_kill_counter" type="Timer" parent="Control2/Control/main_office/left_light_on"]
+wait_time = 30.0
+
 [node name="left_door" type="Sprite2D" parent="Control2/Control/main_office"]
 position = Vector2(-627.955, -1.38101)
 scale = Vector2(0.886413, 1)
@@ -443,6 +450,15 @@ toggle_mode = true
 
 [node name="door_sound" type="AudioStreamPlayer" parent="Control2/Control/main_office/left_door"]
 stream = ExtResource("9_ib4l4")
+
+[node name="locked" type="AudioStreamPlayer" parent="Control2/Control/main_office/left_door"]
+stream = ExtResource("45_aj51x")
+
+[node name="lock" type="Sprite2D" parent="Control2/Control/main_office/left_door"]
+position = Vector2(-112.436, 15.7368)
+scale = Vector2(1.11588, 1)
+texture = ExtResource("46_1vy86")
+script = ExtResource("47_wrv2i")
 
 [node name="right_light_on" type="Sprite2D" parent="Control2/Control/main_office"]
 position = Vector2(534.515, 0)
@@ -613,7 +629,7 @@ stream = ExtResource("65_1rxlx")
 libraries = {
 "": SubResource("AnimationLibrary_p7kmh")
 }
-speed_scale = 2.5
+speed_scale = 3.5
 
 [node name="amount_of_power_remaining" type="Label" parent="."]
 offset_left = -402.12
@@ -741,12 +757,15 @@ stream = ExtResource("56_e1303")
 [connection signal="lose_power" from="Control2" to="amount_of_power_remaining" method="_on_control_2_lose_power"]
 [connection signal="lose_power" from="Control2" to="amount_of_power_remaining/usage_bar" method="_on_control_2_lose_power"]
 [connection signal="time_over" from="Control2/Control" to="night_timer" method="_on_control_time_over"]
+[connection signal="close_cam" from="Control2/Control/main_office/left_light_on" to="Control2/Control/camera_animation" method="_on_left_light_on_close_cam"]
 [connection signal="ded" from="Control2/Control/main_office/left_light_on" to="Control2" method="_on_left_light_on_ded"]
 [connection signal="left_light_off" from="Control2/Control/main_office/left_light_on" to="amount_of_power_remaining/usage_bar" method="_on_left_light_on_left_light_off"]
 [connection signal="left_light_on" from="Control2/Control/main_office/left_light_on" to="amount_of_power_remaining/usage_bar" method="_on_left_light_on_left_light_on"]
 [connection signal="timeout" from="Control2/Control/main_office/left_light_on/light_timer" to="Control2/Control/main_office/left_light_on" method="_on_light_timer_timeout"]
+[connection signal="timeout" from="Control2/Control/main_office/left_light_on/bonnie_kill_counter" to="Control2/Control/main_office/left_light_on" method="_on_bonnie_kill_counter_timeout"]
 [connection signal="left_door_off" from="Control2/Control/main_office/left_door" to="amount_of_power_remaining/usage_bar" method="_on_left_door_left_door_off"]
 [connection signal="left_door_on" from="Control2/Control/main_office/left_door" to="amount_of_power_remaining/usage_bar" method="_on_left_door_left_door_on"]
+[connection signal="locked" from="Control2/Control/main_office/left_door" to="Control2/Control/main_office/left_door/button_panel_left" method="_on_left_door_locked"]
 [connection signal="is_door_closed" from="Control2/Control/main_office/left_door/button_panel_left" to="Control2/Control/main_office" method="_on_button_panel_left_is_door_closed"]
 [connection signal="toggled" from="Control2/Control/main_office/left_door/button_panel_left/close_left_door" to="Control2/Control/main_office/left_door" method="_on_close_left_door_toggled"]
 [connection signal="toggled" from="Control2/Control/main_office/left_door/button_panel_left/close_left_door" to="Control2/Control/main_office/left_door/button_panel_left" method="_on_close_left_door_toggled"]
@@ -788,6 +807,8 @@ stream = ExtResource("56_e1303")
 [connection signal="triggered2" from="amount_of_power_remaining/camera_flip_prompt" to="amount_of_power_remaining/usage_bar" method="_on_camera_flip_prompt_triggered_2"]
 [connection signal="triggered2" from="amount_of_power_remaining/camera_flip_prompt" to="night_timer" method="_on_camera_flip_prompt_triggered_2"]
 [connection signal="timeout" from="amount_of_power_remaining/power_timer" to="amount_of_power_remaining" method="_on_power_timer_timeout"]
+[connection signal="lock_door" from="night_timer" to="Control2/Control/main_office/left_door" method="_on_night_timer_lock_door"]
+[connection signal="lock_door" from="night_timer" to="Control2/Control/main_office/left_door/lock" method="_on_night_timer_lock_door"]
 [connection signal="night_over" from="night_timer" to="night_counter" method="_on_night_timer_night_over"]
 [connection signal="timeout" from="night_timer/night" to="night_timer" method="_on_night_timeout"]
 [connection signal="timeout" from="night_timer/foxy" to="night_timer" method="_on_foxy_timeout"]

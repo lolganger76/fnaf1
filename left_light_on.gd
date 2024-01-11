@@ -2,10 +2,12 @@ extends Sprite2D
 signal left_light_on()
 signal left_light_off()
 signal ded()
+signal close_cam()
 
 var bonnie_here = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/1-OFFICE_BONNIE.png")
 var bonnie_not_here = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/LEFT_LIGHT.png")
 
+var checky = false
 var off = true
 var youre_ded = false
 var bonnie_position = RandomNumberGenerator.new()
@@ -21,6 +23,14 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if AllGlobalValues.bonnie_phase == 5 && off == true && AllGlobalValues.camera_off == true && youre_ded == true && checky == false && off == true:
+		checky = true
+		print("hi")
+		$bonnie_kill_counter.start()
+	if AllGlobalValues.bonnie_phase == 5 && AllGlobalValues.camera_off == false && youre_ded == true:
+		$bonnie_kill_counter.stop()
+	if AllGlobalValues.bonnie_phase < 5:
+		check = false
 	if AllGlobalValues.is_left_door_on == false:
 		off = true
 	if AllGlobalValues.is_left_door_on == true:
@@ -32,8 +42,6 @@ func _on_light_timer_timeout():
 		youre_ded = true
 	if youre_ded == true && AllGlobalValues.camera_off == false:
 		emit_signal("ded")
-	if AllGlobalValues.bonnie_phase < 5:
-		check == false
 	if AllGlobalValues.is_left_light_on2 == true && AllGlobalValues.full > 0:
 		emit_signal("left_light_on")
 		var chosen_number = randomnumber.randf_range(0.03, 0.1)
@@ -73,3 +81,7 @@ func _on_open_left_lights_toggled(button_pressed):
 
 
 
+
+
+func _on_bonnie_kill_counter_timeout():
+	emit_signal("close_cam")
