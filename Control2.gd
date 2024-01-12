@@ -107,7 +107,7 @@ func _on_left_light_on_ded():
 		$Control/main_office/left_door.modulate = Color(1, 1, 1, 0)
 		$bonnie_jumpscare.play("jumpscare")
 		$Control/lights_out_jumpscare.play()
-		await get_tree().create_timer(0.7).timeout
+		await get_tree().create_timer(0.8).timeout
 		$Control/lights_out_jumpscare.stop()
 		emit_signal("death_static")
 		$Control/main_office.set_visible(false)

@@ -3,7 +3,10 @@ signal cove()
 signal west_hall()
 signal reset_cam()
 signal show_stage()
-
+signal back_stage()
+signal dining_area()
+signal supply_closet()
+signal w_hall()
 
 
 # Called when the node enters the scene tree for the first time.
@@ -15,6 +18,14 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if self.text == "W. Hall Corner":
+		emit_signal("w_hall")
+	if self.text == "Supply Closet":
+		emit_signal("supply_closet")
+	if self.text == "Dining Area":
+		emit_signal("dining_area")
+	if self.text == "Back Stage":
+		emit_signal("back_stage")
 	if self.text == "Show Stage":
 		emit_signal("show_stage")
 	if self.text == "Pirate Cove":

@@ -110,4 +110,4 @@ func _on_new_game_button_pressed():
 
 
 func _on_continue_button_pressed():
-	get_tree().change_scene_to_file("res://night112am.tscn")
+	get_tree().change_scene_to_file("res://office.tscn")
