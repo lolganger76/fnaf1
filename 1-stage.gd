@@ -2,6 +2,7 @@ extends Sprite2D
 
 signal make_vanish()
 
+var random = RandomNumberGenerator.new()
 var check2 = true
 var frames = 1
 var check = false
@@ -24,11 +25,20 @@ var east_hall_empty = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTERES
 var supply_room_empty = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/8-SUPPLY_ROOM.png")
 var west_hall_corner_empty = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/9-WEST_HALL.png")
 var east_hall_corner_empty = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/10-EAST_HALL.png")
+var bonnie_in_backstage = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/5-BACKSTAGE_BONNIE.png")
+var bonnie_dining2 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/2-DINING_AREA_BONNIE_2.0.png")
+var bonnie_in_hall = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/6-WEST_HALL_CORNER_BONNIE.png")
+var bonnie_in_closet = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/8-SUPPLY_ROOM_BONNIE.png")
+var bonnie_w_hall = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/9-WEST_HALL_BONNIE.png")
+var bonnie_in_dining = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/2-DINING_AREA_BONNIE.png")
+
+
+
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	print("hi")
-
+	pass
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
@@ -67,21 +77,18 @@ func _on_cam_1b_hi():
 	emit_signal("make_vanish")
 	check2 = false
 	self.modulate = Color(1, 1, 1, 1)
-	self.set_texture(Dining_area_empty)
 
 
 func _on_cam_1a_hi():
 	emit_signal("make_vanish")
 	check2 = false
 	self.modulate = Color(1, 1, 1, 1)
-	self.set_texture(all_in_stage)
 
 
 func _on_cam_5_hi():
 	emit_signal("make_vanish")
 	check2 = false
 	self.modulate = Color(1, 1, 1, 1)
-	self.set_texture(backstage_empty)
 
 
 func _on_cam_6_hi():
@@ -105,19 +112,17 @@ func _on_cam_1c_hi():
 func _on_cam_3_hi():
 	emit_signal("make_vanish")
 	self.modulate = Color(1, 1, 1, 1)
-	self.set_texture(supply_room_empty)
 
 
 func _on_cam_2a_hi():
 	var hi = true
 	self.modulate = Color(1, 1, 1, 1)
-	self.set_texture(west_hall_empty)
 
 func _on_cam_2b_hi():
 	emit_signal("make_vanish")
 	check2 = false
 	self.modulate = Color(1, 1, 1, 1)
-	self.set_texture(west_hall_corner_empty)
+
 
 
 func _on_cam_4b_hi():
@@ -147,4 +152,51 @@ func _on_where_camera_is_cove():
 
 
 func _on_where_camera_is_show_stage():
-	pass # Replace with function body.
+	if AllGlobalValues.bonnie_phase == 0 && AllGlobalValues.freddy_phase == 0 && AllGlobalValues.chica_phase == 0:
+		self.set_texture(all_in_stage)
+	if AllGlobalValues.bonnie_phase == 0 && AllGlobalValues.freddy_phase == 0 && AllGlobalValues.chica_phase != 0:
+		self.set_texture(bonnie_and_freddy_in_stage)
+	if AllGlobalValues.bonnie_phase != 0 && AllGlobalValues.freddy_phase == 0 && AllGlobalValues.chica_phase == 0:
+		self.set_texture(freddy_and_chica_in_stage)
+	if AllGlobalValues.bonnie_phase != 0 && AllGlobalValues.freddy_phase == 0 && AllGlobalValues.chica_phase != 0:
+		self.set_texture(freddy_in_stage)
+	if AllGlobalValues.bonnie_phase != 0 && AllGlobalValues.freddy_phase != 0 && AllGlobalValues.chica_phase != 0:
+		self.set_texture(all_not_in_stage)
+
+
+func _on_where_camera_is_back_stage():
+	if AllGlobalValues.bonnie_phase == 1:
+		self.set_texture(bonnie_in_backstage)
+	if AllGlobalValues.bonnie_phase != 1:
+		self.set_texture(backstage_empty)
+	
+
+
+func _on_where_camera_is_dining_area():
+	if AllGlobalValues.bonnie_phase == 2:
+		self.set_texture(bonnie_in_dining)
+	elif AllGlobalValues.bonnie_phase == 3:
+		self.set_texture(bonnie_dining2)
+	if AllGlobalValues.bonnie_phase != 2 && AllGlobalValues.bonnie_phase != 3:
+		self.set_texture(Dining_area_empty)
+
+
+func _on_where_camera_is_west_hall():
+	if AllGlobalValues.bonnie_phase == 4 && AllGlobalValues.foxy_phase != 3:
+		self.set_texture(bonnie_in_hall)
+	if AllGlobalValues.bonnie_phase != 4 && AllGlobalValues.foxy_phase != 3:
+		self.set_texture(west_hall_empty)
+
+
+func _on_where_camera_is_supply_closet():
+	if AllGlobalValues.bonnie_phase == 5:
+		self.set_texture(bonnie_in_closet)
+	if AllGlobalValues.bonnie_phase != 5:
+		self.set_texture(supply_room_empty)
+
+
+func _on_where_camera_is_w_hall():
+	if AllGlobalValues.bonnie_phase == 6:
+		self.set_texture(bonnie_in_closet)
+	if AllGlobalValues.bonnie_phase != 6:
+		self.set_texture(west_hall_corner_empty)

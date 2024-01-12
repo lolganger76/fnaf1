@@ -2,7 +2,8 @@ extends Label
 
 signal lock_door()
 var bonnie_position = RandomNumberGenerator.new()
-var bonnie_movement_opp = RandomNumberGenerator
+var bonnie_movement_opp = RandomNumberGenerator.new()
+var where = RandomNumberGenerator.new()
 var hi2 = true
 var hi3 = true
 var hi4 = true
@@ -33,6 +34,10 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if 0 > AllGlobalValues.bonnie_phase:
+		AllGlobalValues.bonnie_phase = 0
+	if AllGlobalValues.bonnie_phase > 7:
+		AllGlobalValues.bonnie_phase = 7
 	if AllGlobalValues.full == 0:
 		self.modulate = Color(1, 1, 1, 0)
 	if AllGlobalValues.night_timer == 1:
@@ -107,26 +112,27 @@ func _on_bonnie_timeout():
 	print(AllGlobalValues.bonnie_phase)
 	var number = movement_opp.randi_range(0, 20)
 	var pos = bonnie_position.randi_range(0, 5)
+	var heyu = where.randi_range(1, 3)
 	if AllGlobalValues.bonnie_phase == 0 && AllGlobalValues.bonnie_level >= number:
 		print("reset")
-		AllGlobalValues.bonnie_phase += 1
+		AllGlobalValues.bonnie_phase += heyu
 		return
-	if AllGlobalValues.bonnie_level >= number && check2 == true && AllGlobalValues.bonnie_phase >= 1 && AllGlobalValues.bonnie_phase <= 4:
+	if AllGlobalValues.bonnie_level >= number && check2 == true && AllGlobalValues.bonnie_phase >= 1 && AllGlobalValues.bonnie_phase <= 6:
 		if pos <= 4:
 			print("forward")
-			AllGlobalValues.bonnie_phase += 1
+			AllGlobalValues.bonnie_phase += heyu
 		if pos == 5:
 			print("backward")
-			AllGlobalValues.bonnie_phase -= 1
+			AllGlobalValues.bonnie_phase -= heyu
 			return
-	if AllGlobalValues.bonnie_phase == 5 && check3 == true:
+	if AllGlobalValues.bonnie_phase >= 7 && check3 == true:
 		print("in office")
 		check3 = false
 		return
 	if AllGlobalValues.bonnie_level >= number && check3 == false && AllGlobalValues.is_left_door_on == true:
 		if pos <= 4:
 			print("backward")
-			AllGlobalValues.bonnie_phase -= 1
+			AllGlobalValues.bonnie_phase -= heyu
 			check3 = true
 		if pos == 5:
 			print("stay")
