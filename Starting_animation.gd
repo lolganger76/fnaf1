@@ -26,3 +26,8 @@ func _on_new_game_button_pressed():
 func _on_continue_button_pressed():
 	$block_input.set_visible(true)
 	game_on = true
+
+
+func _on_button_pressed():
+	$block_input.set_visible(true)
+	game_on = true

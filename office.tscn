@@ -699,11 +699,11 @@ wait_time = 90.0
 autostart = true
 
 [node name="foxy" type="Timer" parent="night_timer"]
-wait_time = 5.0
+wait_time = 5.01
 autostart = true
 
 [node name="bonnie" type="Timer" parent="night_timer"]
-wait_time = 5.0
+wait_time = 4.97
 autostart = true
 
 [node name="night_counter" type="Label" parent="."]
@@ -807,6 +807,7 @@ stream = ExtResource("56_e1303")
 [connection signal="triggered2" from="amount_of_power_remaining/camera_flip_prompt" to="amount_of_power_remaining/usage_bar" method="_on_camera_flip_prompt_triggered_2"]
 [connection signal="triggered2" from="amount_of_power_remaining/camera_flip_prompt" to="night_timer" method="_on_camera_flip_prompt_triggered_2"]
 [connection signal="timeout" from="amount_of_power_remaining/power_timer" to="amount_of_power_remaining" method="_on_power_timer_timeout"]
+[connection signal="flash_on" from="night_timer" to="Control2" method="_on_night_timer_flash_on"]
 [connection signal="lock_door" from="night_timer" to="Control2/Control/main_office/left_door" method="_on_night_timer_lock_door"]
 [connection signal="lock_door" from="night_timer" to="Control2/Control/main_office/left_door/lock" method="_on_night_timer_lock_door"]
 [connection signal="night_over" from="night_timer" to="night_counter" method="_on_night_timer_night_over"]

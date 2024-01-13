@@ -1,6 +1,8 @@
 extends Sprite2D
 
 signal make_vanish()
+signal flash()
+
 
 var random = RandomNumberGenerator.new()
 var check2 = true
@@ -31,7 +33,6 @@ var bonnie_in_hall = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST
 var bonnie_in_closet = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/8-SUPPLY_ROOM_BONNIE.png")
 var bonnie_w_hall = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/9-WEST_HALL_BONNIE.png")
 var bonnie_in_dining = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/2-DINING_AREA_BONNIE.png")
-
 
 
 
@@ -152,6 +153,9 @@ func _on_where_camera_is_cove():
 
 
 func _on_where_camera_is_show_stage():
+	if AllGlobalValues.camera_flash == true && self.texture == all_in_stage || AllGlobalValues.camera_flash == true && self.texture == bonnie_and_freddy_in_stage:
+		emit_signal("flash")
+		AllGlobalValues.camera_flash = false
 	if AllGlobalValues.bonnie_phase == 0 && AllGlobalValues.freddy_phase == 0 && AllGlobalValues.chica_phase == 0:
 		self.set_texture(all_in_stage)
 	if AllGlobalValues.bonnie_phase == 0 && AllGlobalValues.freddy_phase == 0 && AllGlobalValues.chica_phase != 0:
@@ -165,6 +169,9 @@ func _on_where_camera_is_show_stage():
 
 
 func _on_where_camera_is_back_stage():
+	if AllGlobalValues.camera_flash == true && self.texture == bonnie_in_backstage:
+		emit_signal("flash")
+		AllGlobalValues.camera_flash = false
 	if AllGlobalValues.bonnie_phase == 1:
 		self.set_texture(bonnie_in_backstage)
 	if AllGlobalValues.bonnie_phase != 1:
@@ -173,6 +180,9 @@ func _on_where_camera_is_back_stage():
 
 
 func _on_where_camera_is_dining_area():
+	if AllGlobalValues.camera_flash == true && self.texture == bonnie_in_dining || AllGlobalValues.camera_flash == true && self.texture == bonnie_dining2:
+		emit_signal("flash")
+		AllGlobalValues.camera_flash = false
 	if AllGlobalValues.bonnie_phase == 2:
 		self.set_texture(bonnie_in_dining)
 	elif AllGlobalValues.bonnie_phase == 3:
@@ -182,6 +192,9 @@ func _on_where_camera_is_dining_area():
 
 
 func _on_where_camera_is_west_hall():
+	if AllGlobalValues.camera_flash == true && self.texture == bonnie_in_hall:
+		emit_signal("flash")
+		AllGlobalValues.camera_flash = false
 	if AllGlobalValues.bonnie_phase == 4 && AllGlobalValues.foxy_phase != 3:
 		self.set_texture(bonnie_in_hall)
 	if AllGlobalValues.bonnie_phase != 4 && AllGlobalValues.foxy_phase != 3:
@@ -189,6 +202,9 @@ func _on_where_camera_is_west_hall():
 
 
 func _on_where_camera_is_supply_closet():
+	if AllGlobalValues.camera_flash == true && self.texture == bonnie_in_closet:
+		emit_signal("flash")
+		AllGlobalValues.camera_flash = false
 	if AllGlobalValues.bonnie_phase == 5:
 		self.set_texture(bonnie_in_closet)
 	if AllGlobalValues.bonnie_phase != 5:
@@ -196,7 +212,10 @@ func _on_where_camera_is_supply_closet():
 
 
 func _on_where_camera_is_w_hall():
+	if AllGlobalValues.camera_flash == true && self.texture == bonnie_w_hall:
+		emit_signal("flash")
+		AllGlobalValues.camera_flash = false
 	if AllGlobalValues.bonnie_phase == 6:
-		self.set_texture(bonnie_in_closet)
+		self.set_texture(bonnie_w_hall)
 	if AllGlobalValues.bonnie_phase != 6:
 		self.set_texture(west_hall_corner_empty)

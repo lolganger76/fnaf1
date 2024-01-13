@@ -62,7 +62,7 @@ func _process(delta):
 					emit_signal("death_static")
 	if AllGlobalValues.foxy_check == false && AllGlobalValues.foxy_phase == 3 && check5 == true:
 		check5 = false
-		await get_tree().create_timer(15).timeout
+		await get_tree().create_timer(25).timeout
 		AllGlobalValues.foxy_phase = 0
 		if $Control/main_office/left_door/button_panel_left/close_left_door.button_pressed == true:
 			var number = rand.randi_range(0, 1)
@@ -112,3 +112,9 @@ func _on_left_light_on_ded():
 		emit_signal("death_static")
 		$Control/main_office.set_visible(false)
 		check = false
+
+
+func _on_night_timer_flash_on():
+	AllGlobalValues.camera_flash = true
+	await get_tree().create_timer(1).timeout
+	AllGlobalValues.camera_flash = false
