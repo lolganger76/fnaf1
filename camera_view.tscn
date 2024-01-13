@@ -788,6 +788,7 @@ script = ExtResource("25_pphih")
 [node name="Timer" type="Timer" parent="smol_box"]
 autostart = true
 
+[connection signal="flash" from="1-stage" to="white_bars" method="_on_stage_flash"]
 [connection signal="make_vanish" from="1-stage" to="1-stage2" method="_on_stage_make_vanish"]
 [connection signal="timeout" from="1-stage/Timer" to="1-stage" method="_on_timer_timeout"]
 [connection signal="timeout" from="1-stage/Timer2" to="1-stage" method="_on_timer_2_timeout"]

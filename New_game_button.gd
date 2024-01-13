@@ -8,7 +8,7 @@ var grab_values3 = AllGlobalValues.is_night_3_complete
 var grab_values4 = AllGlobalValues.is_night_4_complete
 
 var check = false
-
+var check2 = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -22,7 +22,7 @@ func _process(delta):
 			$lil_arrows.set_visible(true)
 			$blip_sound.play()
 			check = true
-		elif self.is_hovered() == false:
+		elif self.is_hovered() == false && check2 == true:
 			$lil_arrows.set_visible(false)
 			check = false	
 		if AllGlobalValues.is_game_started == true:
@@ -30,3 +30,13 @@ func _process(delta):
 	if self.button_pressed:
 		emit_signal("reset_game")	
 
+
+
+func _on_black_screen_disable():
+	check = true
+	check2 = false
+
+
+func _on_black_screen_enable():
+	check = false
+	check2 = true

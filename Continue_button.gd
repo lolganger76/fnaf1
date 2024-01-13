@@ -2,7 +2,7 @@ extends Button
 
 
 var game_on = AllGlobalValues.is_game_started
-
+var check2 = true
 
 
 
@@ -49,7 +49,17 @@ func _process(delta):
 		$Night1.set_visible(true)
 		$Night1.text = "Night 5"
 		check = true
-	if self.is_hovered() == false && check == true && game_on == false:
+	if self.is_hovered() == false && check == true && game_on == false && check2 == true:
 		$lil_arrows2.set_visible(false)
 		$Night1.set_visible(false)
 		check = false
+
+
+func _on_black_screen_disable():
+	check = true
+	check2 = false
+
+
+func _on_black_screen_enable():
+	check = false
+	check2 = true

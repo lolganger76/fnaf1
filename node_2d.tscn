@@ -1,4 +1,4 @@
-[gd_scene load_steps=62 format=3 uid="uid://ubcnvmdfoesk"]
+[gd_scene load_steps=96 format=3 uid="uid://ubcnvmdfoesk"]
 
 [ext_resource type="Texture2D" uid="uid://bjlv70iq3cfmm" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/2.5-START_TO_END/NEWSPAPER.png" id="1_a1jc3"]
 [ext_resource type="Texture2D" uid="uid://bc1egdxcu8psc" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/2-MENU_TWITCHING/1.png" id="1_hs34o"]
@@ -24,6 +24,22 @@
 [ext_resource type="AudioStream" uid="uid://dsdp6vf7bhuer" path="res://sounds/FNaF 1 Audio/blip3.wav" id="17_blxvh"]
 [ext_resource type="Script" path="res://TextEdit.gd" id="18_kgn75"]
 [ext_resource type="Script" path="res://TextEdit2.gd" id="19_17al8"]
+[ext_resource type="Script" path="res://6th_night.gd" id="19_coxgd"]
+[ext_resource type="Script" path="res://custom_night.gd" id="20_j7gcf"]
+[ext_resource type="Script" path="res://black_screens.gd" id="26_2sbrn"]
+[ext_resource type="Texture2D" uid="uid://bfoi1u1tyl675" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/4-CUSTOM_NIGHT/1-FREDDY.png" id="27_dpu8j"]
+[ext_resource type="Script" path="res://freddy.gd" id="28_4u6tf"]
+[ext_resource type="Texture2D" uid="uid://xp3ikqhsq7kw" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/4-CUSTOM_NIGHT/2-BONNIE.png" id="28_lsupw"]
+[ext_resource type="Texture2D" uid="uid://vklrxxa183uf" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/4-CUSTOM_NIGHT/SET01 (2).png" id="29_us4yg"]
+[ext_resource type="Script" path="res://bonnie_meter.gd" id="29_xhyby"]
+[ext_resource type="Texture2D" uid="uid://fqlf81qk4cqq" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/4-CUSTOM_NIGHT/SET01 (1).png" id="30_u7oiq"]
+[ext_resource type="Texture2D" uid="uid://du5k2sl26qbal" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/4-CUSTOM_NIGHT/3-CHICA.png" id="31_oglof"]
+[ext_resource type="Texture2D" uid="uid://bpqa22uaa71wg" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/4-CUSTOM_NIGHT/4-FOXY.png" id="32_lfkhf"]
+[ext_resource type="Script" path="res://chica_meter.gd" id="33_7jxu2"]
+[ext_resource type="Texture2D" uid="uid://hwfgwtq6sg8o" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/4-CUSTOM_NIGHT/READY.png" id="33_jgy32"]
+[ext_resource type="Script" path="res://foxy_meter.gd" id="35_f3kxg"]
+[ext_resource type="Script" path="res://freddy_meter.gd" id="36_8wl7h"]
+[ext_resource type="Script" path="res://Ready.gd" id="39_cp01p"]
 
 [sub_resource type="Animation" id="Animation_812lj"]
 length = 0.001
@@ -229,11 +245,19 @@ _data = {
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f2yjj"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jahjw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6p2ry"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oc8g5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0ksc5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b72uh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a07e0"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f7kl1"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_twy2p"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2iywf"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u2jrm"]
 
@@ -250,8 +274,6 @@ _data = {
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_us36v"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7el4i"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a07e0"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vpnkg"]
 
@@ -325,6 +347,36 @@ _data = {
 "RESET": SubResource("Animation_hodrc"),
 "Starting_cutscene": SubResource("Animation_x1505")
 }
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pt066"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hr1lv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y53gy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tdeau"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mtry3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j4s5p"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bm7e2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jdnqr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u5kdg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_joebc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o6g1c"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ljcnr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i73v5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hjjnf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7l05t"]
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_rb0o5")
@@ -467,24 +519,50 @@ theme_override_font_sizes/font_size = 81
 theme_override_styles/normal = SubResource("StyleBoxEmpty_f2yjj")
 text = "New Game"
 
-[node name="TextEdit2" type="TextEdit" parent="main_menu"]
-offset_left = 117.37
-offset_top = 258.49
-offset_right = 642.37
-offset_bottom = 363.49
+[node name="Button" type="Button" parent="main_menu"]
+offset_left = -475.0
+offset_top = 166.0
+offset_right = -238.0
+offset_bottom = 217.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_jahjw")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_6p2ry")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_oc8g5")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_0ksc5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_b72uh")
+script = ExtResource("19_coxgd")
+
+[node name="6th_night" type="Label" parent="main_menu/Button"]
+layout_mode = 0
+offset_right = 259.0
+offset_bottom = 69.0
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 81
+theme_override_styles/normal = SubResource("StyleBoxEmpty_f2yjj")
+text = "6th Night"
+
+[node name="lil_arrows" type="Label" parent="main_menu/Button/6th_night"]
+layout_mode = 0
+offset_left = -57.519
+offset_top = -1.263
+offset_right = -10.519
+offset_bottom = 71.737
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 81
+theme_override_styles/normal = SubResource("StyleBoxEmpty_a07e0")
+text = ">>"
+
+[node name="blip_sound" type="AudioStreamPlayer" parent="main_menu/Button/6th_night"]
+stream = ExtResource("17_blxvh")
+
+[node name="TextEdit2" type="Label" parent="main_menu"]
+offset_left = 117.0
+offset_top = 311.0
+offset_right = 642.0
+offset_bottom = 364.0
 theme_override_fonts/font = ExtResource("14_2rhw0")
 theme_override_font_sizes/font_size = 56
 theme_override_styles/normal = SubResource("StyleBoxEmpty_f7kl1")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_twy2p")
-theme_override_styles/read_only = SubResource("StyleBoxEmpty_2iywf")
-text = "Remake by cute-analyst-5809
-and a friend"
-context_menu_enabled = false
-shortcut_keys_enabled = false
-selecting_enabled = false
-deselect_on_focus_loss_enabled = false
-drag_and_drop_selection_enabled = false
-middle_mouse_paste_enabled = false
+text = "Remake by cute-analyst-5809"
 script = ExtResource("19_17al8")
 
 [node name="TextEdit" type="TextEdit" parent="main_menu"]
@@ -520,14 +598,6 @@ offset_left = -645.536
 offset_top = -109.831
 offset_right = -483.536
 offset_bottom = 342.169
-script = ExtResource("14_bpuwa")
-
-[node name="make_stuff_not_editable3" type="Button" parent="main_menu"]
-modulate = Color(1, 1, 1, 0)
-offset_left = 22.1453
-offset_top = 138.675
-offset_right = 741.145
-offset_bottom = 455.675
 script = ExtResource("14_bpuwa")
 
 [node name="make_stuff_not_editable4" type="Button" parent="main_menu"]
@@ -614,16 +684,305 @@ text = "Night 1"
 
 [node name="disable button" type="Button" parent="main_menu"]
 modulate = Color(1, 1, 1, 0)
-offset_left = -570.242
-offset_top = -48.8135
-offset_right = 637.758
-offset_bottom = 234.186
+offset_left = -570.0
+offset_top = -49.0
+offset_right = 638.0
+offset_bottom = 169.0
 script = ExtResource("14_bpuwa")
 
 [node name="cutscene" type="AnimationPlayer" parent="main_menu"]
 libraries = {
 "": SubResource("AnimationLibrary_quqxj")
 }
+
+[node name="Button2" type="Button" parent="main_menu"]
+offset_left = -475.0
+offset_top = 220.0
+offset_right = -151.0
+offset_bottom = 274.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_pt066")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_hr1lv")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_y53gy")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_tdeau")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_mtry3")
+script = ExtResource("20_j7gcf")
+
+[node name="custom_night" type="Label" parent="main_menu/Button2"]
+layout_mode = 0
+offset_top = -6.10352e-05
+offset_right = 322.0
+offset_bottom = 69.0005
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 81
+theme_override_styles/normal = SubResource("StyleBoxEmpty_f2yjj")
+text = "Custom Night"
+
+[node name="lil_arrows" type="Label" parent="main_menu/Button2/custom_night"]
+layout_mode = 0
+offset_left = -57.519
+offset_top = -1.263
+offset_right = -10.519
+offset_bottom = 71.737
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 81
+theme_override_styles/normal = SubResource("StyleBoxEmpty_a07e0")
+text = ">>"
+
+[node name="blip_sound" type="AudioStreamPlayer" parent="main_menu/Button2/custom_night"]
+stream = ExtResource("17_blxvh")
+
+[node name="black_screen" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(576.5, 324.5)
+scale = Vector2(2.8803, 2.80952)
+texture = ExtResource("3_2yhue")
+script = ExtResource("26_2sbrn")
+
+[node name="freddy" type="Sprite2D" parent="."]
+position = Vector2(199.465, 271.295)
+scale = Vector2(0.999, 0.975)
+texture = ExtResource("27_dpu8j")
+script = ExtResource("28_4u6tf")
+
+[node name="bonnie" type="Sprite2D" parent="freddy"]
+position = Vector2(253.228, 0)
+texture = ExtResource("28_lsupw")
+
+[node name="Bonnie" type="Label" parent="freddy/bonnie"]
+offset_left = -86.828
+offset_top = -174.0
+offset_right = 75.172
+offset_bottom = -112.0
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 76
+text = "Bonnie"
+
+[node name="meter" type="Label" parent="freddy/bonnie"]
+offset_left = -19.075
+offset_top = 172.135
+offset_right = 56.925
+offset_bottom = 259.135
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 106
+text = "0"
+script = ExtResource("29_xhyby")
+
+[node name="Right_arrow" type="Button" parent="freddy/bonnie/meter"]
+layout_mode = 0
+offset_left = 84.075
+offset_top = 6.94998
+offset_right = 118.075
+offset_bottom = 58.95
+theme_override_styles/normal = SubResource("StyleBoxEmpty_j4s5p")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_bm7e2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_jdnqr")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_u5kdg")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_joebc")
+icon = ExtResource("29_us4yg")
+
+[node name="left_arrow" type="Button" parent="freddy/bonnie/meter/Right_arrow"]
+layout_mode = 0
+offset_left = -166.6
+offset_right = -132.6
+offset_bottom = 52.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_j4s5p")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_bm7e2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_jdnqr")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_u5kdg")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_joebc")
+icon = ExtResource("30_u7oiq")
+
+[node name="blip_sound2" type="AudioStreamPlayer" parent="freddy/bonnie/meter"]
+stream = ExtResource("17_blxvh")
+
+[node name="chica" type="Sprite2D" parent="freddy"]
+position = Vector2(508.238, 0)
+texture = ExtResource("31_oglof")
+
+[node name="chica" type="Label" parent="freddy/chica"]
+offset_left = -66.978
+offset_top = -174.0
+offset_right = 95.022
+offset_bottom = -112.0
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 76
+text = "Chica"
+
+[node name="meter" type="Label" parent="freddy/chica"]
+offset_left = -12.0401
+offset_top = 172.135
+offset_right = 63.9599
+offset_bottom = 259.135
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 106
+text = "0"
+script = ExtResource("33_7jxu2")
+
+[node name="Right_arrow" type="Button" parent="freddy/chica/meter"]
+layout_mode = 0
+offset_left = 84.075
+offset_top = 6.94998
+offset_right = 118.075
+offset_bottom = 58.95
+theme_override_styles/normal = SubResource("StyleBoxEmpty_j4s5p")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_bm7e2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_jdnqr")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_u5kdg")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_joebc")
+icon = ExtResource("29_us4yg")
+
+[node name="left_arrow" type="Button" parent="freddy/chica/meter/Right_arrow"]
+layout_mode = 0
+offset_left = -174.685
+offset_right = -140.685
+offset_bottom = 52.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_j4s5p")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_bm7e2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_jdnqr")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_u5kdg")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_joebc")
+icon = ExtResource("30_u7oiq")
+
+[node name="blip_sound2" type="AudioStreamPlayer" parent="freddy/chica/meter"]
+stream = ExtResource("17_blxvh")
+
+[node name="foxy" type="Sprite2D" parent="freddy"]
+position = Vector2(765.045, 0)
+texture = ExtResource("32_lfkhf")
+
+[node name="foxy" type="Label" parent="freddy/foxy"]
+offset_left = -46.64
+offset_top = -174.0
+offset_right = 115.36
+offset_bottom = -112.0
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 76
+text = "Foxy"
+
+[node name="meter" type="Label" parent="freddy/foxy"]
+offset_left = -9.522
+offset_top = 172.135
+offset_right = 66.478
+offset_bottom = 259.135
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 106
+text = "0"
+script = ExtResource("35_f3kxg")
+
+[node name="Right_arrow" type="Button" parent="freddy/foxy/meter"]
+layout_mode = 0
+offset_left = 84.075
+offset_top = 6.94998
+offset_right = 118.075
+offset_bottom = 58.95
+theme_override_styles/normal = SubResource("StyleBoxEmpty_j4s5p")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_bm7e2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_jdnqr")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_u5kdg")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_joebc")
+icon = ExtResource("29_us4yg")
+
+[node name="left_arrow" type="Button" parent="freddy/foxy/meter/Right_arrow"]
+layout_mode = 0
+offset_left = -174.685
+offset_right = -140.685
+offset_bottom = 52.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_j4s5p")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_bm7e2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_jdnqr")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_u5kdg")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_joebc")
+icon = ExtResource("30_u7oiq")
+
+[node name="blip_sound2" type="AudioStreamPlayer" parent="freddy/foxy/meter"]
+stream = ExtResource("17_blxvh")
+
+[node name="Freddy" type="Label" parent="freddy"]
+offset_left = -85.0
+offset_top = -174.0
+offset_right = 66.0
+offset_bottom = -113.0
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 76
+text = "Freddy"
+
+[node name="A_I_Level" type="Label" parent="freddy"]
+offset_left = -106.0
+offset_top = 123.0
+offset_right = 877.0
+offset_bottom = 185.0
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 76
+text = "A.I. Level    A.I. Level    A.I. Level    A.I. Level"
+
+[node name="Customize_night" type="Label" parent="freddy"]
+offset_left = 191.315
+offset_top = -259.985
+offset_right = 563.315
+offset_bottom = -197.985
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 76
+text = "Customize Night"
+
+[node name="meter" type="Label" parent="freddy"]
+offset_left = -15.3218
+offset_top = 172.135
+offset_right = 60.6782
+offset_bottom = 259.135
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 106
+text = "0"
+script = ExtResource("36_8wl7h")
+
+[node name="Right_arrow" type="Button" parent="freddy/meter"]
+layout_mode = 0
+offset_left = 84.075
+offset_top = 6.94998
+offset_right = 118.075
+offset_bottom = 58.95
+theme_override_styles/normal = SubResource("StyleBoxEmpty_j4s5p")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_bm7e2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_jdnqr")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_u5kdg")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_joebc")
+icon = ExtResource("29_us4yg")
+
+[node name="left_arrow" type="Button" parent="freddy/meter/Right_arrow"]
+layout_mode = 0
+offset_left = -174.685
+offset_right = -140.685
+offset_bottom = 52.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_j4s5p")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_bm7e2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_jdnqr")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_u5kdg")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_joebc")
+icon = ExtResource("30_u7oiq")
+
+[node name="blip_sound2" type="AudioStreamPlayer" parent="freddy/meter"]
+stream = ExtResource("17_blxvh")
+
+[node name="Ready" type="Button" parent="freddy"]
+offset_left = 728.263
+offset_top = 288.928
+offset_right = 922.263
+offset_bottom = 354.928
+theme_override_styles/normal = SubResource("StyleBoxEmpty_o6g1c")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ljcnr")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_i73v5")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_hjjnf")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7l05t")
+icon = ExtResource("33_jgy32")
+script = ExtResource("39_cp01p")
+
+[node name="Tips_n_stuff" type="Label" parent="freddy"]
+offset_left = -108.0
+offset_top = 320.37
+offset_right = 735.0
+offset_bottom = 379.37
+theme_override_fonts/font = ExtResource("14_2rhw0")
+theme_override_font_sizes/font_size = 46
+text = "( 0 - 2 ) Easy   ( 3 - 6) Med   ( 7 - 12 ) Hard  ( 13 - 20)Extreme"
 
 [node name="Screenshot2023-03-24161018" type="Sprite2D" parent="."]
 position = Vector2(576.5, 324.5)
@@ -641,9 +1000,41 @@ texture = ExtResource("3_31t2f")
 [connection signal="timeout" from="main_menu/animated_bar/second_timer" to="main_menu/animated_bar" method="_on_second_timer_timeout"]
 [connection signal="timeout" from="main_menu/static/last_timer" to="main_menu/static" method="_on_timer_timeout"]
 [connection signal="timeout" from="main_menu/static/second_last_timer" to="main_menu/static" method="_on_second_last_timer_timeout"]
+[connection signal="pressed" from="main_menu/Button" to="Starting_animation" method="_on_button_pressed"]
+[connection signal="pressed" from="main_menu/Button" to="main_menu" method="_on_button_pressed"]
 [connection signal="pressed" from="main_menu/New_game_button" to="Starting_animation" method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="main_menu/New_game_button" to="main_menu" method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="main_menu/New_game_button" to="main_menu/cutscene" method="_on_new_game_button_pressed"]
 [connection signal="reset_game" from="main_menu/New_game_button" to="." method="_on_new_game_button_reset_game"]
 [connection signal="pressed" from="main_menu/New_game_button/Continue_button" to="Starting_animation" method="_on_continue_button_pressed"]
 [connection signal="pressed" from="main_menu/New_game_button/Continue_button" to="main_menu" method="_on_continue_button_pressed"]
+[connection signal="pressed" from="main_menu/Button2" to="black_screen" method="_on_button_2_pressed"]
+[connection signal="pressed" from="main_menu/Button2" to="freddy" method="_on_button_2_pressed"]
+[connection signal="disable" from="black_screen" to="main_menu/Button" method="_on_black_screen_disable"]
+[connection signal="disable" from="black_screen" to="main_menu/New_game_button" method="_on_black_screen_disable"]
+[connection signal="disable" from="black_screen" to="main_menu/New_game_button/Continue_button" method="_on_black_screen_disable"]
+[connection signal="disable" from="black_screen" to="main_menu/Button2" method="_on_black_screen_disable"]
+[connection signal="disable" from="black_screen" to="freddy/bonnie/meter" method="_on_black_screen_disable"]
+[connection signal="disable" from="black_screen" to="freddy/chica/meter" method="_on_black_screen_disable"]
+[connection signal="disable" from="black_screen" to="freddy/foxy/meter" method="_on_black_screen_disable"]
+[connection signal="disable" from="black_screen" to="freddy/meter" method="_on_black_screen_disable"]
+[connection signal="disable" from="black_screen" to="freddy/Ready" method="_on_black_screen_disable"]
+[connection signal="enable" from="black_screen" to="main_menu/Button" method="_on_black_screen_enable"]
+[connection signal="enable" from="black_screen" to="main_menu/New_game_button" method="_on_black_screen_enable"]
+[connection signal="enable" from="black_screen" to="main_menu/New_game_button/Continue_button" method="_on_black_screen_enable"]
+[connection signal="enable" from="black_screen" to="main_menu/Button2" method="_on_black_screen_enable"]
+[connection signal="enable" from="black_screen" to="freddy" method="_on_black_screen_enable"]
+[connection signal="enable" from="black_screen" to="freddy/bonnie/meter" method="_on_black_screen_enable"]
+[connection signal="enable" from="black_screen" to="freddy/chica/meter" method="_on_black_screen_enable"]
+[connection signal="enable" from="black_screen" to="freddy/foxy/meter" method="_on_black_screen_enable"]
+[connection signal="enable" from="black_screen" to="freddy/meter" method="_on_black_screen_enable"]
+[connection signal="enable" from="black_screen" to="freddy/Ready" method="_on_black_screen_enable"]
+[connection signal="pressed" from="freddy/bonnie/meter/Right_arrow" to="freddy/bonnie/meter" method="_on_right_arrow_pressed"]
+[connection signal="pressed" from="freddy/bonnie/meter/Right_arrow/left_arrow" to="freddy/bonnie/meter" method="_on_left_arrow_pressed"]
+[connection signal="pressed" from="freddy/chica/meter/Right_arrow" to="freddy/chica/meter" method="_on_right_arrow_pressed"]
+[connection signal="pressed" from="freddy/chica/meter/Right_arrow/left_arrow" to="freddy/chica/meter" method="_on_left_arrow_pressed"]
+[connection signal="pressed" from="freddy/foxy/meter/Right_arrow" to="freddy/foxy/meter" method="_on_right_arrow_pressed"]
+[connection signal="pressed" from="freddy/foxy/meter/Right_arrow/left_arrow" to="freddy/foxy/meter" method="_on_left_arrow_pressed"]
+[connection signal="pressed" from="freddy/meter/Right_arrow" to="freddy/meter" method="_on_right_arrow_pressed"]
+[connection signal="pressed" from="freddy/meter/Right_arrow/left_arrow" to="freddy/meter" method="_on_left_arrow_pressed"]
+[connection signal="pressed" from="freddy/Ready" to="freddy/meter" method="_on_ready_pressed"]

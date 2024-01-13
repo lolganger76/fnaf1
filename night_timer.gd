@@ -1,5 +1,6 @@
 extends Label
 
+signal flash_on()
 signal lock_door()
 var bonnie_position = RandomNumberGenerator.new()
 var bonnie_movement_opp = RandomNumberGenerator.new()
@@ -18,6 +19,8 @@ var check = true
 var check2 = true
 var hey = -1
 var check3 = true
+var foxi = RandomNumberGenerator.new()
+var lip = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -34,6 +37,14 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	var pause = foxi.randf_range(0.83, 16.67)
+	if AllGlobalValues.camera_off == true && lip == true:
+		lip = false
+	if lip == false && AllGlobalValues.camera_off == false:
+		$foxy.set_paused(true)
+		await get_tree().create_timer(pause).timeout
+		lip = true
+		$foxy.set_paused(false)
 	if 0 > AllGlobalValues.bonnie_phase:
 		AllGlobalValues.bonnie_phase = 0
 	if AllGlobalValues.bonnie_phase > 7:
@@ -109,15 +120,16 @@ func _on_control_2_death_static():
 
 
 func _on_bonnie_timeout():
-	print(AllGlobalValues.bonnie_phase)
 	var number = movement_opp.randi_range(0, 20)
 	var pos = bonnie_position.randi_range(0, 5)
 	var heyu = where.randi_range(1, 3)
 	if AllGlobalValues.bonnie_phase == 0 && AllGlobalValues.bonnie_level >= number:
+		emit_signal("flash_on")
 		print("reset")
 		AllGlobalValues.bonnie_phase += heyu
 		return
 	if AllGlobalValues.bonnie_level >= number && check2 == true && AllGlobalValues.bonnie_phase >= 1 && AllGlobalValues.bonnie_phase <= 6:
+		emit_signal("flash_on")
 		if pos <= 4:
 			print("forward")
 			AllGlobalValues.bonnie_phase += heyu
@@ -126,13 +138,15 @@ func _on_bonnie_timeout():
 			AllGlobalValues.bonnie_phase -= heyu
 			return
 	if AllGlobalValues.bonnie_phase >= 7 && check3 == true:
+		emit_signal("flash_on")
 		print("in office")
 		check3 = false
 		return
 	if AllGlobalValues.bonnie_level >= number && check3 == false && AllGlobalValues.is_left_door_on == true:
 		if pos <= 4:
+			emit_signal("flash_on")
 			print("backward")
-			AllGlobalValues.bonnie_phase -= heyu
+			AllGlobalValues.bonnie_phase = 0
 			check3 = true
 		if pos == 5:
 			print("stay")

@@ -199,3 +199,15 @@ func _on_cam_4a_hi():
 		$bar.start()
 	else:
 		$bar.set_paused(false)
+
+
+func _on_stage_flash():
+	if $bar.paused == false:
+		check2 = false
+		check1 = false
+		check = false
+		check3 = false
+		check4 = false
+		$bar.start()
+	else:
+		$bar.set_paused(false)

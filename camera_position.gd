@@ -372,5 +372,5 @@ func _on_control_2_death_static():
 	AllGlobalValues.chica_phase = 0
 	AllGlobalValues.foxy_level = 0
 	AllGlobalValues.freddy_level = 0
-	AllGlobalValues.bonnie_level = 20
+	AllGlobalValues.bonnie_level = 0
 	AllGlobalValues.chica_level = 0

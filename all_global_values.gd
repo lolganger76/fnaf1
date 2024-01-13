@@ -1,5 +1,6 @@
 extends Node
 
+var camera_flash = false
 var night_timer = 0
 var static_part = false
 var music_box_complete = false
@@ -18,13 +19,13 @@ var is_night_1_complete = false
 var is_night_2_complete = false
 var is_night_3_complete = false
 var is_night_4_complete = false
-var is_game_complete = false
-var custom_night = false
+var is_game_complete = true
+var custom_night = true
 var camera_off = false
 var foxy_level = 0
 var freddy_level = 0
 var chica_level = 0
-var bonnie_level = 20
+var bonnie_level = 0
 var foxy_phase = 0
 var freddy_phase = 0
 var chica_phase = 0
