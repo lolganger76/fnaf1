@@ -116,4 +116,5 @@ func _on_continue_button_pressed():
 
 
 func _on_button_pressed():
+	$New_game_button/blip_sound.play()
 	get_tree().change_scene_to_file("res://office.tscn")
