@@ -631,6 +631,10 @@ libraries = {
 }
 speed_scale = 3.5
 
+[node name="foxy_timah" type="Timer" parent="Control2"]
+wait_time = 25.0
+autostart = true
+
 [node name="amount_of_power_remaining" type="Label" parent="."]
 offset_left = -402.12
 offset_top = 267.239
@@ -798,6 +802,7 @@ stream = ExtResource("56_e1303")
 [connection signal="timeout" from="Control2/Control/final_segment" to="Control2/Control" method="_on_final_segment_timeout"]
 [connection signal="timeout" from="Control2/Control/static2" to="Control2/Control" method="_on_static_2_timeout"]
 [connection signal="timeout" from="Control2/Control/activate_animation" to="Control2/Control" method="_on_activate_animation_timeout"]
+[connection signal="timeout" from="Control2/foxy_timah" to="Control2" method="_on_foxy_timah_timeout"]
 [connection signal="triggered" from="amount_of_power_remaining/camera_flip_prompt" to="Control2/Control/main_office/left_door/button_panel_left" method="_on_camera_flip_prompt_triggered"]
 [connection signal="triggered" from="amount_of_power_remaining/camera_flip_prompt" to="Control2/Control/main_office/right_door/button_panel_right" method="_on_camera_flip_prompt_triggered"]
 [connection signal="triggered" from="amount_of_power_remaining/camera_flip_prompt" to="Control2/Control/camera_animation" method="_on_camera_flip_prompt_triggered"]

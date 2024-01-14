@@ -738,6 +738,9 @@ scale = Vector2(2.8803, 2.80952)
 texture = ExtResource("3_2yhue")
 script = ExtResource("26_2sbrn")
 
+[node name="blip_sound2" type="AudioStreamPlayer" parent="black_screen"]
+stream = ExtResource("17_blxvh")
+
 [node name="freddy" type="Sprite2D" parent="."]
 position = Vector2(199.465, 271.295)
 scale = Vector2(0.999, 0.975)

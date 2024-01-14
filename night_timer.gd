@@ -21,6 +21,8 @@ var hey = -1
 var check3 = true
 var foxi = RandomNumberGenerator.new()
 var lip = true
+var bleh = true
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -38,12 +40,16 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	var pause = foxi.randf_range(0.83, 16.67)
+	if lip == true:
+		bleh = true
 	if AllGlobalValues.camera_off == true && lip == true:
 		lip = false
-	if lip == false && AllGlobalValues.camera_off == false:
+	if lip == false && AllGlobalValues.camera_off == false && bleh == true:
+		bleh = false
 		$foxy.set_paused(true)
 		await get_tree().create_timer(pause).timeout
 		lip = true
+		print("worked")
 		$foxy.set_paused(false)
 	if 0 > AllGlobalValues.bonnie_phase:
 		AllGlobalValues.bonnie_phase = 0
@@ -97,6 +103,7 @@ func _on_control_time_over():
 
 
 func _on_foxy_timeout():
+	print("timer_done")
 	var number = movement_opp.randi_range(0, 20)
 	if AllGlobalValues.foxy_level >= number && check == true && 2 >= AllGlobalValues.foxy_phase:
 		AllGlobalValues.foxy_phase += 1

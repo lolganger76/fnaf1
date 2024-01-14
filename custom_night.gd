@@ -3,19 +3,23 @@ extends Button
 var game_on = AllGlobalValues.is_game_started
 var check = false
 var check2 = true
+var check3 = false
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	check3 = false
+	self.disabled = true
 	if AllGlobalValues.custom_night == false:
 		self.set_visible(false)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	if game_on == false && AllGlobalValues.custom_night == true:
-		await get_tree().create_timer(5).timeout
-		self.set_visible(true)
+	await get_tree().create_timer(5).timeout
+	check3 = true
+	self.disabled = false
+	self.set_visible(true)
 	if self.is_hovered() == true && check == false && game_on == false:
 		$custom_night/lil_arrows.modulate = Color(1, 1, 1, 1)
 		$custom_night/blip_sound.play()

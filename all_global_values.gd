@@ -1,5 +1,8 @@
 extends Node
 
+
+var foxy_check2 = false
+var check = false
 var camera_flash = false
 var night_timer = 0
 var static_part = false

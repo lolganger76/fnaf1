@@ -308,6 +308,10 @@ autostart = true
 [node name="Timer3" type="Timer" parent="1-stage2"]
 autostart = true
 
+[node name="Timer4" type="Timer" parent="1-stage2"]
+wait_time = 0.001
+autostart = true
+
 [node name="white_bars" type="Sprite2D" parent="."]
 position = Vector2(541.569, 320.675)
 scale = Vector2(0.744485, 1)

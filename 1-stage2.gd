@@ -1,5 +1,7 @@
 extends Sprite2D
 
+var check3 = true
+var check2 = true
 var nope = true
 var na = false
 var frames = 1
@@ -37,13 +39,20 @@ func _on_where_camera_is_west_hall():
 		self.modulate = Color(1, 1, 1, 1)
 	if self.texture == tex:
 		self.modulate = Color(1, 1, 1, 0)
-	if AllGlobalValues.foxy_phase == 3:
+	if $foxy_running.is_playing():
+			if AllGlobalValues.check == true:
+				na = false
+				AllGlobalValues.check = false
+	if AllGlobalValues.foxy_phase == 3 && check2 == true && check3 == true:
+		check3 = false
 		AllGlobalValues.foxy_check = true
+		AllGlobalValues.check = false
 		na = true
-		self.modulate = Color(1, 1, 1, 1)
 		$foxy_running.play("foxy_run")
-		await get_tree().create_timer(2.57).timeout
-		self.modulate = Color(1, 1, 1, 0)
+		if $foxy_running.is_playing() == false:
+			check3 = true
+			self.modulate = Color(1, 1, 1, 0)
+
 
 
 func _on_stage_make_vanish():
