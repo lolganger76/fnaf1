@@ -24,6 +24,7 @@ AllGlobalValues="*res://all_global_values.gd"
 
 [display]
 
+window/size/mode=1
 window/size/resizable=false
 window/size/window_width_override=1152
 window/size/window_height_override=648
