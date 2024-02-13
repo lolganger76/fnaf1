@@ -107,3 +107,10 @@ func _on_camera_flip_prompt_triggered():
 	else:
 		$open_right_lights.button_pressed = false
 		panel_color.set_texture(lights_off)
+
+
+func _on_right_light_on_disablesa():
+	var hi = true
+	while hi == true:
+		await get_tree().create_timer(0.01).timeout
+		panel_color.set_texture(door_off)

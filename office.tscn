@@ -1,4 +1,4 @@
-[gd_scene load_steps=124 format=3 uid="uid://u4es3pf1m2e7"]
+[gd_scene load_steps=130 format=3 uid="uid://u4es3pf1m2e7"]
 
 [ext_resource type="Shader" path="res://office.gdshader" id="1_0cjqu"]
 [ext_resource type="Script" path="res://Control2.gd" id="1_mwhnf"]
@@ -77,6 +77,7 @@
 [ext_resource type="Script" path="res://lock.gd" id="47_wrv2i"]
 [ext_resource type="Texture2D" uid="uid://4b86hqj85e4h" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/7-NIGHT_LOADING/MUTE_CALL_BUTTON.png" id="50_3ju1h"]
 [ext_resource type="Script" path="res://mute_call.gd" id="51_f1stm"]
+[ext_resource type="Script" path="res://Buttsy.gd" id="51_hox54"]
 [ext_resource type="AudioStream" uid="uid://dnlkuq17mx7dc" path="res://sounds/FNaF 1 Audio/voiceover1c.wav" id="52_ot8iw"]
 [ext_resource type="AudioStream" uid="uid://wtixnng7llg5" path="res://sounds/FNaF 1 Audio/voiceover2a.wav" id="53_wmx4i"]
 [ext_resource type="AudioStream" uid="uid://7i2kg4j5ikpq" path="res://sounds/FNaF 1 Audio/voiceover3.wav" id="54_f0vi1"]
@@ -217,6 +218,16 @@ _data = {
 "RESET": SubResource("Animation_kumpw"),
 "fan_spin": SubResource("Animation_bwmla")
 }
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_26vcs"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rn3ie"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_spdv8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_43ftr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_teg4v"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_upls2"]
 shader = ExtResource("1_0cjqu")
@@ -509,6 +520,22 @@ toggle_mode = true
 [node name="door_sound2" type="AudioStreamPlayer" parent="Control2/Control/main_office/right_door"]
 stream = ExtResource("9_ib4l4")
 
+[node name="Buttsy" type="Button" parent="Control2/Control/main_office/right_door"]
+offset_left = 78.4341
+offset_top = -66.999
+offset_right = 149.559
+offset_bottom = 103.231
+scale = Vector2(1, 1.02)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_26vcs")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_rn3ie")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_spdv8")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_43ftr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_teg4v")
+script = ExtResource("51_hox54")
+
+[node name="locked" type="AudioStreamPlayer" parent="Control2/Control/main_office/right_door/Buttsy"]
+stream = ExtResource("45_aj51x")
+
 [node name="panorama_filter" type="Sprite2D" parent="Control2/Control/main_office"]
 material = SubResource("ShaderMaterial_upls2")
 texture = ExtResource("1_vn400")
@@ -710,6 +737,10 @@ autostart = true
 wait_time = 4.97
 autostart = true
 
+[node name="chica" type="Timer" parent="night_timer"]
+wait_time = 4.98
+autostart = true
+
 [node name="night_counter" type="Label" parent="."]
 offset_left = 415.0
 offset_top = -298.0
@@ -775,6 +806,7 @@ stream = ExtResource("56_e1303")
 [connection signal="toggled" from="Control2/Control/main_office/left_door/button_panel_left/close_left_door" to="Control2/Control/main_office/left_door/button_panel_left" method="_on_close_left_door_toggled"]
 [connection signal="toggled" from="Control2/Control/main_office/left_door/button_panel_left/open_left_lights" to="Control2/Control/main_office/left_light_on" method="_on_open_left_lights_toggled"]
 [connection signal="toggled" from="Control2/Control/main_office/left_door/button_panel_left/open_left_lights" to="Control2/Control/main_office/left_door/button_panel_left" method="_on_open_left_lights_toggled"]
+[connection signal="disablesa" from="Control2/Control/main_office/right_light_on" to="Control2/Control/main_office/right_door/button_panel_right" method="_on_right_light_on_disablesa"]
 [connection signal="right_light_off" from="Control2/Control/main_office/right_light_on" to="amount_of_power_remaining/usage_bar" method="_on_right_light_on_right_light_off"]
 [connection signal="right_light_on" from="Control2/Control/main_office/right_light_on" to="amount_of_power_remaining/usage_bar" method="_on_right_light_on_right_light_on"]
 [connection signal="timeout" from="Control2/Control/main_office/right_light_on/right_light_timer" to="Control2/Control/main_office/right_light_on" method="_on_right_light_timer_timeout"]
@@ -813,10 +845,12 @@ stream = ExtResource("56_e1303")
 [connection signal="triggered2" from="amount_of_power_remaining/camera_flip_prompt" to="night_timer" method="_on_camera_flip_prompt_triggered_2"]
 [connection signal="timeout" from="amount_of_power_remaining/power_timer" to="amount_of_power_remaining" method="_on_power_timer_timeout"]
 [connection signal="flash_on" from="night_timer" to="Control2" method="_on_night_timer_flash_on"]
+[connection signal="in_office" from="night_timer" to="Control2/Control/main_office/right_light_on" method="_on_night_timer_in_office"]
 [connection signal="lock_door" from="night_timer" to="Control2/Control/main_office/left_door" method="_on_night_timer_lock_door"]
 [connection signal="lock_door" from="night_timer" to="Control2/Control/main_office/left_door/lock" method="_on_night_timer_lock_door"]
 [connection signal="night_over" from="night_timer" to="night_counter" method="_on_night_timer_night_over"]
 [connection signal="timeout" from="night_timer/night" to="night_timer" method="_on_night_timeout"]
 [connection signal="timeout" from="night_timer/foxy" to="night_timer" method="_on_foxy_timeout"]
 [connection signal="timeout" from="night_timer/bonnie" to="night_timer" method="_on_bonnie_timeout"]
+[connection signal="timeout" from="night_timer/chica" to="night_timer" method="_on_chica_timeout"]
 [connection signal="timeout" from="night_counter/contu" to="night_counter" method="_on_contu_timeout"]

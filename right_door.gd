@@ -64,39 +64,41 @@ func _process(delta):
 		door_animation.set_texture(door1)
 
 func door_close(): #this is the door closing animation
-	AllGlobalValues.is_right_door_on = true
-	emit_signal("right_door_on")
-	await get_tree().create_timer(wait_time).timeout
-	door_animation.set_texture(door1)
-	await get_tree().create_timer(wait_time).timeout
-	door_animation.set_texture(door2)
-	await get_tree().create_timer(wait_time).timeout
-	door_animation.set_texture(door3)
-	await get_tree().create_timer(wait_time).timeout
-	door_animation.set_texture(door4)
-	await get_tree().create_timer(wait_time).timeout
-	door_animation.set_texture(door5)
-	await get_tree().create_timer(wait_time).timeout
-	door_animation.set_texture(door6)
-	await get_tree().create_timer(wait_time).timeout
-	door_animation.set_texture(door7)
-	await get_tree().create_timer(wait_time).timeout
-	door_animation.set_texture(door8)
-	await get_tree().create_timer(wait_time).timeout
-	door_animation.set_texture(door9)
-	await get_tree().create_timer(wait_time).timeout
-	door_animation.set_texture(door10)
-	await get_tree().create_timer(wait_time).timeout
-	door_animation.set_texture(door11)
-	await get_tree().create_timer(wait_time).timeout
-	door_animation.set_texture(door12)
-	await get_tree().create_timer(wait_time).timeout
-	door_animation.set_texture(door13)
-	await get_tree().create_timer(wait_time).timeout
-	door_animation.set_texture(door14)
-	is_anim_done = false
+	if AllGlobalValues.chica_phase != 8:
+		AllGlobalValues.is_right_door_on = true
+		emit_signal("right_door_on")
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door1)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door2)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door3)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door4)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door5)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door6)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door7)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door8)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door9)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door10)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door11)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door12)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door13)
+		await get_tree().create_timer(wait_time).timeout
+		door_animation.set_texture(door14)
+		is_anim_done = false
 
 func door_open(): #this is the door opening animation
+	if AllGlobalValues.chica_phase != 8:
 		emit_signal("right_door_off")
 		door_animation.set_texture(door13)
 		await get_tree().create_timer(wait_time).timeout
@@ -126,20 +128,21 @@ func door_open(): #this is the door opening animation
 		is_anim_done = true
 
 func _on_close_right_door_toggled(button_pressed): #activates the animation when door button is pressed and forces you to wait until the animations are done before being able to click the door button again
-	if button_pressed == true && is_anim_done == true:
-		check = false	
-		$door_sound2.play()
-		$button_panel_right/close_right_door.disabled = true
-		door_close()
-		await door_close()
-		$button_panel_right/close_right_door.disabled = false
-	if button_pressed == false && is_anim_done == false:
-		check = true
-		$door_sound2.play()
-		$button_panel_right/close_right_door.disabled = true
-		door_open()
-		await door_open()
-		$button_panel_right/close_right_door.disabled = false
+	if AllGlobalValues.chica_phase != 8:
+		if button_pressed == true && is_anim_done == true:
+			check = false	
+			$door_sound2.play()
+			$button_panel_right/close_right_door.disabled = true
+			door_close()
+			await door_close()
+			$button_panel_right/close_right_door.disabled = false
+		if button_pressed == false && is_anim_done == false:
+			check = true
+			$door_sound2.play()
+			$button_panel_right/close_right_door.disabled = true
+			door_open()
+			await door_open()
+			$button_panel_right/close_right_door.disabled = false
 
 
 

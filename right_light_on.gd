@@ -1,11 +1,16 @@
 extends Sprite2D
 signal right_light_on()
 signal right_light_off()
+signal disablesa()
+
 
 var pressed = false
 
+var chica = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/1-OFFICE_CHICA.png")
+var default = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/RIGHT_LIGHT.png")
 
 var randomnumber = RandomNumberGenerator.new()
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -17,7 +22,15 @@ func _process(delta):
 	pass
 
 
-func _on_right_light_timer_timeout(): #the logic behind the lights is that there is an image of the lights being on that it on top of the office sprite and all it does is just make visible when lights are on and invisible when lights are off and thats basically what this code does
+func _on_right_light_timer_timeout():
+	 
+	if AllGlobalValues.chica_phase == 8:
+		AllGlobalValues.is_right_door_on = false
+		AllGlobalValues.is_right_light_on = false
+		AllGlobalValues.is_right_light_on2 = false
+		emit_signal("disablesa")
+	if AllGlobalValues.chica_phase < 6:
+		self.set_texture(default)
 	if AllGlobalValues.is_right_light_on2 == true && AllGlobalValues.full > 0:
 		emit_signal("right_light_on")
 		var chosen_number = randomnumber.randf_range(0.03, 0.1)
@@ -46,3 +59,7 @@ func _on_open_right_lights_toggled(button_pressed): #checks if other light is on
 
 
 		
+
+
+func _on_night_timer_in_office():
+	self.set_texture(chica)

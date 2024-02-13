@@ -1,5 +1,9 @@
 extends Label
 
+
+signal lock_chica()
+signal locked()
+signal in_office()
 signal flash_on()
 signal lock_door()
 var bonnie_position = RandomNumberGenerator.new()
@@ -22,6 +26,9 @@ var check3 = true
 var foxi = RandomNumberGenerator.new()
 var lip = true
 var bleh = true
+var chica = RandomNumberGenerator.new()
+var chealy = true
+
 
 
 # Called when the node enters the scene tree for the first time.
@@ -160,3 +167,28 @@ func _on_bonnie_timeout():
 			AllGlobalValues.bonnie_phase -= 0
 	if AllGlobalValues.bonnie_level >= number && check3 == false && AllGlobalValues.is_left_door_on == false:
 		emit_signal("lock_door")
+
+
+func _on_chica_timeout():
+	print(AllGlobalValues.chica_phase)
+	var chica_number = chica.randi_range(0, 20)
+	if AllGlobalValues.chica_phase <= 5 && AllGlobalValues.chica_level >= chica_number:
+		AllGlobalValues.chica_phase += 1
+		print("chica_moves")
+		return
+	if AllGlobalValues.chica_phase == 6 && chealy == true:
+		emit_signal("in_office")
+		chealy = false
+		return
+	if AllGlobalValues.chica_level >= chica_number && AllGlobalValues.chica_phase == 6 && chealy == false && AllGlobalValues.is_right_door_on == true:
+		AllGlobalValues.chica_phase = 0
+		return
+	if AllGlobalValues.chica_level >= chica_number && AllGlobalValues.chica_phase == 6 && chealy == false && AllGlobalValues.is_right_door_on == false:
+		AllGlobalValues.chica_phase = 8
+		emit_signal("lock_chica")
+		return
+		
+		
+		
+		
+		
