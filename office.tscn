@@ -601,7 +601,7 @@ libraries = {
 speed_scale = 3.5
 
 [node name="chica_kill_counter" type="Timer" parent="Control2/Control/main_office/right_door"]
-wait_time = 5.0
+wait_time = 30.0
 
 [node name="panorama_filter" type="Sprite2D" parent="Control2/Control/main_office"]
 material = SubResource("ShaderMaterial_upls2")
