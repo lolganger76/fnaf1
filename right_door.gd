@@ -2,11 +2,13 @@ extends Sprite2D
 signal right_door_on()
 signal right_door_off()
 signal jumpscare()
+signal finally()
 
 var check = false
 var check2 = false
 var you_ded = false
 var you_ded_prep = false
+var hehe = false
 
 var is_anim_done = true
 var wait_time = 0.03 #this is just to prevent having to edit every single thing if the time was too low or too high
@@ -38,7 +40,17 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if AllGlobalValues.chica_phase >= 6 && AllGlobalValues.camera_off == true && hehe == false:
+		$chica_kill_counter.start()
+		$chica_kill_counter.set_paused(false)
+		hehe = true
+	if AllGlobalValues.chica_phase >= 6 && AllGlobalValues.camera_off == false && hehe == true:
+		$chica_kill_counter.set_paused(true)
+	if AllGlobalValues.chica_phase >= 6 && AllGlobalValues.camera_off == true && hehe == true:
+		$chica_kill_counter.set_paused(false)
 	if AllGlobalValues.chica_phase < 6:
+		$chica_kill_counter.start()
+		$chica_kill_counter.set_paused(true)
 		you_ded = false
 		you_ded_prep = false
 	if AllGlobalValues.is_right_light_on2 == false && you_ded_prep == false && AllGlobalValues.camera_off == true && you_ded == false && AllGlobalValues.chica_phase >= 6:
@@ -52,6 +64,8 @@ func _process(delta):
 	if AllGlobalValues.full > 0 && check2 == false && you_ded == true && AllGlobalValues.chica_phase >= 6 && door_animation.texture == door1 && AllGlobalValues.camera_off == true || AllGlobalValues.full > 0 && you_ded == true && check2 == false && AllGlobalValues.chica_phase >= 6 && door_animation.texture == der && AllGlobalValues.camera_off == true:
 		check2 = true
 	if check2 == true && AllGlobalValues.camera_off == false:
+		$chica_kill_counter.start()
+		$chica_kill_counter.set_paused(true)
 		emit_signal("jumpscare")
 	if AllGlobalValues.full == 0 && door_animation.texture == door14:
 		AllGlobalValues.is_right_door_on = false
@@ -167,3 +181,12 @@ func _on_close_right_door_toggled(button_pressed): #activates the animation when
 
 
 
+
+
+
+
+
+func _on_chica_kill_counter_timeout():
+	you_ded = true
+	check2 = true
+	emit_signal("finally")
