@@ -600,6 +600,9 @@ libraries = {
 }
 speed_scale = 3.5
 
+[node name="chica_kill_counter" type="Timer" parent="Control2/Control/main_office/right_door"]
+wait_time = 5.0
+
 [node name="panorama_filter" type="Sprite2D" parent="Control2/Control/main_office"]
 material = SubResource("ShaderMaterial_upls2")
 texture = ExtResource("1_vn400")
@@ -874,6 +877,7 @@ stream = ExtResource("56_e1303")
 [connection signal="right_light_off" from="Control2/Control/main_office/right_light_on" to="amount_of_power_remaining/usage_bar" method="_on_right_light_on_right_light_off"]
 [connection signal="right_light_on" from="Control2/Control/main_office/right_light_on" to="amount_of_power_remaining/usage_bar" method="_on_right_light_on_right_light_on"]
 [connection signal="timeout" from="Control2/Control/main_office/right_light_on/right_light_timer" to="Control2/Control/main_office/right_light_on" method="_on_right_light_timer_timeout"]
+[connection signal="finally" from="Control2/Control/main_office/right_door" to="Control2/Control/camera_animation" method="_on_right_door_finally"]
 [connection signal="jumpscare" from="Control2/Control/main_office/right_door" to="Control2" method="_on_right_door_jumpscare"]
 [connection signal="right_door_off" from="Control2/Control/main_office/right_door" to="amount_of_power_remaining/usage_bar" method="_on_right_door_right_door_off"]
 [connection signal="right_door_on" from="Control2/Control/main_office/right_door" to="amount_of_power_remaining/usage_bar" method="_on_right_door_right_door_on"]
@@ -882,6 +886,7 @@ stream = ExtResource("56_e1303")
 [connection signal="toggled" from="Control2/Control/main_office/right_door/button_panel_right/open_right_lights" to="Control2/Control/main_office/right_door/button_panel_right" method="_on_open_right_lights_toggled"]
 [connection signal="toggled" from="Control2/Control/main_office/right_door/button_panel_right/close_right_door" to="Control2/Control/main_office/right_door" method="_on_close_right_door_toggled"]
 [connection signal="toggled" from="Control2/Control/main_office/right_door/button_panel_right/close_right_door" to="Control2/Control/main_office/right_door/button_panel_right" method="_on_close_right_door_toggled"]
+[connection signal="timeout" from="Control2/Control/main_office/right_door/chica_kill_counter" to="Control2/Control/main_office/right_door" method="_on_chica_kill_counter_timeout"]
 [connection signal="timeout" from="Control2/Control/main_office/music_replay" to="Control2/Control/main_office" method="_on_timer_timeout"]
 [connection signal="timeout" from="Control2/Control/main_office/fan_timer" to="Control2/Control/main_office" method="_on_fan_timer_timeout"]
 [connection signal="camera" from="Control2/Control/camera_animation" to="amount_of_power_remaining/camera_flip_prompt" method="_on_camera_animation_camera"]
