@@ -28,7 +28,7 @@ var lip = true
 var bleh = true
 var chica = RandomNumberGenerator.new()
 var chealy = true
-
+var found = RandomNumberGenerator.new()
 
 
 # Called when the node enters the scene tree for the first time.
@@ -171,19 +171,26 @@ func _on_bonnie_timeout():
 
 func _on_chica_timeout():
 	print(AllGlobalValues.chica_phase)
+	print(AllGlobalValues.righty)
+	var founds = found.randi_range(1, 2)
 	var chica_number = chica.randi_range(0, 20)
-	if AllGlobalValues.chica_phase <= 5 && AllGlobalValues.chica_level >= chica_number:
+	if 5 >= AllGlobalValues.chica_phase && AllGlobalValues.chica_level >= chica_number:
 		AllGlobalValues.chica_phase += 1
 		print("chica_moves")
-		return
 	if AllGlobalValues.chica_phase == 6 && chealy == true:
 		emit_signal("in_office")
 		chealy = false
 		return
-	if AllGlobalValues.chica_level >= chica_number && AllGlobalValues.chica_phase == 6 && chealy == false && AllGlobalValues.is_right_door_on == true:
-		AllGlobalValues.chica_phase = 0
-		return
-	if AllGlobalValues.chica_level >= chica_number && AllGlobalValues.chica_phase == 6 && chealy == false && AllGlobalValues.is_right_door_on == false:
+	if AllGlobalValues.chica_level >= chica_number && AllGlobalValues.chica_phase == 6 && chealy == false && AllGlobalValues.righty == true:
+		if founds == 1:
+			chealy = true
+			AllGlobalValues.chica_phase = 0
+			return
+		elif founds == 2:
+			chealy = true
+			AllGlobalValues.chica_phase = 1
+			return
+	if AllGlobalValues.chica_level >= chica_number && AllGlobalValues.chica_phase == 6 && chealy == false && AllGlobalValues.righty == false:
 		AllGlobalValues.chica_phase = 8
 		emit_signal("lock_chica")
 		return

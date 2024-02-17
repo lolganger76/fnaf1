@@ -128,3 +128,21 @@ func _on_foxy_timah_timeout():
 			$Control/lights_out_jumpscare.stop()
 			$Control/main_office.set_visible(false)
 			emit_signal("death_static")
+
+
+func _on_right_door_jumpscare():
+	await get_tree().create_timer(0.1).timeout
+	if check6 == true:
+		check6 = false
+		$Control/main_office/fan.set_visible(false)
+		$Control/main_office/left_light_on.set_visible(false)
+		$Control/main_office/right_light_on.set_visible(false)
+		$Control/main_office/left_light_on.modulate = Color(1, 1, 1, 0)
+		$Control/main_office/left_door.modulate = Color(1, 1, 1, 0)
+		$Control/main_office/right_door/chica_jumpscare.play("chica_jumpscare")
+		$Control/lights_out_jumpscare.play()
+		await get_tree().create_timer(0.6).timeout
+		$Control/lights_out_jumpscare.stop()
+		emit_signal("death_static")
+		$Control/main_office.set_visible(false)
+		check = false
