@@ -177,11 +177,11 @@ func _on_chica_timeout():
 	if 5 >= AllGlobalValues.chica_phase && AllGlobalValues.chica_level >= chica_number:
 		AllGlobalValues.chica_phase += 1
 		print("chica_moves")
-	if AllGlobalValues.chica_phase == 6 && chealy == true:
+	if AllGlobalValues.chica_phase == 7 && chealy == true:
 		emit_signal("in_office")
 		chealy = false
 		return
-	if AllGlobalValues.chica_level >= chica_number && AllGlobalValues.chica_phase == 6 && chealy == false && AllGlobalValues.righty == true:
+	if AllGlobalValues.chica_level >= chica_number && AllGlobalValues.chica_phase == 7 && chealy == false && AllGlobalValues.righty == true:
 		if founds == 1:
 			chealy = true
 			AllGlobalValues.chica_phase = 0
@@ -190,7 +190,7 @@ func _on_chica_timeout():
 			chealy = true
 			AllGlobalValues.chica_phase = 1
 			return
-	if AllGlobalValues.chica_level >= chica_number && AllGlobalValues.chica_phase == 6 && chealy == false && AllGlobalValues.righty == false:
+	if AllGlobalValues.chica_level >= chica_number && AllGlobalValues.chica_phase == 7 && chealy == false && AllGlobalValues.righty == false:
 		AllGlobalValues.chica_phase = 8
 		emit_signal("lock_chica")
 		return

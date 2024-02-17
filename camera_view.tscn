@@ -1,4 +1,4 @@
-[gd_scene load_steps=119 format=3 uid="uid://1n572ffj8qsr"]
+[gd_scene load_steps=121 format=3 uid="uid://1n572ffj8qsr"]
 
 [ext_resource type="Script" path="res://camera_view.gd" id="1_6b2fg"]
 [ext_resource type="Texture2D" uid="uid://cabe3ece78n2h" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-STAGE.png" id="1_xmn43"]
@@ -60,6 +60,8 @@
 [ext_resource type="Texture2D" uid="uid://bvwsgin5n087y" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/28.png" id="30_a6jbg"]
 [ext_resource type="Texture2D" uid="uid://blyj8c031hrx6" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/29.png" id="31_84eir"]
 [ext_resource type="Texture2D" uid="uid://d333ccu6xic31" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/30.png" id="32_kgr4s"]
+[ext_resource type="Texture2D" uid="uid://dyxsk37k04gg1" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/2-DINING_AREA_CHICA.png" id="35_xvcxr"]
+[ext_resource type="Script" path="res://1-stage3.gd" id="36_hiymf"]
 
 [sub_resource type="Animation" id="Animation_l8xom"]
 length = 0.001
@@ -309,6 +311,27 @@ autostart = true
 autostart = true
 
 [node name="Timer4" type="Timer" parent="1-stage2"]
+wait_time = 0.001
+autostart = true
+
+[node name="1-stage3" type="Sprite2D" parent="."]
+position = Vector2(579.895, 322.95)
+scale = Vector2(0.835, 0.9)
+texture = ExtResource("35_xvcxr")
+script = ExtResource("36_hiymf")
+
+[node name="Timer" type="Timer" parent="1-stage3"]
+wait_time = 1.5
+autostart = true
+
+[node name="Timer2" type="Timer" parent="1-stage3"]
+wait_time = 1.5
+autostart = true
+
+[node name="Timer3" type="Timer" parent="1-stage3"]
+autostart = true
+
+[node name="Timer4" type="Timer" parent="1-stage3"]
 wait_time = 0.001
 autostart = true
 
@@ -792,14 +815,21 @@ script = ExtResource("25_pphih")
 [node name="Timer" type="Timer" parent="smol_box"]
 autostart = true
 
+[connection signal="chica" from="1-stage" to="1-stage3" method="_on_stage_chica"]
+[connection signal="chica2" from="1-stage" to="1-stage3" method="_on_stage_chica_2"]
 [connection signal="flash" from="1-stage" to="white_bars" method="_on_stage_flash"]
 [connection signal="make_vanish" from="1-stage" to="1-stage2" method="_on_stage_make_vanish"]
+[connection signal="vanishy" from="1-stage" to="1-stage3" method="_on_stage_vanishy"]
 [connection signal="timeout" from="1-stage/Timer" to="1-stage" method="_on_timer_timeout"]
 [connection signal="timeout" from="1-stage/Timer2" to="1-stage" method="_on_timer_2_timeout"]
 [connection signal="timeout" from="1-stage/Timer3" to="1-stage" method="_on_timer_3_timeout"]
 [connection signal="timeout" from="1-stage2/Timer" to="1-stage2" method="_on_timer_timeout"]
 [connection signal="timeout" from="1-stage2/Timer2" to="1-stage2" method="_on_timer_2_timeout"]
 [connection signal="timeout" from="1-stage2/Timer3" to="1-stage2" method="_on_timer_3_timeout"]
+[connection signal="timeout" from="1-stage3/Timer" to="1-stage3" method="_on_timer_timeout"]
+[connection signal="timeout" from="1-stage3/Timer2" to="1-stage3" method="_on_timer_2_timeout"]
+[connection signal="timeout" from="1-stage3/Timer3" to="1-stage3" method="_on_timer_3_timeout"]
+[connection signal="timeout" from="1-stage3/Timer4" to="1-stage3" method="_on_timer_4_timeout"]
 [connection signal="timeout" from="white_bars/bar" to="white_bars" method="_on_bar_timeout"]
 [connection signal="timeout" from="static/brightness" to="static" method="_on_brightness_timeout"]
 [connection signal="timeout" from="static/animation" to="static" method="_on_animation_timeout"]

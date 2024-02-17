@@ -22,7 +22,10 @@ func _process(delta):
 		emit_signal("w_hall")
 	if self.text == "Supply Closet":
 		emit_signal("supply_closet")
+	if self.text != "Dining Area":
+		AllGlobalValues.west_hall = false
 	if self.text == "Dining Area":
+		AllGlobalValues.west_hall = true
 		emit_signal("dining_area")
 	if self.text == "Back Stage":
 		emit_signal("back_stage")

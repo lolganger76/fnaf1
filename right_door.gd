@@ -40,28 +40,28 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	if AllGlobalValues.chica_phase >= 6 && AllGlobalValues.camera_off == true && hehe == false:
+	if AllGlobalValues.chica_phase >= 7 && AllGlobalValues.camera_off == true && hehe == false:
 		$chica_kill_counter.start()
 		$chica_kill_counter.set_paused(false)
 		hehe = true
-	if AllGlobalValues.chica_phase >= 6 && AllGlobalValues.camera_off == false && hehe == true:
+	if AllGlobalValues.chica_phase >= 7 && AllGlobalValues.camera_off == false && hehe == true:
 		$chica_kill_counter.set_paused(true)
-	if AllGlobalValues.chica_phase >= 6 && AllGlobalValues.camera_off == true && hehe == true:
+	if AllGlobalValues.chica_phase >= 7 && AllGlobalValues.camera_off == true && hehe == true:
 		$chica_kill_counter.set_paused(false)
-	if AllGlobalValues.chica_phase < 6:
+	if AllGlobalValues.chica_phase < 7:
 		$chica_kill_counter.start()
 		$chica_kill_counter.set_paused(true)
 		you_ded = false
 		you_ded_prep = false
-	if AllGlobalValues.is_right_light_on2 == false && you_ded_prep == false && AllGlobalValues.camera_off == true && you_ded == false && AllGlobalValues.chica_phase >= 6:
+	if AllGlobalValues.is_right_light_on2 == false && you_ded_prep == false && AllGlobalValues.camera_off == true && you_ded == false && AllGlobalValues.chica_phase >= 7:
 		you_ded_prep = true
-	if AllGlobalValues.is_right_light_on2 == false && you_ded_prep == true && AllGlobalValues.camera_off == false && you_ded == false && AllGlobalValues.chica_phase >= 6:
+	if AllGlobalValues.is_right_light_on2 == false && you_ded_prep == true && AllGlobalValues.camera_off == false && you_ded == false && AllGlobalValues.chica_phase >= 7:
 		you_ded = true
 	if door_animation.texture == door1 || door_animation.texture == der:
 		AllGlobalValues.righty = false
 	if door_animation.texture == door14:
 		AllGlobalValues.righty = true
-	if AllGlobalValues.full > 0 && check2 == false && you_ded == true && AllGlobalValues.chica_phase >= 6 && door_animation.texture == door1 && AllGlobalValues.camera_off == true || AllGlobalValues.full > 0 && you_ded == true && check2 == false && AllGlobalValues.chica_phase >= 6 && door_animation.texture == der && AllGlobalValues.camera_off == true:
+	if AllGlobalValues.full > 0 && check2 == false && you_ded == true && AllGlobalValues.chica_phase >= 7 && door_animation.texture == door1 && AllGlobalValues.camera_off == true || AllGlobalValues.full > 0 && you_ded == true && check2 == false && AllGlobalValues.chica_phase >= 7 && door_animation.texture == der && AllGlobalValues.camera_off == true:
 		check2 = true
 	if check2 == true && AllGlobalValues.camera_off == false:
 		$chica_kill_counter.start()
