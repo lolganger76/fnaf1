@@ -4,6 +4,8 @@ signal right_light_off()
 signal disablesa()
 
 
+
+var check = false
 var pressed = false
 
 var chica = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/1-OFFICE_CHICA.png")
@@ -19,11 +21,14 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	pass
+	if AllGlobalValues.chica_phase < 6:
+		check = false
 
 
 func _on_right_light_timer_timeout():
-	 
+	if AllGlobalValues.is_right_light_on2 == true && AllGlobalValues.full > 0 && AllGlobalValues.chica_phase == 6 && check == false:
+		check = true
+		$jump_scare.play()
 	if AllGlobalValues.chica_phase == 8:
 		AllGlobalValues.is_right_door_on = false
 		AllGlobalValues.is_right_light_on = false

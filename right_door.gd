@@ -1,8 +1,12 @@
 extends Sprite2D
 signal right_door_on()
 signal right_door_off()
+signal jumpscare()
 
 var check = false
+var check2 = false
+var you_ded = false
+var you_ded_prep = false
 
 var is_anim_done = true
 var wait_time = 0.03 #this is just to prevent having to edit every single thing if the time was too low or too high
@@ -21,7 +25,7 @@ var door11 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_O
 var door12 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/LEFT/12.png")
 var door13 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/LEFT/13.png")
 var door14 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/LEFT/14.png")
-
+var der = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/DOORS/STOPPED/103.png")
 
 @onready var door_animation = get_node(".") #gets all textures preloaded
 
@@ -34,6 +38,21 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if AllGlobalValues.chica_phase < 6:
+		you_ded = false
+		you_ded_prep = false
+	if AllGlobalValues.is_right_light_on2 == false && you_ded_prep == false && AllGlobalValues.camera_off == true && you_ded == false && AllGlobalValues.chica_phase >= 6:
+		you_ded_prep = true
+	if AllGlobalValues.is_right_light_on2 == false && you_ded_prep == true && AllGlobalValues.camera_off == false && you_ded == false && AllGlobalValues.chica_phase >= 6:
+		you_ded = true
+	if door_animation.texture == door1 || door_animation.texture == der:
+		AllGlobalValues.righty = false
+	if door_animation.texture == door14:
+		AllGlobalValues.righty = true
+	if AllGlobalValues.full > 0 && check2 == false && you_ded == true && AllGlobalValues.chica_phase >= 6 && door_animation.texture == door1 && AllGlobalValues.camera_off == true || AllGlobalValues.full > 0 && you_ded == true && check2 == false && AllGlobalValues.chica_phase >= 6 && door_animation.texture == der && AllGlobalValues.camera_off == true:
+		check2 = true
+	if check2 == true && AllGlobalValues.camera_off == false:
+		emit_signal("jumpscare")
 	if AllGlobalValues.full == 0 && door_animation.texture == door14:
 		AllGlobalValues.is_right_door_on = false
 		$door_sound2.play()

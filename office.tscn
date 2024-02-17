@@ -1,4 +1,4 @@
-[gd_scene load_steps=130 format=3 uid="uid://u4es3pf1m2e7"]
+[gd_scene load_steps=149 format=3 uid="uid://u4es3pf1m2e7"]
 
 [ext_resource type="Shader" path="res://office.gdshader" id="1_0cjqu"]
 [ext_resource type="Script" path="res://Control2.gd" id="1_mwhnf"]
@@ -83,12 +83,28 @@
 [ext_resource type="AudioStream" uid="uid://7i2kg4j5ikpq" path="res://sounds/FNaF 1 Audio/voiceover3.wav" id="54_f0vi1"]
 [ext_resource type="AudioStream" uid="uid://yi4g5se24lhk" path="res://sounds/FNaF 1 Audio/voiceover4.wav" id="55_uf1pu"]
 [ext_resource type="AudioStream" uid="uid://ca5f7fbklgo0s" path="res://sounds/FNaF 1 Audio/voiceover5.wav" id="56_e1303"]
+[ext_resource type="Texture2D" uid="uid://d3uh5gkjxueou" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/3-CHICA/1.png" id="56_ghdf6"]
+[ext_resource type="Texture2D" uid="uid://dl3snj6t8cpnj" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/3-CHICA/2.png" id="57_a4lja"]
+[ext_resource type="Texture2D" uid="uid://duguv0ln2texk" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/3-CHICA/3.png" id="58_lskpu"]
+[ext_resource type="Texture2D" uid="uid://bw86mt3xfcva1" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/3-CHICA/4.png" id="59_6nnxp"]
+[ext_resource type="Texture2D" uid="uid://dswpliqma2jxn" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/3-CHICA/5.png" id="60_iqlf2"]
+[ext_resource type="Texture2D" uid="uid://b4mu5npq4x1e" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/3-CHICA/6.png" id="61_0l5ja"]
+[ext_resource type="Texture2D" uid="uid://c8xobxcvto5so" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/3-CHICA/7.png" id="62_2yt42"]
+[ext_resource type="Texture2D" uid="uid://djgiqvdibprgo" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/3-CHICA/8.png" id="63_r4x1b"]
+[ext_resource type="Texture2D" uid="uid://bsehku5u87272" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/3-CHICA/9.png" id="64_rp6fo"]
 [ext_resource type="AudioStream" uid="uid://cf464q8jphtva" path="res://sounds/FNaF 1 Audio/run.wav" id="64_y35t6"]
 [ext_resource type="AudioStream" uid="uid://5hb8ie2dvbyf" path="res://sounds/FNaF 1 Audio/knock2.mp3" id="65_1rxlx"]
+[ext_resource type="Texture2D" uid="uid://co18cq64luxwu" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/3-CHICA/10.png" id="65_xcbux"]
+[ext_resource type="Texture2D" uid="uid://dfal3hpe1uph8" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/3-CHICA/11.png" id="66_lv1sn"]
 [ext_resource type="Texture2D" uid="uid://c4e8cm1eqeuyk" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/2-BONNIE/1.png" id="67_4etvl"]
+[ext_resource type="Texture2D" uid="uid://cjcripeqvctyb" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/3-CHICA/12.png" id="67_pbwqk"]
 [ext_resource type="Texture2D" uid="uid://dehq8y0f5ef08" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/2-BONNIE/2.png" id="68_2xxih"]
+[ext_resource type="Texture2D" uid="uid://dpwwr52g64ouk" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/3-CHICA/13.png" id="68_ij05v"]
 [ext_resource type="Texture2D" uid="uid://c6khyb3kgkw73" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/2-BONNIE/3.png" id="69_doox5"]
+[ext_resource type="Texture2D" uid="uid://bneiuq2ouwd7h" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/3-CHICA/14.png" id="69_tgn6j"]
+[ext_resource type="Texture2D" uid="uid://vrio2dmdp1m7" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/3-CHICA/15.png" id="70_hudfq"]
 [ext_resource type="Texture2D" uid="uid://ci11f8ee6ddsj" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/2-BONNIE/4.png" id="70_x7hga"]
+[ext_resource type="Texture2D" uid="uid://dcq5qcmwqse0k" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/3-CHICA/16.png" id="71_2aoib"]
 [ext_resource type="Texture2D" uid="uid://ch0ogiinbsos" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/2-BONNIE/5.png" id="71_k0lad"]
 [ext_resource type="Texture2D" uid="uid://b3cawg6vw6ibc" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/2-BONNIE/6.png" id="72_kws6a"]
 [ext_resource type="Texture2D" uid="uid://ck0fniyae1lmp" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/3-THE_OFFICE/JUMPSCARES/2-BONNIE/7.png" id="73_0idlp"]
@@ -228,6 +244,43 @@ _data = {
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_43ftr"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_teg4v"]
+
+[sub_resource type="Animation" id="Animation_cd1t7"]
+resource_name = "chica_jumpscare"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control2/Control/main_office:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("56_ghdf6"), ExtResource("57_a4lja"), ExtResource("58_lskpu"), ExtResource("59_6nnxp"), ExtResource("60_iqlf2"), ExtResource("61_0l5ja"), ExtResource("62_2yt42"), ExtResource("63_r4x1b"), ExtResource("64_rp6fo"), ExtResource("65_xcbux"), ExtResource("66_lv1sn"), ExtResource("67_pbwqk"), ExtResource("68_ij05v"), ExtResource("69_tgn6j"), ExtResource("70_hudfq"), ExtResource("71_2aoib")]
+}
+
+[sub_resource type="Animation" id="Animation_iixq7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control2/Control/main_office:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("56_ghdf6")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_etnn2"]
+_data = {
+"RESET": SubResource("Animation_iixq7"),
+"chica_jumpscare": SubResource("Animation_cd1t7")
+}
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_upls2"]
 shader = ExtResource("1_0cjqu")
@@ -396,6 +449,7 @@ scale = Vector2(0.909375, 1.01994)
 texture = ExtResource("35_niqq1")
 
 [node name="main_office" type="Sprite2D" parent="Control2/Control"]
+position = Vector2(1, 0)
 texture = ExtResource("1_vn400")
 script = ExtResource("2_ille1")
 
@@ -484,6 +538,9 @@ autostart = true
 stream = ExtResource("12_4stu0")
 script = ExtResource("17_d7f8f")
 
+[node name="jump_scare" type="AudioStreamPlayer" parent="Control2/Control/main_office/right_light_on"]
+stream = ExtResource("39_y34y3")
+
 [node name="right_door" type="Sprite2D" parent="Control2/Control/main_office"]
 position = Vector2(592.78, -1.381)
 scale = Vector2(0.886413, 1)
@@ -521,11 +578,11 @@ toggle_mode = true
 stream = ExtResource("9_ib4l4")
 
 [node name="Buttsy" type="Button" parent="Control2/Control/main_office/right_door"]
-offset_left = 78.4341
-offset_top = -66.999
+offset_left = 78.434
+offset_top = -85.544
 offset_right = 149.559
-offset_bottom = 103.231
-scale = Vector2(1, 1.02)
+offset_bottom = 84.686
+scale = Vector2(1.19, 1.275)
 theme_override_styles/normal = SubResource("StyleBoxEmpty_26vcs")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_rn3ie")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_spdv8")
@@ -535,6 +592,13 @@ script = ExtResource("51_hox54")
 
 [node name="locked" type="AudioStreamPlayer" parent="Control2/Control/main_office/right_door/Buttsy"]
 stream = ExtResource("45_aj51x")
+
+[node name="chica_jumpscare" type="AnimationPlayer" parent="Control2/Control/main_office/right_door"]
+root_node = NodePath("../../../../..")
+libraries = {
+"": SubResource("AnimationLibrary_etnn2")
+}
+speed_scale = 3.5
 
 [node name="panorama_filter" type="Sprite2D" parent="Control2/Control/main_office"]
 material = SubResource("ShaderMaterial_upls2")
@@ -810,6 +874,7 @@ stream = ExtResource("56_e1303")
 [connection signal="right_light_off" from="Control2/Control/main_office/right_light_on" to="amount_of_power_remaining/usage_bar" method="_on_right_light_on_right_light_off"]
 [connection signal="right_light_on" from="Control2/Control/main_office/right_light_on" to="amount_of_power_remaining/usage_bar" method="_on_right_light_on_right_light_on"]
 [connection signal="timeout" from="Control2/Control/main_office/right_light_on/right_light_timer" to="Control2/Control/main_office/right_light_on" method="_on_right_light_timer_timeout"]
+[connection signal="jumpscare" from="Control2/Control/main_office/right_door" to="Control2" method="_on_right_door_jumpscare"]
 [connection signal="right_door_off" from="Control2/Control/main_office/right_door" to="amount_of_power_remaining/usage_bar" method="_on_right_door_right_door_off"]
 [connection signal="right_door_on" from="Control2/Control/main_office/right_door" to="amount_of_power_remaining/usage_bar" method="_on_right_door_right_door_on"]
 [connection signal="is_light_closed" from="Control2/Control/main_office/right_door/button_panel_right" to="Control2/Control/main_office/left_door/button_panel_left" method="_on_button_panel_right_is_light_closed"]
