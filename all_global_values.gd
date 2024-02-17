@@ -37,6 +37,7 @@ var foxy_check = false
 var reset_camera = true
 var hide = false
 var righty = false
+var west_hall = false
 
 
 

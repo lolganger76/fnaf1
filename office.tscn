@@ -245,6 +245,21 @@ _data = {
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_teg4v"]
 
+[sub_resource type="Animation" id="Animation_iixq7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control2/Control/main_office:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("56_ghdf6")]
+}
+
 [sub_resource type="Animation" id="Animation_cd1t7"]
 resource_name = "chica_jumpscare"
 length = 1.5
@@ -259,21 +274,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [ExtResource("56_ghdf6"), ExtResource("57_a4lja"), ExtResource("58_lskpu"), ExtResource("59_6nnxp"), ExtResource("60_iqlf2"), ExtResource("61_0l5ja"), ExtResource("62_2yt42"), ExtResource("63_r4x1b"), ExtResource("64_rp6fo"), ExtResource("65_xcbux"), ExtResource("66_lv1sn"), ExtResource("67_pbwqk"), ExtResource("68_ij05v"), ExtResource("69_tgn6j"), ExtResource("70_hudfq"), ExtResource("71_2aoib")]
-}
-
-[sub_resource type="Animation" id="Animation_iixq7"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Control2/Control/main_office:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("56_ghdf6")]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_etnn2"]

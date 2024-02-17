@@ -26,7 +26,7 @@ func _process(delta):
 
 
 func _on_right_light_timer_timeout():
-	if AllGlobalValues.is_right_light_on2 == true && AllGlobalValues.full > 0 && AllGlobalValues.chica_phase == 6 && check == false:
+	if AllGlobalValues.is_right_light_on2 == true && AllGlobalValues.full > 0 && AllGlobalValues.chica_phase == 7 && check == false:
 		check = true
 		$jump_scare.play()
 	if AllGlobalValues.chica_phase == 8:
@@ -34,7 +34,7 @@ func _on_right_light_timer_timeout():
 		AllGlobalValues.is_right_light_on = false
 		AllGlobalValues.is_right_light_on2 = false
 		emit_signal("disablesa")
-	if AllGlobalValues.chica_phase < 6:
+	if AllGlobalValues.chica_phase < 7:
 		self.set_texture(default)
 	if AllGlobalValues.is_right_light_on2 == true && AllGlobalValues.full > 0:
 		emit_signal("right_light_on")

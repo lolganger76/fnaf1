@@ -1,8 +1,10 @@
 extends Sprite2D
 
+signal vanishy()
 signal make_vanish()
 signal flash()
-
+signal chica()
+signal chica2()
 
 var random = RandomNumberGenerator.new()
 var check2 = true
@@ -43,6 +45,8 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if AllGlobalValues.chica_phase == 0 || AllGlobalValues.chica_phase >= 3:
+		emit_signal("vanishy")
 	if AllGlobalValues.camera_off == true:
 		$Timer.set_paused(true)
 		$Timer2.set_paused(true)
@@ -183,6 +187,10 @@ func _on_where_camera_is_dining_area():
 	if AllGlobalValues.camera_flash == true && self.texture == bonnie_in_dining || AllGlobalValues.camera_flash == true && self.texture == bonnie_dining2:
 		emit_signal("flash")
 		AllGlobalValues.camera_flash = false
+	if AllGlobalValues.chica_phase == 1:
+		emit_signal("chica")
+	if AllGlobalValues.chica_phase == 2:
+		emit_signal("chica2")
 	if AllGlobalValues.bonnie_phase == 2:
 		self.set_texture(bonnie_in_dining)
 	elif AllGlobalValues.bonnie_phase == 3:
