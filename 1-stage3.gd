@@ -1,4 +1,7 @@
 extends Sprite2D
+signal flash()
+
+
 
 var diner1 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/2-DINING_AREA_CHICA.png")
 var diner2 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/2-DINING_AREA_CHICA2.png")
@@ -34,8 +37,9 @@ func _process(delta):
 
 
 func _on_stage_chica():
-	if AllGlobalValues.camera_flash == true && self.texture == diner1 || AllGlobalValues.camera_flash == true && self.texture == diner2:
+	if AllGlobalValues.camera_flash == true && self.texture == diner1 && self.modulate == Color(1, 1, 1, 1) || AllGlobalValues.camera_flash == true && self.texture == diner2 && self.modulate == Color(1, 1, 1, 1):
 		emit_signal("flash")
+		print("hi")
 		AllGlobalValues.camera_flash = false
 	if AllGlobalValues.west_hall == true:
 		self.modulate = Color(1, 1, 1, 1)
@@ -43,8 +47,9 @@ func _on_stage_chica():
 
 
 func _on_stage_chica_2():
-	if AllGlobalValues.camera_flash == true && self.texture == diner1 || AllGlobalValues.camera_flash == true && self.texture == diner2:
+	if AllGlobalValues.camera_flash == true && self.texture == diner1 && self.modulate == Color(1, 1, 1, 1) || AllGlobalValues.camera_flash == true && self.texture == diner2 && self.modulate == Color(1, 1, 1, 1):
 		emit_signal("flash")
+		print("hil")
 		AllGlobalValues.camera_flash = false
 	if AllGlobalValues.west_hall == true:
 		self.modulate = Color(1, 1, 1, 1)
