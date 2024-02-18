@@ -826,6 +826,7 @@ autostart = true
 [connection signal="timeout" from="1-stage2/Timer" to="1-stage2" method="_on_timer_timeout"]
 [connection signal="timeout" from="1-stage2/Timer2" to="1-stage2" method="_on_timer_2_timeout"]
 [connection signal="timeout" from="1-stage2/Timer3" to="1-stage2" method="_on_timer_3_timeout"]
+[connection signal="flash" from="1-stage3" to="white_bars" method="_on_stage_3_flash"]
 [connection signal="timeout" from="1-stage3/Timer" to="1-stage3" method="_on_timer_timeout"]
 [connection signal="timeout" from="1-stage3/Timer2" to="1-stage3" method="_on_timer_2_timeout"]
 [connection signal="timeout" from="1-stage3/Timer3" to="1-stage3" method="_on_timer_3_timeout"]

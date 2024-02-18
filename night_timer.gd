@@ -175,6 +175,7 @@ func _on_chica_timeout():
 	var founds = found.randi_range(1, 2)
 	var chica_number = chica.randi_range(0, 20)
 	if 5 >= AllGlobalValues.chica_phase && AllGlobalValues.chica_level >= chica_number:
+		AllGlobalValues.camera_flash = true
 		AllGlobalValues.chica_phase += 1
 		print("chica_moves")
 	if AllGlobalValues.chica_phase == 7 && chealy == true:

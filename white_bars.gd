@@ -211,3 +211,15 @@ func _on_stage_flash():
 		$bar.start()
 	else:
 		$bar.set_paused(false)
+
+
+func _on_stage_3_flash():
+	if $bar.paused == false:
+		check2 = false
+		check1 = false
+		check = false
+		check3 = false
+		check4 = false
+		$bar.start()
+	else:
+		$bar.set_paused(false)
