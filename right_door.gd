@@ -40,7 +40,10 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	if AllGlobalValues.chica_phase >= 7 && AllGlobalValues.camera_off == true && hehe == false:
+	if AllGlobalValues.is_right_light_on2 == true && AllGlobalValues.chica_phase >= 7 && hehe == false && you_ded_prep == false:
+		hehe = true
+		you_ded_prep = true
+	if AllGlobalValues.chica_phase >= 7 && AllGlobalValues.camera_off == true && hehe == false && AllGlobalValues.is_right_light_on2 == false:
 		$chica_kill_counter.start()
 		$chica_kill_counter.set_paused(false)
 		hehe = true
@@ -51,6 +54,7 @@ func _process(delta):
 	if AllGlobalValues.chica_phase < 7:
 		$chica_kill_counter.start()
 		$chica_kill_counter.set_paused(true)
+		hehe = false
 		you_ded = false
 		you_ded_prep = false
 	if AllGlobalValues.is_right_light_on2 == false && you_ded_prep == false && AllGlobalValues.camera_off == true && you_ded == false && AllGlobalValues.chica_phase >= 7:
