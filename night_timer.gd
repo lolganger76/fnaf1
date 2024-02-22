@@ -136,7 +136,7 @@ func _on_control_2_death_static():
 func _on_bonnie_timeout():
 	var number = movement_opp.randi_range(0, 20)
 	var pos = bonnie_position.randi_range(0, 5)
-	var heyu = where.randi_range(1, 3)
+	var heyu = where.randi_range(1, 2)
 	if AllGlobalValues.bonnie_phase == 0 && AllGlobalValues.bonnie_level >= number:
 		emit_signal("flash_on")
 		print("reset")
