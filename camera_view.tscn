@@ -1,4 +1,4 @@
-[gd_scene load_steps=121 format=3 uid="uid://1n572ffj8qsr"]
+[gd_scene load_steps=125 format=3 uid="uid://1n572ffj8qsr"]
 
 [ext_resource type="Script" path="res://camera_view.gd" id="1_6b2fg"]
 [ext_resource type="Texture2D" uid="uid://cabe3ece78n2h" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-STAGE.png" id="1_xmn43"]
@@ -10,12 +10,16 @@
 [ext_resource type="Script" path="res://static2.gd" id="4_i6xp4"]
 [ext_resource type="Texture2D" uid="uid://ptrs3x18nf" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/1_AB.png" id="4_k23w1"]
 [ext_resource type="Script" path="res://white_bars.gd" id="4_kddbu"]
+[ext_resource type="AudioStream" uid="uid://dbgbcngpm0sem" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/9-AUDIO/OVEN-DRAWE_GEN-HDF18122.wav" id="4_qb7ol"]
 [ext_resource type="Texture2D" uid="uid://eetud5g3agio" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/0-REC.png" id="4_slm46"]
 [ext_resource type="Texture2D" uid="uid://ftq33rq5famp" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/2.png" id="5_ceemj"]
+[ext_resource type="AudioStream" uid="uid://d2prc4isnhq6d" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/9-AUDIO/OVEN-DRA_1_GEN-HDF18119.wav" id="5_ji17m"]
 [ext_resource type="AudioStream" uid="uid://dsdp6vf7bhuer" path="res://sounds/FNaF 1 Audio/blip3.wav" id="5_t81tq"]
 [ext_resource type="Script" path="res://recording.gd" id="5_wt0ox"]
 [ext_resource type="Texture2D" uid="uid://c5uay0lh3exo" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/3.png" id="6_c4cdp"]
+[ext_resource type="AudioStream" uid="uid://ie53fn5c5n2g" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/9-AUDIO/OVEN-DRA_2_GEN-HDF18120.wav" id="6_vr5wo"]
 [ext_resource type="Texture2D" uid="uid://d4btv8dnite1j" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/4.png" id="7_3aw5v"]
+[ext_resource type="AudioStream" uid="uid://v5t66od6nd6d" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/9-AUDIO/OVEN-DRA_7_GEN-HDF18121.wav" id="7_bekvy"]
 [ext_resource type="Texture2D" uid="uid://8qci55dw0unf" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/1-MAP2.png" id="7_hbgie"]
 [ext_resource type="FontFile" uid="uid://evtrahsg0bbx" path="res://Fnaf font/five-nights-at-freddys.ttf" id="8_7pyfb"]
 [ext_resource type="Texture2D" uid="uid://do4hqfwqka6p0" path="res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/FOXY_RUNNING/5.png" id="8_u7k1v"]
@@ -286,6 +290,18 @@ autostart = true
 
 [node name="Timer3" type="Timer" parent="1-stage"]
 autostart = true
+
+[node name="kitchen_noises" type="AudioStreamPlayer" parent="1-stage"]
+stream = ExtResource("4_qb7ol")
+
+[node name="kitchen_noises2" type="AudioStreamPlayer" parent="1-stage"]
+stream = ExtResource("5_ji17m")
+
+[node name="kitchen_noises3" type="AudioStreamPlayer" parent="1-stage"]
+stream = ExtResource("6_vr5wo")
+
+[node name="kitchen_noises4" type="AudioStreamPlayer" parent="1-stage"]
+stream = ExtResource("7_bekvy")
 
 [node name="1-stage2" type="Sprite2D" parent="."]
 position = Vector2(579.895, 322.95)
@@ -837,7 +853,9 @@ autostart = true
 [connection signal="back_stage" from="where_camera_is" to="1-stage" method="_on_where_camera_is_back_stage"]
 [connection signal="cove" from="where_camera_is" to="1-stage" method="_on_where_camera_is_cove"]
 [connection signal="dining_area" from="where_camera_is" to="1-stage" method="_on_where_camera_is_dining_area"]
+[connection signal="kitchen" from="where_camera_is" to="1-stage" method="_on_where_camera_is_kitchen"]
 [connection signal="reset_cam" from="where_camera_is" to="CAM_1A" method="_on_where_camera_is_reset_cam"]
+[connection signal="restrooms" from="where_camera_is" to="1-stage" method="_on_where_camera_is_restrooms"]
 [connection signal="show_stage" from="where_camera_is" to="1-stage" method="_on_where_camera_is_show_stage"]
 [connection signal="supply_closet" from="where_camera_is" to="1-stage" method="_on_where_camera_is_supply_closet"]
 [connection signal="w_hall" from="where_camera_is" to="1-stage" method="_on_where_camera_is_w_hall"]

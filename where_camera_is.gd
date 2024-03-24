@@ -7,7 +7,8 @@ signal back_stage()
 signal dining_area()
 signal supply_closet()
 signal w_hall()
-
+signal restrooms()
+signal kitchen()
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -18,6 +19,10 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if self.text == "Kitchen":
+		emit_signal("kitchen")
+	if self.text == "Restrooms":
+		emit_signal("restrooms")
 	if self.text == "W. Hall Corner":
 		emit_signal("w_hall")
 	if self.text == "Supply Closet":
