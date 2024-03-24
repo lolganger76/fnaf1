@@ -35,7 +35,12 @@ var bonnie_in_hall = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST
 var bonnie_in_closet = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/8-SUPPLY_ROOM_BONNIE.png")
 var bonnie_w_hall = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/9-WEST_HALL_BONNIE.png")
 var bonnie_in_dining = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/2-DINING_AREA_BONNIE.png")
-
+var chica_in_restrooms2 = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/4-RESTROOMS_CHICA.png")
+var chica_in_restrooms = preload("res://textures/FNAF ASSETS REORGANIZED BY ENTEREST/6-CAMERAS/4-RESTROOMS_CHICA2.png")
+var audio1 = true
+var audio2 = true
+var audio3 = true
+var audio4 = true
 
 
 
@@ -45,6 +50,11 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if AllGlobalValues.chica_phase != 5:
+		audio1 == true
+		audio2 == true
+		audio3 == true
+		audio4 == true
 	if AllGlobalValues.chica_phase == 0 || AllGlobalValues.chica_phase >= 3:
 		emit_signal("vanishy")
 	if AllGlobalValues.camera_off == true:
@@ -230,4 +240,38 @@ func _on_where_camera_is_w_hall():
 
 
 func _on_where_camera_is_restrooms():
-	pass # Replace with function body.
+	if AllGlobalValues.camera_flash == true && self.texture == chica_in_restrooms || AllGlobalValues.camera_flash == true && self.texture == chica_in_restrooms2:
+		emit_signal("flash")
+		AllGlobalValues.camera_flash = false
+	if AllGlobalValues.chica_phase == 3:
+		self.set_texture(chica_in_restrooms)
+	if AllGlobalValues.chica_phase == 4:
+		self.set_texture(chica_in_restrooms2)
+	if AllGlobalValues.chica_phase < 3 || AllGlobalValues.chica_phase > 4:
+		self.set_texture(restrooms_empty)
+
+
+func _on_where_camera_is_kitchen():
+	if AllGlobalValues.chica_phase == 5 && audio1 == true && audio2 == true && audio3 == true && audio3 == true && audio4 == true:
+		audio1 == false
+		$kitchen_noises.play()
+	if AllGlobalValues.chica_phase == 5 && audio1 == false && audio2 == true && audio3 == true && audio3 == true && audio4 == true:
+		audio1 == false
+		audio2 == false
+		$kitchen_noises2.play()
+	if AllGlobalValues.chica_phase == 5 && audio1 == false && audio2 == false && audio3 == false && audio3 == true && audio4 == true:
+		audio1 == false
+		audio2 == false
+		audio3 == false
+		$kitchen_noises3.play()
+	if AllGlobalValues.chica_phase == 5 && audio1 == false && audio2 == false && audio3 == false && audio3 == false && audio4 == true:
+		audio1 == false
+		audio2 == false
+		audio3 == false
+		audio4 == false
+		$kitchen_noises4.play()
+	if AllGlobalValues.chica_phase == 5 && audio1 == false && audio2 == false && audio3 == false && audio3 == false && audio4 == false:
+		audio1 == true
+		audio2 == true
+		audio3 == true
+		audio4 == true
