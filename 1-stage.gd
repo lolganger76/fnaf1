@@ -227,3 +227,7 @@ func _on_where_camera_is_w_hall():
 		self.set_texture(bonnie_w_hall)
 	if AllGlobalValues.bonnie_phase != 6:
 		self.set_texture(west_hall_corner_empty)
+
+
+func _on_where_camera_is_restrooms():
+	pass # Replace with function body.

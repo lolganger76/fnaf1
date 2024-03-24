@@ -18,7 +18,12 @@ func _process(delta):
 
 
 func _on_timer_timeout():
-	get_tree().change_scene_to_file("res://night112am.tscn")
+	if AllGlobalValues.is_night_1_complete == true && AllGlobalValues.is_night_2_complete == true && AllGlobalValues.is_night_3_complete == true && AllGlobalValues.is_night_4_complete == true && AllGlobalValues.is_game_complete == true && AllGlobalValues.custom_night == false:
+		get_tree().change_scene_to_file("res://node_2d.tscn")
+	elif AllGlobalValues.is_night_1_complete == true && AllGlobalValues.is_night_2_complete == true && AllGlobalValues.is_night_3_complete == true && AllGlobalValues.is_night_4_complete == true && AllGlobalValues.is_game_complete == true && AllGlobalValues.custom_night == true:
+		get_tree().change_scene_to_file("res://node_2d.tscn")
+	else:	
+		get_tree().change_scene_to_file("res://night112am.tscn")
 
 
 func _on_timer_2_timeout():
